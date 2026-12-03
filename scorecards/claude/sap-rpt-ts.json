@@ -1,0 +1,136 @@
+{
+ "candidate_id": "sap-rpt-ts",
+ "title": "SAP-RPT-TS: SAP's time series foundation model",
+ "spec_version": "spec-v1",
+ "discovered_via": {
+  "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/sap-rpt-ts-sap-s-new-time-series-foundation-model/ba-p/14507166",
+  "provider": "youcom",
+  "retrieved_at": "2026-12-03T23:02:16Z"
+ },
+ "candidate_type": "vendor_claim",
+ "primary_sources": [
+  {
+   "url": "https://news.sap.com/2026/10/sap-teched-ai-developers-build-what-matters-autonomous-execution/",
+   "kind": "blog",
+   "paraphrase": "SAP TechEd press release (2026-10-27). Announces a new SAP-RPT-TS model for predicting time-indexed business metrics, aimed at forecasting use cases in SAP Integrated Business Planning without custom machine learning. Gives no availability date, runtime, benchmark number or statement on open weights.",
+   "evidence_id": "e6f17412f5a5"
+  },
+  {
+   "url": "https://api.github.com/repos/SAP-samples/hana-ml-samples/pulls/47",
+   "kind": "github",
+   "paraphrase": "Pull request 47 in SAP-samples/hana-ml-samples, merged 2026-10-25: adds a folder of SAP-RPT-TS examples with a benchmark notebook, a usage notebook and a sample energy consumption series. The PR text has no numbers, compared models, data frequency or source, and does not say the model runs outside SAP HANA Cloud. The notebooks were not opened.",
+   "evidence_id": "1173154b9489"
+  }
+ ],
+ "claims": [
+  {
+   "text": "SAP announced a new SAP-RPT-TS model for forecasting time-indexed business metrics, aimed at SAP Integrated Business Planning use cases.",
+   "metric": null,
+   "value": null,
+   "dataset": null,
+   "horizon": null,
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "SAP publishes SAP-RPT-TS example notebooks, including a benchmark notebook and a sample energy consumption series, in its hana-ml-samples repository.",
+   "metric": null,
+   "value": null,
+   "dataset": "ts_energy_consumption.csv (frequency and source not stated in the PR)",
+   "horizon": null,
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "SAP-RPT-TS has the lowest MASE, about 1.41, among the models SAP shows on fev-bench (SAP's internal evaluation). Known from search summaries of SAP's post only; the post could not be opened.",
+   "metric": "MASE",
+   "value": 1.41,
+   "dataset": "fev-bench",
+   "horizon": null,
+   "baseline": "the other models in SAP's chart (not identified)",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": null,
+   "ci90": null
+  },
+  {
+   "text": "SAP-RPT-TS has the lowest scaled quantile loss among the models SAP shows on fev-bench; no figure was found. Search summaries only.",
+   "metric": "SQL",
+   "value": null,
+   "dataset": "fev-bench",
+   "horizon": null,
+   "baseline": "the other models in SAP's chart (not identified)",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": null,
+   "ci90": null
+  },
+  {
+   "text": "SAP-RPT-TS ranks near the top of GIFT-Eval on MASE and CRPS with far fewer parameters than the leader; no figure or leader was found. Search summaries only.",
+   "metric": "rank",
+   "value": null,
+   "dataset": "GIFT-Eval",
+   "horizon": null,
+   "baseline": "the GIFT-Eval leader (not named)",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": null,
+   "ci90": null
+  },
+  {
+   "text": "SAP-RPT-TS has about 28 million parameters and forecasts zero-shot. Search summaries only.",
+   "metric": "parameters (millions)",
+   "value": 28,
+   "dataset": null,
+   "horizon": null,
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": null,
+   "ci90": null
+  },
+  {
+   "text": "SAP-RPT-TS takes past and known-future covariates and is offered through SAP AI Core (generative AI hub, model sap-rpt-ts) and SAP HANA Cloud (PAL TSFM operator). Search summaries of SAP documentation only; the documentation page returned no body.",
+   "metric": null,
+   "value": null,
+   "dataset": null,
+   "horizon": null,
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": null,
+   "ci90": null
+  }
+ ],
+ "relevance": {
+  "target_match": 1,
+  "horizon_match": 1,
+  "covariates_match": 3,
+  "rationale": "A general-purpose forecasting model pitched at business planning metrics; its reported evidence is on mixed-domain benchmarks and no hourly electric-load result was found (a sample energy consumption series ships with SAP's example notebooks, contents not read) (target 1). No source read states a horizon and the benchmarks cover mixed horizons; the earlier scan row gives a limit of 1,024 steps, which would cover 168 hours, but this run did not confirm it (horizon 1). Covariates 3 is scored on capability and rests on search summaries of SAP's documentation only (past and known-future covariates); no page stating it could be opened and no source tests it with weather. Treat this score as unverified."
+ },
+ "checks": {
+  "pre_registered": "no",
+  "training_overlap_risk": "high",
+  "independent_replication": "unknown",
+  "notes": "Fetch failures shape this scorecard: community.sap.com and www.sap.com returned HTTP 403 for every page tried (the candidate's primary post, the beginner's guide, the product page) and help.sap.com returned a title with no body. The benchmark, size, covariate and availability claims are therefore known only from search-result summaries, carry citation_idx null, and their wording and numbers are unverified. Pages actually read: the SAP News press release (2026-10-27), the hana-ml-samples PR 47 record, and three registry listings. pre_registered: no; nothing read or summarised describes a plan fixed before the results, and the numbers are described as SAP's internal evaluation. training_overlap_risk: no public weights file exists to date, so this falls back to the release date a source states, the press release of 2026-10-27; only 1 of 52 scored weeks (2026-11-02) starts after it, so high. It is moot while the model cannot be run. One search summary gives general availability as 2026-10-22, another says expected in Q4 2026; not resolved. No training data list or cutoff was found. independent_replication: unknown; one search found nothing independent on SAP-RPT-TS and nothing on electricity load (independent work exists only for the tabular sap-rpt-1-oss, a different model), and a second found no SAP-RPT-TS entry reported on the official fev-bench or GIFT-Eval leaderboards (the leaderboards themselves were not opened). evidence_strength: weak; vendor numbers from an internal evaluation, compared models unnamed in what was found, no intervals, no test-window length, no paper, and no weights to reproduce them; a benchmark notebook exists in hana-ml-samples but was not opened and appears to need SAP HANA Cloud. Runnable: the Hugging Face listing of organisation SAP (8 models, tabular and text only), a Hugging Face search for rpt-ts and a GitHub repository search for sap-rpt-ts all found no weights or code for this model; summaries say access needs SAP AI Core or SAP HANA Cloud (one mentions an Extended Plan). Absence of weights is a search result, not a statement by SAP. Licence: none found for the time series model. Publication date of the primary post is unresolved: the queue row says 2026-11-19, the registry 2026-11-12, and a search summary implied late October 2026. The fev-bench MASE of about 1.41 is a raw value and is not comparable with the skill scores other vendors quote."
+ },
+ "evidence_strength": "weak",
+ "license": null,
+ "license_ok_for_commercial": null,
+ "runnable_class": "not_runnable",
+ "label": "PARTIAL",
+ "label_reason": "A relevant kind of model (zero-shot, reportedly covariate-capable), but the post carrying its headline benchmark claim could not be opened (HTTP 403), so those numbers rest on search summaries and the two sources read (a press release and a samples pull request) support only that the model exists. No public weights or code were found on Hugging Face or GitHub and it appears to be offered only through SAP AI Core and SAP HANA Cloud, so it cannot be run on our benchmark.",
+ "implementation_hint": "Not runnable today: no public weights or inference package found; not in runnable_models and not a FoundationForecast wrapper. Revisit if SAP publishes open weights, as it did for the tabular sap-rpt-1-oss on Hugging Face (check huggingface.co/SAP). A run through a paid SAP AI Core or HANA Cloud endpoint would be work beyond an adapter and could not pin a weights revision (hard rule 13); do not attempt without asking.",
+ "receipt": null,
+ "provenance": {
+  "run_id": "20261203T225952_judge_claude_sap-rpt-ts_974a",
+  "session_id": "82b39065-861e-44c6-ba04-215d81c9b8cf",
+  "cli_version": "2.1.323 (Claude Code)"
+ }
+}

@@ -1,0 +1,214 @@
+{
+ "candidate_id": "timeh2o-v1",
+ "title": "TimeH2O-v1: H2O.ai's time series foundation model",
+ "spec_version": "spec-v1",
+ "discovered_via": {
+  "url": "https://huggingface.co/h2oai/timeh2o-v1",
+  "provider": "claude",
+  "retrieved_at": "2026-12-03T22:53:38Z"
+ },
+ "candidate_type": "model_release",
+ "primary_sources": [
+  {
+   "url": "https://huggingface.co/h2oai/timeh2o-v1",
+   "kind": "hf_card",
+   "paraphrase": "Model card. 108M-parameter zero-shot probabilistic model with covariate support, context up to 16,384 steps, 9 quantiles. Reports GIFT-Eval CRPS 0.441 and MASE 0.654, fev-bench SQL skill 50.83 and MASE skill 39.95, ahead of Timestral-209M, t0-gamma, TimesFM-3 and Chronos-2. Names its training sets and says benchmark-overlapping data were excluded. Gated; non-commercial licence.",
+   "evidence_id": "3085c2e0aa8e"
+  },
+  {
+   "url": "https://h2o.ai/blog/2026/timeh2o-foundation-models",
+   "kind": "blog",
+   "paraphrase": "Vendor release post. Says the model was first of 32 on fev-bench by win rate (91.9%) and skill score (50.8), non-commercial models included, and lowest in MASE and CRPS among zero-shot GIFT-Eval entries, both as read on 24 Oct 2026. Describes the architecture and a covariate adapter trained on a frozen univariate model. Weights non-commercial; inference code Apache-2.0.",
+   "evidence_id": "f4d479482fe2"
+  },
+  {
+   "url": "https://github.com/SalesforceAIResearch/gift-eval/pull/240",
+   "kind": "github",
+   "paraphrase": "The vendor's GIFT-Eval submission: results files and a notebook; MASE 0.654 and CRPS 0.441 over 97 configurations, declared zero-shot with no test leakage, forecasts clipped at zero and rounded for integer series. A benchmark maintainer wrote on 23 Oct 2026 that the results were reproduced, and merged it.",
+   "evidence_id": "4e7a5866ad44"
+  },
+  {
+   "url": "https://github.com/autogluon/fev/pull/205",
+   "kind": "github",
+   "paraphrase": "The vendor's fev-bench submission: wrapper pinned to h2ofm 0.43.0, results for all 100 tasks, the command to rerun. States SQL skill 50.8, MASE skill 40.0, 2.8 s per 100 series on one RTX 5090, no training overlap, and that the gated weights need an access request. Merged 23 Oct 2026; no statement that maintainers reran it.",
+   "evidence_id": "db6814737c06"
+  },
+  {
+   "url": "https://huggingface.co/api/models/h2oai/timeh2o-v1/tree/main?expand=true",
+   "kind": "hf_card",
+   "paraphrase": "File listing of the weights repository: model.safetensors (435 MB) and config.json were last changed in commit 60b68faeaec680f8c178ab990d2f732c3d3c3bf2 on 2026-10-22 15:48 UTC; the head of main (1310be78, 2026-10-27) changed only the README.",
+   "evidence_id": "8ff376fbd0c7"
+  },
+  {
+   "url": "https://huggingface.co/api/models/h2oai/timeh2o-v1",
+   "kind": "hf_card",
+   "paraphrase": "Hub record: created 2026-10-22, head 1310be782553943a4c520d2810a98ce8f56b2709, gated (automatic approval), licence named h2o-model-non-commercial-licence-v1.0, library h2ofm, 108,764,558 parameters. The benchmark values in the metadata are flagged as not verified by the Hub.",
+   "evidence_id": "2f724d123039"
+  },
+  {
+   "url": "https://github.com/TimeCopilot/foundationforecast/pull/77",
+   "kind": "github",
+   "paraphrase": "FoundationForecast pull request of 26 Oct 2026 adding a TimeH2O wrapper through h2ofm 0.43.0 or later (Python 3.12+), with native known-future covariates on timeh2o-v1 only. Notes that the weights are gated and non-commercial, so the token's account must accept the terms, and that the real weights were not run locally by its author.",
+   "evidence_id": "be4683613d04"
+  },
+  {
+   "url": "https://pypi.org/project/h2ofm/",
+   "kind": "docs",
+   "paraphrase": "Package page of h2ofm 0.43.1 (released 2026-10-27): Apache-2.0 inference code, Python 3.12+, CPU or CUDA. forecast() takes future covariates spanning history plus horizon; past-only covariates are accepted but no current checkpoint uses them. Weights are licensed separately.",
+   "evidence_id": "8a3c88c1e757"
+  },
+  {
+   "url": "https://h2oai.github.io/benchmarks/",
+   "kind": "blog",
+   "paraphrase": "Vendor's standings page, read 3 Dec 2026: TimeH2O-v1 now second on fev-bench by win rate (89.0% against 89.3% for a newer entry), skill 50.8. Relays a third-party live board of day-ahead electricity forecasts in six European zones where TimeH2O-v1 with covariates leads by Elo over 53 days to 24 Nov.",
+   "evidence_id": "033d3e6e01ca"
+  }
+ ],
+ "claims": [
+  {
+   "text": "TimeH2O-v1 was first of 32 models on fev-bench by pairwise win rate, 91.9%, as the vendor read the leaderboard on 24 Oct 2026 with non-commercial models included. Win rate depends on which models are on the board.",
+   "metric": "pairwise win rate, percent",
+   "value": 91.9,
+   "dataset": "fev-bench, 100 tasks",
+   "horizon": null,
+   "baseline": "the other 31 models on the board that day",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "By 3 Dec 2026 the vendor's own standings page shows TimeH2O-v1 second on fev-bench by win rate, 89.0% against 89.3% for a newer entry, so first place holds for the October snapshot only.",
+   "metric": "pairwise win rate, percent",
+   "value": 89.0,
+   "dataset": "fev-bench, 100 tasks",
+   "horizon": null,
+   "baseline": "the other models on the board on 3 Dec 2026 (top entry 89.3%)",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 8,
+   "ci90": null
+  },
+  {
+   "text": "TimeH2O-v1 reaches an SQL skill score of 50.83 on fev-bench; Timestral-209M 50.39, Chronos-2 47.28.",
+   "metric": "SQL skill score",
+   "value": 50.83,
+   "dataset": "fev-bench, 100 tasks",
+   "horizon": null,
+   "baseline": "Chronos-2 (47.28)",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "TimeH2O-v1 reaches a MASE skill score of 39.95 on fev-bench; Timestral-209M 39.49, Chronos-2 35.50.",
+   "metric": "MASE skill score",
+   "value": 39.95,
+   "dataset": "fev-bench, 100 tasks",
+   "horizon": null,
+   "baseline": "Chronos-2 (35.50)",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "TimeH2O-v1 scores MASE 0.654 on GIFT-Eval (normalised by Seasonal Naive, 97 configurations), zero-shot; a benchmark maintainer reports reproducing the submitted results. The model card gives Timestral-209M 0.658 and Chronos-2 0.698.",
+   "metric": "MASE",
+   "value": 0.654,
+   "dataset": "GIFT-Eval, 97 configurations",
+   "horizon": null,
+   "baseline": "Chronos-2 (0.698)",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 2,
+   "ci90": null
+  },
+  {
+   "text": "TimeH2O-v1 scores CRPS 0.441 on GIFT-Eval, zero-shot. The model card gives Timestral-209M 0.446 and Chronos-2 0.485.",
+   "metric": "CRPS",
+   "value": 0.441,
+   "dataset": "GIFT-Eval, 97 configurations",
+   "horizon": null,
+   "baseline": "Chronos-2 (0.485)",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 2,
+   "ci90": null
+  },
+  {
+   "text": "On a third-party live board of day-ahead electricity forecasts in six European zones, TimeH2O-v1 with covariates is first by Elo (1195) over 53 live days to 24 Nov 2026, ahead of t0-gamma, TimesFM 3, Chronos-2 and Timestral with covariates and a LightGBM entry. Relayed by the vendor; the board itself was not opened here.",
+   "metric": "Elo",
+   "value": 1195,
+   "dataset": "EnergyBench by Foretec, six European zones, four targets",
+   "horizon": "day-ahead",
+   "baseline": "Chronos-2 with covariates (Elo 1170)",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": 53,
+   "citation_idx": 8,
+   "ci90": null
+  },
+  {
+   "text": "The fev-bench run took a median of 2.8 s per 100 series on one RTX 5090. No CPU timing is given in any source read.",
+   "metric": "seconds per 100 series",
+   "value": 2.8,
+   "dataset": "fev-bench, 100 tasks",
+   "horizon": null,
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 3,
+   "ci90": null
+  },
+  {
+   "text": "TimeH2O-v1 takes known-future covariates natively (values spanning history plus horizon); the tiny checkpoint does not.",
+   "metric": null,
+   "value": null,
+   "dataset": null,
+   "horizon": null,
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 7,
+   "ci90": null
+  },
+  {
+   "text": "The vendor states that data overlapping fev-bench, GIFT-Eval and TIME were excluded from training. No data cutoff date is given.",
+   "metric": null,
+   "value": null,
+   "dataset": null,
+   "horizon": null,
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  }
+ ],
+ "relevance": {
+  "target_match": 1,
+  "horizon_match": 1,
+  "covariates_match": 3,
+  "rationale": "A general-purpose forecasting model whose headline evidence is on mixed-domain benchmarks; no source read gives an hourly electric-load result of its own (target 1). The one energy-specific number is a vendor-relayed rank on a day-ahead electricity board with four targets, not all of them load, over 53 days. The benchmark numbers come with no stated horizon; they span the benchmarks' mixed horizons, and the model has no fixed horizon limit, so 168 hours is within reach (horizon 1). It takes numeric known-future covariates natively, so temperature can be supplied as our spec requires, although no source tests it with weather on load (covariates 3, on capability)."
+ },
+ "checks": {
+  "pre_registered": "no",
+  "training_overlap_risk": "high",
+  "independent_replication": "yes",
+  "notes": "pre_registered: no. The sources are a vendor model card, release post and leaderboard submissions; none describes a plan fixed before the results. training_overlap_risk is about our run and follows the date rule: the file listing (fetched) dates model.safetensors to commit 60b68fae on 2026-10-22 15:48 UTC. Of the 52 scored weeks (2025-11-10 to 2026-11-02) only two start after it (2026-10-26 and 2026-11-02), fewer than half, so high; fewer still if either is among the origins the protocol drops. The card names its training sets but gives no data cutoff, so whether PJM or EIA load up to October 2026 is in them could not be verified; the vendor's exclusion statement covers the public benchmarks only. independent_replication: yes, narrowly. In the GIFT-Eval pull request a benchmark maintainer writes that the submitted results were reproduced before the leaderboard was updated; that covers MASE 0.654 and CRPS 0.441 on GIFT-Eval. The fev-bench submission was merged with results and a rerun command, but the page does not say the maintainers reran it, and the FoundationForecast pull request sets up replication runs whose outcome was not read. Nobody was found to have tested the model on electricity load with weather covariates: the research task returned two load papers, both on other models. evidence_strength: moderate. Public leaderboards, public result files, a rerun on one of them and released (gated) weights; it is not strong because nothing was pre-registered, no test-window length is stated, no interval is given, and whether the compared models received the same covariates is not stated. The margins are small (50.83 against 50.39 SQL skill; 0.654 against 0.658 MASE). The headline rank is a snapshot: first of 32 with 91.9% as read by the vendor on 24 Oct 2026, second with 89.0% on the vendor's own page on 3 Dec 2026; a third-party mirror (research source, not fetched) puts it fifth by MASE skill score, and the FoundationForecast pull request describes it as third by skill score in late October. The official leaderboard pages were not opened, so the ranks are the vendor's reading. A press reprint (fetched, not a primary source) words the win rate as head-to-head comparisons won; it is an aggregate over tasks and models. An independent benchmark author (research source, not fetched) cautions that the model learns the 10% to 90% quantiles only and that the clipping and integer rounding used in the official runs move scores. Licence: the LICENSE file could not be read (failed fetch: the gated repository returned an access notice), so the name is from the Hub record and the terms from the vendor's summary: non-commercial, benchmarking and research allowed, production use needs a licence from H2O. Access: the repository is gated with automatic approval, so a download needs a Hugging Face token whose account has accepted H2O's conditions; that acceptance is Yuri's to give and was not checked or attempted here. Two statements in the research answer are not used: a pinned revision c556990 (the Hub record shows head 1310be78) and a release date of about 26 Oct (the weights date from 22 Oct). Not verified: CPU runtime for 52 windows against the 60-minute limit (the only timing is on a GPU); the electricity board behind the Elo figure; the GitHub repository and paper, which the card marks as coming soon. Budget used: 1 research task (standard), 0 searches, 11 pages fetched in 3 calls (1 failed)."
+ },
+ "evidence_strength": "moderate",
+ "license": "H2O Model Non-Commercial License v1.0 (weights; the h2ofm inference code is Apache-2.0)",
+ "license_ok_for_commercial": false,
+ "runnable_class": "ff_native_exog",
+ "label": "ACCEPT_RUN",
+ "label_reason": "A covariate-aware model release with public weights, a model card, merged leaderboard submissions and one maintainer rerun, and spec.yaml lists TimeH2O among the FoundationForecast wrappers that take temperature natively. Its evidence is general-benchmark only with narrow, snapshot-dependent margins, only 2 of 52 scored weeks start after the weights, and the run cannot start until Yuri accepts the gated non-commercial terms on Hugging Face.",
+ "implementation_hint": "models_ff/run_ff.py with h2oai/timeh2o-v1 (ff_native_exog: FoundationForecast TimeH2O wrapper, temperature_2m as known-future covariate through X_df), pinned at revision 1310be782553943a4c520d2810a98ce8f56b2709 (weights file from commit 60b68faeaec680f8c178ab990d2f732c3d3c3bf2, 2026-10-22). Before anything else: the repository is gated, so Yuri must accept H2O's conditions on the model page with the account behind HF_TOKEN in .env; do not accept on his behalf, and stop if the download is refused. models_ff/uv.lock already resolves h2ofm 0.43.1 under the pinned FoundationForecast commit cd67b608, which suggests the wrapper is in our pin; confirm the class imports before running. Download to models_cache/ and pass the snapshot path, since the wrapper takes no revision. Leave clip_nonnegative and snap_integer at their defaults (off) and say so; the official benchmark runs turn both on. It is a secondary row: gate origins first, CPU, and check the runtime against the 60-minute limit (no CPU timing is published). Report n_windows_after_weights (at most 2: origins 2026-10-26 and 2026-11-02) and label the row as weights inside the scored window; the licence goes on the leaderboard row. h2oai/timeh2o-v1-tiny (5.8M, univariate) is the fallback if CPU runtime is a problem, as an ff_univariate row.",
+ "receipt": null,
+ "provenance": {
+  "run_id": "20261203T225040_judge_youcom_timeh2o-v1_cd62",
+  "session_id": "be461879-dc5d-4da3-b6b7-9f489007e41f",
+  "cli_version": "2.1.323 (Claude Code)"
+ }
+}

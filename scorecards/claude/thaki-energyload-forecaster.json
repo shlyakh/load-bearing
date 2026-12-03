@@ -1,0 +1,124 @@
+{
+ "candidate_id": "thaki-energyload-forecaster",
+ "title": "Thaki-EnergyLoad-Forecaster v0.1",
+ "spec_version": "spec-v1",
+ "discovered_via": {
+  "url": "https://huggingface.co/ThakiCloud/Thaki-EnergyLoad-Forecaster-v0.1",
+  "provider": "claude",
+  "retrieved_at": "2026-12-03T22:59:36Z"
+ },
+ "candidate_type": "model_release",
+ "primary_sources": [
+  {
+   "url": "https://huggingface.co/ThakiCloud/Thaki-EnergyLoad-Forecaster-v0.1",
+   "kind": "hf_card",
+   "paraphrase": "Model card: three direct LightGBM models forecasting one meter's load 15 min, 1 h and 24 h ahead from its own 15-minute history, no weather input. Trained and tested on the UCI Portuguese customer dataset (test Jul-Dec 2014, 332 series) with MASE, MAE and peak F1 against naive baselines, bootstrap intervals, a reproduction script and a list of limits. Apache-2.0.",
+   "evidence_id": "5cdda490ea9f"
+  },
+  {
+   "url": "https://huggingface.co/api/models/ThakiCloud/Thaki-EnergyLoad-Forecaster-v0.1/tree/main?expand=true",
+   "kind": "hf_card",
+   "paraphrase": "File listing of the repository: the three weight files (model_h15m.txt, model_h1h.txt, model_h24h.txt) and every other file were last changed in commit 8f79a089a4deabb7ab2cb6d7def43b5677a7ace3 on 2026-11-01.",
+   "evidence_id": "7719a570ff36"
+  },
+  {
+   "url": "https://huggingface.co/api/models/ThakiCloud/Thaki-EnergyLoad-Forecaster-v0.1",
+   "kind": "hf_card",
+   "paraphrase": "Repository record: created and last modified 2026-11-01, head of main 8f79a089a4deabb7ab2cb6d7def43b5677a7ace3, licence apache-2.0, library lightgbm, not gated.",
+   "evidence_id": "262d0d6d6ce0"
+  },
+  {
+   "url": "https://huggingface.co/ThakiCloud/Thaki-EnergyLoad-Forecaster-v0.1/raw/main/MANIFEST.json",
+   "kind": "hf_card",
+   "paraphrase": "Manifest: names the training run, the UCI dataset with its DOI, licence and a hash of the dataset zip, and a digest for each shipped file. No software versions, runtime or evaluation numbers.",
+   "evidence_id": "4ffc507e38aa"
+  }
+ ],
+ "claims": [
+  {
+   "text": "The 15-minute-ahead model reaches MASE 0.517 on the test window; the best simple baseline (persistence) reaches 0.675. The card's paired-bootstrap 95% interval for the difference is [-0.176, -0.143].",
+   "metric": "MASE",
+   "value": 0.517,
+   "dataset": "UCI ElectricityLoadDiagrams20112014, 332 of 370 series, test 2014-07-01 to 2014-12-31",
+   "horizon": "15 minutes",
+   "baseline": "persistence (MASE 0.675)",
+   "baseline_same_inputs": "yes",
+   "test_window_days": 184,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "The 1-hour-ahead model reaches MASE 0.628 on the test window; the best simple baseline (1-day seasonal naive) reaches 1.003. The card's paired-bootstrap 95% interval for the difference is [-0.395, -0.356].",
+   "metric": "MASE",
+   "value": 0.628,
+   "dataset": "UCI ElectricityLoadDiagrams20112014, 332 of 370 series, test 2014-07-01 to 2014-12-31",
+   "horizon": "1 hour",
+   "baseline": "1-day seasonal naive (MASE 1.003)",
+   "baseline_same_inputs": "yes",
+   "test_window_days": 184,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "The 24-hour-ahead model reaches MASE 0.784 on the test window; the best simple baseline (persistence) reaches 1.003. The card's paired-bootstrap 95% interval for the difference is [-0.236, -0.202].",
+   "metric": "MASE",
+   "value": 0.784,
+   "dataset": "UCI ElectricityLoadDiagrams20112014, 332 of 370 series, test 2014-07-01 to 2014-12-31",
+   "horizon": "24 hours",
+   "baseline": "persistence (MASE 1.003)",
+   "baseline_same_inputs": "yes",
+   "test_window_days": 184,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "The models use only the meter's own load history and calendar features; no weather or other external input.",
+   "metric": null,
+   "value": null,
+   "dataset": null,
+   "horizon": null,
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "The card presents the release as a research baseline that is not validated for any grid, country or load type other than the UCI dataset.",
+   "metric": null,
+   "value": null,
+   "dataset": null,
+   "horizon": null,
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  }
+ ],
+ "relevance": {
+  "target_match": 2,
+  "horizon_match": 2,
+  "covariates_match": 1,
+  "rationale": "Electric load, but single customer meters at 15-minute resolution in kW, not hourly zonal load (target 2: the scale's 3 names hourly electric load; this is a neighbouring energy series). The longest horizon is 24 hours, a single point 96 steps ahead, against our 168-hour path (horizon 2). Inputs are load lags and calendar features only, with no weather and no way to pass a known-future covariate (covariates 1)."
+ },
+ "checks": {
+  "pre_registered": "no",
+  "training_overlap_risk": "high",
+  "independent_replication": "unknown",
+  "notes": "pre_registered: no; the card mentions no plan fixed before the results, and says the baseline was chosen on validation and that one series-exclusion rule partly uses test-period data. training_overlap_risk: follows the spec's date rule; the three weight files were committed on 2026-11-01 (commit 8f79a089, from the file listing), and of the 52 scored weeks (2025-11-10 to 2026-11-02) only 1 starts after that date, so high. The rule overstates the real exposure here: the card says training used only the UCI Portuguese data from 2011 to 2014, so the weights cannot have seen PJM load; this was read from the card, not checked against the training code, which is not published. independent_replication: unknown; two searches found only the model card and unrelated projects on the same dataset (not opened). evidence_strength: moderate; a public result with a reproduction script, a 184-day test window, baselines on the same load history and bootstrap intervals, but self-reported, not pre-registered, not replicated, on a public test set, and the comparison is against naive baselines only. The intervals on the card are 95% intervals for the MASE difference, so ci90 is null in every claim. runnable_class: the definition of not_runnable (no public weights or code, or too slow on CPU) does not fit literally, since weights and code are public, Apache-2.0 and LightGBM runs on CPU. It is used because the released models cannot produce our forecast: they need 15-minute input (our series is hourly), each emits one point at a fixed step (the longest 24 hours ahead), and they take no temperature. Interpolating our hourly load to 15 minutes or retraining for 168 hours would test a different model, not this release. Not verified: the card's numbers were not re-computed with reproduce_eval.py; energy_forecaster.py and feature_schema.json were not opened, so the input requirements are as the card states them; the Korean model card was not read; the training script is not in the repository. Local context: harness/baselines.py already has LightGBM rows with temperature, so a retrained load-lag LightGBM would add little."
+ },
+ "evidence_strength": "moderate",
+ "license": "Apache-2.0 (weights and code; training data CC BY 4.0, not included)",
+ "license_ok_for_commercial": true,
+ "runnable_class": "not_runnable",
+ "label": "REJECT",
+ "label_reason": "Off target for our benchmark: the release forecasts single customer meters at 15-minute resolution up to 24 hours ahead with no weather input, and its fixed-step weights cannot produce an hourly 168-hour zonal forecast or take temperature. The evidence itself is sourced and reproducible (model card, weights, reproduction script, 184-day test), so the rejection is about fit, not about support for the claim.",
+ "implementation_hint": "No run planned. Not in runnable_models; the weights (ThakiCloud/Thaki-EnergyLoad-Forecaster-v0.1 at revision 8f79a089a4deabb7ab2cb6d7def43b5677a7ace3) expect a 15-minute series and give one point each at 15 min, 1 h and 24 h. A benchmark row would need a retrained model for hourly data and 168 hours, which is a new model rather than this release and overlaps with the LightGBM rows already in harness/baselines.py.",
+ "receipt": null,
+ "provenance": {
+  "run_id": "20261203T225715_judge_claude_thaki-energyload-forecaster_6789",
+  "session_id": "662a79c7-5256-4156-ac09-f4c03faf1a01",
+  "cli_version": "2.1.323 (Claude Code)"
+ }
+}

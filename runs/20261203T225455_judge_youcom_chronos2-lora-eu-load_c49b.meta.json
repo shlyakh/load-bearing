@@ -1,0 +1,113 @@
+{
+ "run_id": "20261203T225455_judge_youcom_chronos2-lora-eu-load_c49b",
+ "skill": "judge",
+ "provider": "youcom",
+ "args": [
+  "chronos2-lora-eu-load"
+ ],
+ "note": "Weekly run. The candidate row is in candidates/merged/queue_2026-12-03.jsonl. Write the scorecard to scorecards/youcom/chronos2-lora-eu-load.json.",
+ "model_requested": "claude-fable-5-2",
+ "provider_tools_allowed": [
+  "mcp__you-com__you-search",
+  "mcp__you-com__you-contents",
+  "mcp__you-com__you-research"
+ ],
+ "provider_tools_denied": [
+  "WebSearch",
+  "WebFetch"
+ ],
+ "mcp_server": {
+  "name": "you-com",
+  "url": "https://api.you.com/mcp?tools=you-search,you-contents,you-research"
+ },
+ "mcp_servers": [
+  {
+   "name": "you-com",
+   "status": "connected"
+  }
+ ],
+ "search_tools_present": [
+  "mcp__you-com__you-contents",
+  "mcp__you-com__you-research",
+  "mcp__you-com__you-search"
+ ],
+ "git_commit": "29a7fca-dirty",
+ "cli_version": "2.1.323 (Claude Code)",
+ "started_at": "2026-12-03T22:54:55+00:00",
+ "wall_seconds": 234.9,
+ "exit_code": 0,
+ "timed_out": false,
+ "session_id": "04291785-e8e2-4dad-90cb-06c48ca409be",
+ "is_error": false,
+ "api_error_status": null,
+ "error_text": null,
+ "num_turns": 57,
+ "total_cost_usd": 3.0811089999999997,
+ "usage": {
+  "input_tokens": 44,
+  "cache_creation_input_tokens": 111190,
+  "cache_read_input_tokens": 1740585,
+  "output_tokens": 23840,
+  "output_tokens_details": {
+   "thinking_tokens": 3882
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 111190,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1236,
+    "cache_read_input_tokens": 126494,
+    "cache_creation_input_tokens": 705,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 705
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-fable-5-2": {
+   "inputTokens": 44,
+   "outputTokens": 23840,
+   "cacheReadInputTokens": 1740585,
+   "cacheCreationInputTokens": 111190,
+   "webSearchRequests": 0,
+   "costUSD": 3.0811089999999997,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3882,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 111190,
+   "canonicalModel": "claude-fable-5-2",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 5,
+  "Grep": 9,
+  "ToolSearch": 1,
+  "Bash": 30,
+  "Glob": 1,
+  "mcp__you-com__you-contents": 3,
+  "mcp__you-com__you-research": 5,
+  "Write": 1,
+  "Edit": 1
+ },
+ "failure": null,
+ "scorecards_stamped": [
+  "scorecards/youcom/chronos2-lora-eu-load.json"
+ ]
+}
