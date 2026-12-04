@@ -1,0 +1,166 @@
+{
+ "candidate_id": "timeh2o-v1",
+ "title": "TimeH2O-v1: H2O.ai's time series foundation model",
+ "spec_version": "spec-v1",
+ "discovered_via": {
+  "url": "https://huggingface.co/h2oai/timeh2o-v1",
+  "provider": "claude",
+  "retrieved_at": "2026-12-03T22:52:15Z"
+ },
+ "candidate_type": "model_release",
+ "primary_sources": [
+  {
+   "url": "https://huggingface.co/h2oai/timeh2o-v1",
+   "kind": "hf_card",
+   "paraphrase": "Model card: about 108M parameters, zero-shot quantile forecasts, context up to 16,384 steps, optional covariates. Gated, non-commercial licence. Vendor-reported GIFT-Eval and fev-bench scores against Timestral-209M, t0-gamma, TimesFM-3 and Chronos-2. Lists training datasets and says benchmark-overlapping ones were excluded. Paper and code repository marked coming soon.",
+   "evidence_id": "3085c2e0aa8e"
+  },
+  {
+   "url": "https://h2o.ai/blog/2026/timeh2o-foundation-models",
+   "kind": "blog",
+   "paraphrase": "Vendor release post (2026-10-26). States first of 32 models on fev-bench as of 24 Oct 2026 (win rate 91.9%, skill 50.8 over 100 tasks) and the lowest GIFT-Eval MASE and CRPS among zero-shot entries. Covariates come through an adapter on a frozen univariate model; temperature for energy demand is an illustration only. Weights non-commercial; inference code Apache-2.0.",
+   "evidence_id": "f4d479482fe2"
+  },
+  {
+   "url": "https://huggingface.co/api/models/h2oai/timeh2o-v1/tree/main?expand=true",
+   "kind": "hf_card",
+   "paraphrase": "File listing of the weights repository: model.safetensors (435 MB) was last changed in commit 60b68faeaec680f8c178ab990d2f732c3d3c3bf2 on 2026-10-22; the head of main (1310be78, 2026-10-27) changed only the README.",
+   "evidence_id": "8ff376fbd0c7"
+  },
+  {
+   "url": "https://pypi.org/pypi/h2ofm/json",
+   "kind": "docs",
+   "paraphrase": "Metadata of the h2ofm inference package, version 0.43.1 (2026-10-27), Apache-2.0, Python 3.12+. Says the timeh2o-v1 checkpoint takes future covariates spanning history plus horizon and no past-only covariates, and that the package runs on CPU and CUDA. No source repository is linked.",
+   "evidence_id": "f8017016404b"
+  },
+  {
+   "url": "https://huggingface.co/api/models/h2oai/timeh2o-v1",
+   "kind": "hf_card",
+   "paraphrase": "Repository record: created 2026-10-22, last modified 2026-10-27, head of main 1310be782553943a4c520d2810a98ce8f56b2709, gated (automatic approval), licence named h2o-model-non-commercial-licence-v1.0. The benchmark results in the card metadata are not marked verified.",
+   "evidence_id": "2f724d123039"
+  }
+ ],
+ "claims": [
+  {
+   "text": "As of 24 October 2026 TimeH2O-v1 ranks first of 32 models on fev-bench.",
+   "metric": "rank",
+   "value": 1,
+   "dataset": "fev-bench (100 tasks)",
+   "horizon": null,
+   "baseline": "the other 31 models on the leaderboard, including Timestral-209M, t0-gamma, TimesFM-3 and Chronos-2",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "TimeH2O-v1 has a win rate of 91.9% on fev-bench.",
+   "metric": "win rate (%)",
+   "value": 91.9,
+   "dataset": "fev-bench (100 tasks)",
+   "horizon": null,
+   "baseline": "the other 31 models on the leaderboard",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "TimeH2O-v1 reaches an SQL skill score of 50.83 on fev-bench; Timestral-209M reaches 50.39 and Chronos-2 47.28.",
+   "metric": "SQL skill score",
+   "value": 50.83,
+   "dataset": "fev-bench",
+   "horizon": null,
+   "baseline": "Timestral-209M (50.39), Chronos-2 (47.28)",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "TimeH2O-v1 reaches a MASE skill score of 39.95 on fev-bench; Timestral-209M reaches 39.49 and Chronos-2 35.50.",
+   "metric": "MASE skill score",
+   "value": 39.95,
+   "dataset": "fev-bench",
+   "horizon": null,
+   "baseline": "Timestral-209M (39.49), Chronos-2 (35.50)",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "TimeH2O-v1 scores MASE 0.654 on GIFT-Eval; Timestral-209M scores 0.658 and Chronos-2 0.698.",
+   "metric": "MASE",
+   "value": 0.654,
+   "dataset": "GIFT-Eval",
+   "horizon": null,
+   "baseline": "Timestral-209M (0.658), Chronos-2 (0.698)",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "TimeH2O-v1 scores CRPS 0.441 on GIFT-Eval; Timestral-209M scores 0.446 and Chronos-2 0.485.",
+   "metric": "CRPS",
+   "value": 0.441,
+   "dataset": "GIFT-Eval",
+   "horizon": null,
+   "baseline": "Timestral-209M (0.446), Chronos-2 (0.485)",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "The timeh2o-v1 checkpoint accepts known-future covariates that span history plus horizon; it takes no past-only covariates.",
+   "metric": null,
+   "value": null,
+   "dataset": null,
+   "horizon": null,
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 3,
+   "ci90": null
+  },
+  {
+   "text": "Datasets overlapping with fev-bench, GIFT-Eval and TIME were excluded from training.",
+   "metric": null,
+   "value": null,
+   "dataset": null,
+   "horizon": null,
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  }
+ ],
+ "relevance": {
+  "target_match": 1,
+  "horizon_match": 1,
+  "covariates_match": 3,
+  "rationale": "A general-purpose forecasting model: its evidence is on mixed-domain benchmarks, with no hourly electric-load result; energy demand with temperature appears in the release post only as an illustration (target 1). The benchmark horizons were not found in the sources read; the card's only example is 24 steps and it states no horizon limit, so our 168 hours are within reach (horizon 1). The checkpoint takes known-future covariates over history plus horizon, so temperature can be supplied as our spec requires, although no source tests it with weather (covariates 3, on capability)."
+ },
+ "checks": {
+  "pre_registered": "no",
+  "training_overlap_risk": "high",
+  "independent_replication": "unknown",
+  "notes": "pre_registered: no; the sources are a vendor model card, release post and package metadata, none describing a plan fixed before the results. training_overlap_risk: the weights file model.safetensors was committed on 2026-10-22 (commit 60b68fae, read from the Hugging Face file listing); of the 52 scored weeks (2025-11-10 to 2026-11-02) only 2 start after that date (2026-10-26, 11-02), fewer than half, so high. The card lists training collections (Chronos datasets, GiftEvalPretrain, LOTSA and others) but no data cutoff, and whether PJM or EIA load is in them was not verified; the card's exclusion statement covers the public benchmarks, not our series. The card and the release post describe the exclusion differently (overlapping datasets for fev-bench, GIFT-Eval and TIME on the card; scored periods of fev-bench, GIFT-Eval and M4 in the post). independent_replication: unknown; two searches found only vendor material, press-release reprints and trade press repeating the vendor numbers (not opened), and nothing on electricity load. evidence_strength: moderate; the numbers refer to public leaderboards and the weights and inference code are obtainable, but they are vendor-reported, not pre-registered, with no paper, no source repository, no intervals, no stated test-window length, and nothing on whether compared models had the same covariates. Not verified: the fev-bench rank, win rate and model count against the leaderboard itself (the leaderboard page returned no rows) and the metadata results are not marked verified; the licence terms (LICENSE returned HTTP 401 because the repository is gated; only the licence name and the post's non-commercial description were read); the AIwire item in the candidate row (HTTP 403, not used); CPU runtime on our laptop against the 60-minute limit. Access: the repository is gated with automatic approval, so someone must accept H2O's conditions with a Hugging Face account before the weights can be downloaded; the judge did not do this. Local state: h2ofm 0.43.1 is already in models_ff/uv.lock, but models_ff/run_ff.py has no TimeH2O entry and models_cache/ holds no snapshot. The tiny variant (5.8M, no covariates) is not the judged model."
+ },
+ "evidence_strength": "moderate",
+ "license": "H2O Model Non-Commercial License v1.0 (weights; terms not read, repository gated). h2ofm inference code is Apache-2.0.",
+ "license_ok_for_commercial": false,
+ "runnable_class": "ff_native_exog",
+ "label": "ACCEPT_RUN",
+ "label_reason": "A covariate-aware model release with a model card, downloadable weights and an Apache-2.0 inference package, listed in our spec as runnable through FoundationForecast with temperature. Its evidence is vendor-reported general-benchmark scores with no paper or load result, the weights are gated and non-commercial, and their date (2026-10-22) leaves 2 of 52 scored weeks after it, so the run is secondary and must carry that label.",
+ "implementation_hint": "models_ff/run_ff.py through the FoundationForecast TimeH2O wrapper (ff_native_exog, temperature_2m as known-future covariate over history plus horizon), weights h2oai/timeh2o-v1 pinned at revision 1310be782553943a4c520d2810a98ce8f56b2709 (weights file from commit 60b68faeaec680f8c178ab990d2f732c3d3c3bf2, 2026-10-22). Before running: accept the gate conditions on Hugging Face and read the LICENSE (a person, not the agent), download the snapshot into models_cache/, add a TimeH2O entry to run_ff.py, and confirm the wrapper in the pinned FoundationForecast commit passes X_df to h2ofm 0.43.1. Report n_windows_after_weights = 2 of 52. Secondary row; non-commercial weights.",
+ "receipt": null,
+ "provenance": {
+  "run_id": "20261203T224954_judge_claude_timeh2o-v1_0614",
+  "session_id": "6e5f0f77-355a-4e26-949a-f1ab89201cdb",
+  "cli_version": "2.1.323 (Claude Code)"
+ }
+}

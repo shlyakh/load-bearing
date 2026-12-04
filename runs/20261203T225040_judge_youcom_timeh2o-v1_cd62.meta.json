@@ -1,0 +1,111 @@
+{
+ "run_id": "20261203T225040_judge_youcom_timeh2o-v1_cd62",
+ "skill": "judge",
+ "provider": "youcom",
+ "args": [
+  "timeh2o-v1"
+ ],
+ "note": "Weekly run. The candidate row is in candidates/merged/queue_2026-12-03.jsonl. Write the scorecard to scorecards/youcom/timeh2o-v1.json.",
+ "model_requested": "claude-fable-5-2",
+ "provider_tools_allowed": [
+  "mcp__you-com__you-search",
+  "mcp__you-com__you-contents",
+  "mcp__you-com__you-research"
+ ],
+ "provider_tools_denied": [
+  "WebSearch",
+  "WebFetch"
+ ],
+ "mcp_server": {
+  "name": "you-com",
+  "url": "https://api.you.com/mcp?tools=you-search,you-contents,you-research"
+ },
+ "mcp_servers": [
+  {
+   "name": "you-com",
+   "status": "connected"
+  }
+ ],
+ "search_tools_present": [
+  "mcp__you-com__you-contents",
+  "mcp__you-com__you-research",
+  "mcp__you-com__you-search"
+ ],
+ "git_commit": "29a7fca-dirty",
+ "cli_version": "2.1.323 (Claude Code)",
+ "started_at": "2026-12-03T22:50:40+00:00",
+ "wall_seconds": 254.6,
+ "exit_code": 0,
+ "timed_out": false,
+ "session_id": "be461879-dc5d-4da3-b6b7-9f489007e41f",
+ "is_error": false,
+ "api_error_status": null,
+ "error_text": null,
+ "num_turns": 52,
+ "total_cost_usd": 3.1353808,
+ "usage": {
+  "input_tokens": 42,
+  "cache_creation_input_tokens": 106771,
+  "cache_read_input_tokens": 1577944,
+  "output_tokens": 27778,
+  "output_tokens_details": {
+   "thinking_tokens": 4309
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 106771,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1342,
+    "cache_read_input_tokens": 115260,
+    "cache_creation_input_tokens": 7520,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 7520
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-fable-5-2": {
+   "inputTokens": 42,
+   "outputTokens": 27778,
+   "cacheReadInputTokens": 1577944,
+   "cacheCreationInputTokens": 106771,
+   "webSearchRequests": 0,
+   "costUSD": 3.1353808,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 4309,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 106771,
+   "canonicalModel": "claude-fable-5-2",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Bash": 37,
+  "ToolSearch": 1,
+  "mcp__you-com__you-contents": 3,
+  "mcp__you-com__you-research": 4,
+  "Read": 1,
+  "Grep": 4,
+  "Write": 1
+ },
+ "failure": null,
+ "scorecards_stamped": [
+  "scorecards/youcom/timeh2o-v1.json"
+ ]
+}

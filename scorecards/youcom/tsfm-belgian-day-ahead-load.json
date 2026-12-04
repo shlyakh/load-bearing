@@ -1,0 +1,209 @@
+{
+ "candidate_id": "tsfm-belgian-day-ahead-load",
+ "title": "Zero-shot foundation models on Belgian day-ahead electricity load",
+ "spec_version": "spec-v1",
+ "discovered_via": {
+  "url": "https://github.com/KlitiHamataj/tsfm-belgian-load-forecast",
+  "provider": "claude",
+  "retrieved_at": "2026-12-03T22:58:00Z"
+ },
+ "candidate_type": "practitioner_backtest",
+ "primary_sources": [
+  {
+   "url": "https://github.com/KlitiHamataj/tsfm-belgian-load-forecast",
+   "kind": "github",
+   "paraphrase": "README, results filled 20 Nov 2026. Over the 365 days of 2025, zero-shot Chronos-2 with calendar and temperature covariates scores 2.96% pooled WAPE against 3.04% for Elia's published day-ahead forecast; the paired gap spans zero. Timestral 123M and t0-gamma reach 2.88% but their weights postdate the test year. States its limits: settings chosen on 2025, no trained baseline.",
+   "evidence_id": "b07c9948dbda"
+  },
+  {
+   "url": "https://github.com/KlitiHamataj/tsfm-belgian-load-forecast/blob/main/results/leaderboard/summary.md",
+   "kind": "github",
+   "paraphrase": "Full results file: every model at 15 to 90 days of context, with and without covariates; pooled WAPE with 95% bootstrap intervals over days, MAE, RMSE, quantile metrics, slices by holiday, weekday and month, paired differences and sign tests against the Elia forecast, and CPU latency.",
+   "evidence_id": "6907d070a50f"
+  },
+  {
+   "url": "https://github.com/KlitiHamataj/tsfm-belgian-load-forecast/blob/main/configs/protocol.yaml",
+   "kind": "github",
+   "paraphrase": "Protocol file: 15-minute data, one origin a day at 18:00 Brussels, 24 unscored bridge steps, scored 1 Jan to 31 Dec 2025, nothing before 2024 read. Names chronos-2 as the primary comparison model and the Elia forecast as reference; raw-file hashes; covariate sets none, calendar, full. Last changed 20 Nov 2026; not a plan dated before the results.",
+   "evidence_id": "2f4cffd843ff"
+  },
+  {
+   "url": "https://github.com/KlitiHamataj/tsfm-belgian-load-forecast/blob/main/model_cards/chronos-2.md",
+   "kind": "github",
+   "paraphrase": "The repository's Chronos-2 card: amazon/chronos-2 at revision 29ec3766, weights file dated 2025-10-30, Apache 2.0, context cut to 8192 steps (85.3 days), all four covariates given as past and known-future. No training cutoff is published; no Belgian load in the disclosed training sets; November and December 2025 fall after the weights.",
+   "evidence_id": "003ed99bfabe"
+  },
+  {
+   "url": "https://github.com/KlitiHamataj/tsfm-belgian-load-forecast/blob/main/model_cards/elia_reference.md",
+   "kind": "github",
+   "paraphrase": "Reference card: the Elia row is the ods001 column holding the day-ahead forecast as of 18:00 the day before, with its P10 and P90, read straight from the file. Its pooled 2025 WAPE of 3.036% is an acceptance gate. Elia's model, inputs and training data are not public.",
+   "evidence_id": "3353705644ca"
+  },
+  {
+   "url": "https://huggingface.co/api/models/amazon/chronos-2/commits/main",
+   "kind": "hf_card",
+   "paraphrase": "Commit list of the central model's weights repository: weights and config added 2025-10-30 14:58 UTC (95a9710e); the nine later commits, to 2026-06-05 (head 29ec3766), are README, tag and deployment-guide changes by their titles. No per-file dates.",
+   "evidence_id": "d67e199eeeac"
+  },
+  {
+   "url": "https://huggingface.co/api/models/amazon/chronos-2",
+   "kind": "hf_card",
+   "paraphrase": "Hub record of the central model: not gated, licence apache-2.0, head 29ec3766, created 2025-10-30, about 119.5M parameters in one safetensors file, training datasets tagged as the Chronos datasets and GIFT-Eval pretrain.",
+   "evidence_id": "d33d62d68de3"
+  }
+ ],
+ "claims": [
+  {
+   "text": "Zero-shot Chronos-2 with calendar and temperature covariates (60 days of context) has a pooled WAPE of 2.96% over the 365 days of 2025, 95% interval 2.75 to 3.17, against 3.04% (2.85 to 3.23) for Elia's published day-ahead forecast. The intervals are 95%, so ci90 is empty. Context length and covariate set were chosen on 2025 itself.",
+   "metric": "pooled WAPE, percent",
+   "value": 2.96,
+   "dataset": "Belgian total load, Elia ods001, 15-minute, 365 daily windows, 1 Jan to 31 Dec 2025",
+   "horizon": "day-ahead: issued 18:00 local, next calendar day scored (92 to 100 quarter-hours)",
+   "baseline": "Elia's published day-ahead forecast (3.04%)",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": 365,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "The paired difference in WAPE, Chronos-2 with covariates minus the Elia forecast, is -0.07 percentage points with a 95% bootstrap interval over days of -0.27 to +0.12, so the direction is not established. At 30 to 90 days of context the difference is -0.04 to -0.07 pp and every interval spans zero.",
+   "metric": "paired WAPE difference, percentage points",
+   "value": -0.07,
+   "dataset": "Belgian total load, 365 paired days of 2025",
+   "horizon": "day-ahead",
+   "baseline": "Elia's published day-ahead forecast",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": 365,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "Chronos-2 with covariates has the lower daily error on 211 of the 365 days (sign test p about 0.003), although the pooled difference is within noise: it wins on more days and loses by more on a few.",
+   "metric": "days with lower error than the baseline, of 365",
+   "value": 211,
+   "dataset": "Belgian total load, 365 paired days of 2025",
+   "horizon": "day-ahead",
+   "baseline": "Elia's published day-ahead forecast",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": 365,
+   "citation_idx": 1
+  },
+  {
+   "text": "Adding the covariates lowers Chronos-2's pooled WAPE from 3.17% to 2.96% at 60 days of context (-0.21 pp; -0.14 to -0.22 pp from 30 days up, nothing at 15 days). No interval is given for this difference, and the calendar and holiday columns are added together with temperature, so it is not the effect of temperature alone.",
+   "metric": "WAPE difference, with covariates minus without, percentage points",
+   "value": -0.21,
+   "dataset": "Belgian total load, 365 days of 2025",
+   "horizon": "day-ahead",
+   "baseline": "Chronos-2 on load history only (3.17%)",
+   "baseline_same_inputs": "partly",
+   "test_window_days": 365,
+   "citation_idx": 1
+  },
+  {
+   "text": "Without covariates Chronos-2 is slightly behind the Elia forecast: +0.14 pp at 60 days of context, 95% interval -0.09 to +0.38.",
+   "metric": "paired WAPE difference, percentage points",
+   "value": 0.14,
+   "dataset": "Belgian total load, 365 paired days of 2025",
+   "horizon": "day-ahead",
+   "baseline": "Elia's published day-ahead forecast",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": 365,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "With only 15 days of context Chronos-2 with covariates is worse than the Elia forecast: +0.27 pp, 95% interval 0.04 to 0.50.",
+   "metric": "paired WAPE difference, percentage points",
+   "value": 0.27,
+   "dataset": "Belgian total load, 365 paired days of 2025",
+   "horizon": "day-ahead",
+   "baseline": "Elia's published day-ahead forecast",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": 365,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "Against the best naive baseline in the study (a day-type-matched exponentially weighted seasonal average, 3.84% WAPE) Chronos-2 with covariates is at 2.96%, a ratio of 0.77 (computed here, not printed in the source). The baseline uses no temperature.",
+   "metric": "WAPE ratio, Chronos-2 with covariates over the best naive baseline",
+   "value": 0.77,
+   "dataset": "Belgian total load, 365 days of 2025",
+   "horizon": "day-ahead",
+   "baseline": "exponentially weighted seasonal average matched on day type (3.84%)",
+   "baseline_same_inputs": "no",
+   "test_window_days": 365,
+   "citation_idx": 0
+  },
+  {
+   "text": "On the 9 weekday public holidays of 2025 Chronos-2 with covariates (which include a holiday flag) scores 7.06% WAPE against 3.42% for the Elia forecast; without covariates it is at about 11.7%. No interval is reported for this slice.",
+   "metric": "pooled WAPE, percent, weekday public holidays",
+   "value": 7.06,
+   "dataset": "Belgian total load, 9 weekday public holidays of 2025",
+   "horizon": "day-ahead",
+   "baseline": "Elia's published day-ahead forecast (3.42%)",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": 365,
+   "citation_idx": 0
+  },
+  {
+   "text": "On the days that are not public holidays Chronos-2 with covariates scores 2.87% WAPE against 3.02% for the Elia forecast.",
+   "metric": "pooled WAPE, percent, non-holiday days",
+   "value": 2.87,
+   "dataset": "Belgian total load, non-holiday days of 2025",
+   "horizon": "day-ahead",
+   "baseline": "Elia's published day-ahead forecast (3.02%)",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": 365,
+   "citation_idx": 0
+  },
+  {
+   "text": "Timestral 123M with covariates (75 days of context) has the lowest pooled WAPE, 2.88% (95% interval 2.67 to 3.09); paired difference to the Elia forecast -0.16 pp (-0.36 to +0.04). Its weights date from 15 Oct 2026, after the test year, and its training data is undisclosed, so the source marks the result as not contamination-safe.",
+   "metric": "pooled WAPE, percent",
+   "value": 2.88,
+   "dataset": "Belgian total load, 365 days of 2025",
+   "horizon": "day-ahead",
+   "baseline": "Elia's published day-ahead forecast (3.04%)",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": 365,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "Timestral 209M with covariates (60 days of context) scores 2.97% WAPE (95% interval 2.75 to 3.19); paired difference to the Elia forecast -0.07 pp (-0.28 to +0.14). Same contamination caveat as the 123M model.",
+   "metric": "pooled WAPE, percent",
+   "value": 2.97,
+   "dataset": "Belgian total load, 365 days of 2025",
+   "horizon": "day-ahead",
+   "baseline": "Elia's published day-ahead forecast (3.04%)",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": 365,
+   "citation_idx": 0,
+   "ci90": null
+  }
+ ],
+ "relevance": {
+  "target_match": 3,
+  "horizon_match": 2,
+  "covariates_match": 3,
+  "rationale": "Electric load of a whole system (Belgium, about 9 GW on average by the MAE and WAPE given), at 15-minute rather than hourly resolution; scored 3 with that caveat. The horizon is day-ahead: issued at 18:00 local for the next calendar day, with the six hours in between predicted but not scored, against our 168 hours from Monday 00:00. Temperature enters as a known-future input and is a forecast, not an observation (Open-Meteo's one-day-old run), which is our forecast regime rather than oracle; it is one grid point and has no issue times, so it is not lead-matched in our sense. Calendar and holiday columns are given alongside temperature, where we give temperature only. The reference is the operator's own published forecast, which we do not have for PJM zones in the harness; our receipt baseline is the temperature-only regression. It bears on us directly: the central model is Chronos-2 with temperature, the model of our primary comparison, tested over a full year with paired intervals, and its holiday finding matches what earlier candidates reported."
+ },
+ "checks": {
+  "pre_registered": "no",
+  "training_overlap_risk": "low",
+  "independent_replication": "unknown",
+  "notes": "Central model: Chronos-2 with the full covariate set. It is the model whose number carries the README's headline and the one the repository's protocol file names as primary; Timestral (5M, 28M, 123M, 209M) and t0-gamma are the others, and the candidate row's claim names Timestral beside it. pre_registered: no. The evaluation is retrospective on 2025, run in October and November 2026; the README says context length and covariate set were selected on the test year, and the protocol file was last changed on 20 Nov 2026. Neither the repository pages read nor the research task found a registration or a plan dated before the results. training_overlap_risk is about our run and follows the date rule: the commit list (fetched) dates the Chronos-2 weights to 2025-10-30 14:58 UTC, with later commits being text and tag changes by their titles (no per-file dates in the listing). That is before our first scored week (2025-11-10), so low: all 52 scored weeks start after the weights. For the study's own test the picture is different: ten months of its 2025 test year precede the weights, no training cutoff is published, and the repository judges exposure to Elia data unlikely but not excluded; the Chronos-2 paper's dataset list was not read here. If Timestral 209M were run as a secondary row the risk would be high: the README dates its weights to 15 Oct 2026, leaving 3 of 52 scored weeks after them. independent_replication: unknown. One research task and one search found no rerun, write-up or dispute; the repository has no stars or forks. The research answer named related work, none fetched and none cited as evidence: a German day-ahead load repository with Chronos-2 in an ensemble ahead of the TSO forecast, a live European day-ahead benchmark that includes Belgium, a TSO-load paper with Chronos-2 and TabPFN-TS, a cross-grid benchmark where Chronos-2 misses special events, and another Belgian load study frozen before scoring that does not test Chronos-2. None reruns this benchmark. Two statements in the research answer were not backed by its own snippets (that the TSO paper is Belgian with 2.44%, and the 13.6% figure for the other Belgian study) and are not used. evidence_strength: moderate. Public code, hashed public data, a download script, pinned weights, 365 test days, paired intervals and the author's own cautious reading; it is not strong because it is neither pre-registered nor replicated, the settings were picked on the test year, and the reference is an operator forecast whose inputs and method are unknown, so baseline_same_inputs is 'unknown' on those claims, not 'yes'. The headline is also a parity statement (interval spans zero), not a win. Open points on the reference: Elia's own load page (fetched) describes its day-ahead forecast as a D+1 snapshot updated at 8:45 a.m., while the repository reports using a column named for 6 PM; which snapshot the column holds could not be checked, because the dataset's information page came back empty (failed fetch, recorded). If the column were an earlier snapshot than 18:00 the models would have had more recent load than the operator did. The repository also notes that the load history is as published in October 2026 and may have been revised after the fact. Other weak points: temperature has no issue times; one weather point for a country; 9 holidays decide part of the comparison; no trained baseline. Intervals in the source are 95% bootstrap over days, so ci90 is empty and the intervals are in the claim text. The 0.77 ratio is computed here. Not verified: the raw results beyond the Chronos-2 and Elia rows of the summary file (the Timestral and t0-gamma rows were taken from the README table); the code itself; that a fresh download reproduces the numbers; the dashboard. Budget used: 1 research task (standard), 1 search, 10 pages fetched (1 failed)."
+ },
+ "evidence_strength": "moderate",
+ "license": "Apache-2.0",
+ "license_ok_for_commercial": true,
+ "runnable_class": "direct_adapter",
+ "label": "ACCEPT_RUN",
+ "label_reason": "Relevant (system electric load, day-ahead, forecast temperature as a known-future input) with a public repository as primary source, and its headline model, zero-shot Chronos-2 with temperature, is in runnable_models and is the model of our own primary comparison, so the result can be re-measured now. What transfers is limited: the study's reference is the operator's forecast and the claim is parity within the interval, while ours is a week-ahead ratio against the temperature-only regression; the evidence is moderate (a full year, reproducible, but settings chosen on the test year and no replication).",
+ "implementation_hint": "Central model amazon/chronos-2 (direct_adapter, models/chronos2.py, temperature: true; the study pins revision 29ec3766 with weights dated 2025-10-30, so all 52 scored weeks start after the weights). This is the chronos2_temperature entry of the primary comparison in protocol.yaml, so the receipt should be read from that leaderboard row against the temperature-only regression, per zone, in the forecast regime (the study used forecast temperature), with oracle reported separately; check that the row exists at the current protocol version before any new run. Differences to state: 168 h from Monday 00:00 against next-day from 18:00; two PJM zones, hourly, against national Belgian load at 15 minutes; temperature only against temperature plus day of week, hour and a holiday flag; our context length against 60 days chosen on the test year; and no operator forecast as reference on our side, so the study's parity-with-the-operator statement itself cannot be re-measured, only whether Chronos-2 with temperature beats a simple temperature baseline. The study's covariate effect (about -0.2 pp) would need a Chronos-2 load-only row from the same checkpoint for comparison; if one is not on the leaderboard it is a secondary row under a new protocol version with a DEVIATIONS.md line, gate origins first. Its holiday finding suggests reporting holiday weeks apart, with their count. Other models in the study: mistralai/Timestral-209M is ff_native_exog (models_ff/run_ff.py) but its weights fall inside our scored window (3 of 52 weeks after 15 Oct 2026 by the date the source gives), so any row carries that label; t0-gamma and the smaller Timestral sizes are FoundationForecast wrappers not run today.",
+ "receipt": null,
+ "provenance": {
+  "run_id": "20261203T224549_judge_youcom_tsfm-belgian-day-ahead-load_dcd5",
+  "session_id": "ce6650f0-8c38-4865-8126-cec70603793c",
+  "cli_version": "2.1.323 (Claude Code)"
+ }
+}

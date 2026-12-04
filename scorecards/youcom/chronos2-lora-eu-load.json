@@ -1,0 +1,190 @@
+{
+ "candidate_id": "chronos2-lora-eu-load",
+ "title": "chronos2-lora-eu-load: a Chronos-2 LoRA adapter for European day-ahead load",
+ "spec_version": "spec-v1",
+ "discovered_via": {
+  "url": "https://huggingface.co/HarrisDe/chronos2-lora-eu-load",
+  "provider": "claude",
+  "retrieved_at": "2026-12-03T22:57:30Z"
+ },
+ "candidate_type": "model_release",
+ "primary_sources": [
+  {
+   "url": "https://huggingface.co/HarrisDe/chronos2-lora-eu-load",
+   "kind": "hf_card",
+   "paraphrase": "Model card. Apache-2.0 LoRA adapter for amazon/chronos-2, trained on OPSD (ENTSO-E) hourly load of DE, ES, FR, GR and IT, 2015-2017, 500 steps on CPU, context 1344 h, prediction 24 h. Day-ahead mean MASE over 2019: seasonal naive 1.004, LightGBM 0.497, Chronos-2 zero-shot 0.402, with the adapter 0.387. Selected on 2018, scored once on 2019. No weather inputs mentioned.",
+   "evidence_id": "83310a901bc1"
+  },
+  {
+   "url": "https://github.com/HarrisDe/gridcast",
+   "kind": "github",
+   "paraphrase": "The author's repository (MIT code, last commit 16 Nov 2026) with backtest, fine-tuning and evaluation scripts. README gives the 2019 table per country, the 2018 validation tables, the time split, CPU run times, and a note that the LightGBM baseline is deliberately simple (no weather, no holidays, untuned). All models use load history only. No intervals and no results files.",
+   "evidence_id": "4e8c6908d1cf"
+  },
+  {
+   "url": "https://huggingface.co/api/models/HarrisDe/chronos2-lora-eu-load/tree/main?expand=true",
+   "kind": "hf_card",
+   "paraphrase": "File listing of the adapter repository: adapter_model.safetensors (4.85 MB) and adapter_config.json were last changed in commit 33c7845df96052d360d0d84ecbc247c786cfb933 on 2026-11-15 18:55 UTC, which is also the head of main.",
+   "evidence_id": "7e892ea48e09"
+  },
+  {
+   "url": "https://huggingface.co/api/models/HarrisDe/chronos2-lora-eu-load",
+   "kind": "hf_card",
+   "paraphrase": "Hub record: created and last modified 2026-11-15, head 33c7845df96052d360d0d84ecbc247c786cfb933, public and not gated, licence apache-2.0, library peft, adapter on base model amazon/chronos-2, 49 downloads, no linked paper.",
+   "evidence_id": "2ddd98698248"
+  },
+  {
+   "url": "https://huggingface.co/HarrisDe/chronos2-lora-eu-load/raw/main/adapter_config.json",
+   "kind": "hf_card",
+   "paraphrase": "Adapter config: LoRA rank 8, alpha 16, on the self-attention projections and the output patch embedding layer of Chronos2Model; base amazon/chronos-2 with no base revision recorded; written by PEFT 0.21.3; task_type is null, which the Hub flags with a parsing warning.",
+   "evidence_id": "08bab5e093e0"
+  },
+  {
+   "url": "https://github.com/amazon-science/chronos-forecasting/releases",
+   "kind": "github",
+   "paraphrase": "Release notes of the Chronos package: LoRA fine-tuning for Chronos-2 arrived in 2.2.0 (8 Dec 2025); v2.3.2 (8 Sep 2026) fixes loading LoRA adapters when PEFT is 0.20 or later.",
+   "evidence_id": "f19de74961a0"
+  },
+  {
+   "url": "https://huggingface.co/amazon/chronos-2",
+   "kind": "hf_card",
+   "paraphrase": "Card of the base model: 120M parameters, univariate, multivariate and covariate-informed forecasting, prediction length up to 1024 steps, CPU or GPU. Training data are subsets of Chronos Datasets and GIFT-Eval Pretrain plus synthetic data; the card gives no list of series and no cutoff.",
+   "evidence_id": "f090fb358b2c"
+  }
+ ],
+ "claims": [
+  {
+   "text": "With the adapter, Chronos-2 reaches a mean day-ahead MASE of 0.387 over the five countries on 2019, against 0.402 for zero-shot Chronos-2 on the same load history and context length. The author puts the gain at 3.7%; no interval is given.",
+   "metric": "MASE (scaled by in-sample weekly seasonal-naive error), mean of five countries",
+   "value": 0.387,
+   "dataset": "OPSD / ENTSO-E hourly national load, DE, ES, FR, GR, IT, test year 2019",
+   "horizon": "day-ahead (24 h, issued at 00:00 UTC)",
+   "baseline": "Chronos-2 zero-shot (0.402)",
+   "baseline_same_inputs": "yes",
+   "test_window_days": 365,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "Zero-shot Chronos-2 scores a mean MASE of 0.402 on the same test, about 19% below the LightGBM baseline at 0.497. LightGBM saw the same load history plus calendar fields, and the author describes it as deliberately simple: no weather, no holidays, untuned.",
+   "metric": "MASE (scaled by in-sample weekly seasonal-naive error), mean of five countries",
+   "value": 0.402,
+   "dataset": "OPSD / ENTSO-E hourly national load, DE, ES, FR, GR, IT, test year 2019",
+   "horizon": "day-ahead (24 h, issued at 00:00 UTC)",
+   "baseline": "global LightGBM with lag and calendar features (0.497)",
+   "baseline_same_inputs": "partly",
+   "test_window_days": 365,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "The LightGBM baseline scores a mean MASE of 0.497 on the 2019 test, about half the error of the weekly seasonal-naive forecast.",
+   "metric": "MASE (scaled by in-sample weekly seasonal-naive error), mean of five countries",
+   "value": 0.497,
+   "dataset": "OPSD / ENTSO-E hourly national load, DE, ES, FR, GR, IT, test year 2019",
+   "horizon": "day-ahead (24 h, issued at 00:00 UTC)",
+   "baseline": "seasonal naive, same hour last week (1.004)",
+   "baseline_same_inputs": "partly",
+   "test_window_days": 365,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "The weekly seasonal-naive forecast scores a mean MASE of 1.004 on the 2019 test.",
+   "metric": "MASE (scaled by in-sample weekly seasonal-naive error), mean of five countries",
+   "value": 1.004,
+   "dataset": "OPSD / ENTSO-E hourly national load, DE, ES, FR, GR, IT, test year 2019",
+   "horizon": "day-ahead (24 h, issued at 00:00 UTC)",
+   "baseline": null,
+   "baseline_same_inputs": "yes",
+   "test_window_days": 365,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "The adapter is ahead of zero-shot Chronos-2 in each of the five countries on 2019 (DE 0.501 against 0.519, ES 0.381 against 0.391, FR 0.295 against 0.312, GR 0.369 against 0.384, IT 0.391 against 0.404), a relative gain of 3.7% on the mean.",
+   "metric": "relative reduction in mean MASE, percent",
+   "value": 3.7,
+   "dataset": "OPSD / ENTSO-E hourly national load, DE, ES, FR, GR, IT, test year 2019",
+   "horizon": "day-ahead (24 h, issued at 00:00 UTC)",
+   "baseline": "Chronos-2 zero-shot",
+   "baseline_same_inputs": "yes",
+   "test_window_days": 365,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "On the 2018 validation year, where the settings were chosen, the selected adapter (500 steps, learning rate 1e-4) scores a mean MASE of 0.385 against 0.396 zero-shot; the ranking on 2019 matches.",
+   "metric": "MASE (scaled by in-sample weekly seasonal-naive error), mean of five countries",
+   "value": 0.385,
+   "dataset": "OPSD / ENTSO-E hourly national load, DE, ES, FR, GR, IT, validation year 2018",
+   "horizon": "day-ahead (24 h, issued at 00:00 UTC)",
+   "baseline": "Chronos-2 zero-shot (0.396)",
+   "baseline_same_inputs": "yes",
+   "test_window_days": 365,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "Giving zero-shot Chronos-2 eight weeks of history instead of two improved its 2018 validation MASE by about 12% (0.396 against 0.448), a larger effect than the fine-tuning.",
+   "metric": "relative reduction in mean MASE, percent",
+   "value": 12,
+   "dataset": "OPSD / ENTSO-E hourly national load, DE, ES, FR, GR, IT, validation year 2018",
+   "horizon": "day-ahead (24 h, issued at 00:00 UTC)",
+   "baseline": "Chronos-2 zero-shot with 336 h of context (0.448)",
+   "baseline_same_inputs": "no",
+   "test_window_days": 365,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "The whole 2019 comparison of four models is said to rerun in about 25 minutes on a laptop CPU; the fine-tuning took about 57 minutes on CPU.",
+   "metric": "minutes on a laptop CPU, full 2019 evaluation",
+   "value": 25,
+   "dataset": "OPSD / ENTSO-E hourly national load, DE, ES, FR, GR, IT, test year 2019",
+   "horizon": "day-ahead (24 h, issued at 00:00 UTC)",
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "No model in the study uses weather. The author states that a gradient-boosting model with temperature forecasts would be considerably stronger than the baseline shown, and expects modest gains from fine-tuning on smooth national series.",
+   "metric": null,
+   "value": null,
+   "dataset": null,
+   "horizon": null,
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 1,
+   "ci90": null
+  }
+ ],
+ "relevance": {
+  "target_match": 3,
+  "horizon_match": 2,
+  "covariates_match": 1,
+  "rationale": "Hourly electric load of five national systems, the same kind of series as ours although European and national rather than PJM zones (target 3). Forecasts are issued at midnight UTC for the next 24 hours, and the adapter was trained with a prediction length of 24, so week-ahead is outside what it was fitted or tested on (horizon 2). Every model, the adapter included, sees load history only; the baseline adds calendar fields; no weather anywhere (covariates 1). It matters to us because it fine-tunes the model in our primary comparison."
+ },
+ "checks": {
+  "pre_registered": "no",
+  "training_overlap_risk": "high",
+  "independent_replication": "unknown",
+  "notes": "pre_registered: no. The card and README say settings were chosen on 2018 and 2019 was scored once, which is a disciplined split, but no plan dated before the results was found, and the repository's 28 commits span 14 to 16 Nov 2026 with the results already in the README. training_overlap_risk is about our run and follows the date rule: the file listing (fetched) dates adapter_model.safetensors to commit 33c7845d on 2026-11-15 18:55 UTC, after the last scored week (2026-11-02), so 0 of 52 scored weeks start after the weights and the rule gives high. That is the rule's answer, not a finding of leakage: the adapter's stated training data are European load from 2015 to 2017, which cannot contain PJM load from our window. The statement about training data is the author's and was not checked against the code. The base model keeps its own weights date, already recorded on our Chronos-2 rows. independent_replication: unknown. The research task (12 sources) found no rerun of this result by anyone else; the repository has no stars or forks. Two papers it returned (arXiv 2610.28200 and 2609.06656, abstracts fetched) study LoRA or fine-tuning of Chronos-2 on load with other data and metrics; the first reports that Chronos-2 gains less from adaptation than MOIRAI, which is in line with a small gain here, but neither tests this adapter. evidence_strength: moderate. Public weights, public code and data, a 365-day test year kept apart from selection, and a zero-shot baseline on identical inputs; against that, a single author, no interval, no seeds, one fine-tuning run, and a margin of 0.015 MASE (3.7%) whose significance cannot be judged. The comparison with LightGBM is only partly like for like (calendar features on one side, a long context on the other) and the author says the baseline is weak. The numbers on the card and in the README agree; the README is the only place they are recorded, since the scripts print tables and no results file was found, and the scripts themselves were not opened. Whether Chronos-2's pretraining included ENTSO-E or OPSD load from 2019 could not be settled: the base card names corpora without listing series, and the README's statement that the zero-shot model never saw the data is the author's. The research answer said the Chronos-2 report lists ENTSO-e load as training data; that is not used, because the snippet it rests on places that table among benchmark tasks (paper not fetched). If 2019 load was in pretraining it would flatter both Chronos rows equally and would not explain the gap between them. Licence: apache-2.0 from the Hub record and the README; the base model's licence did not appear in the fetched card text and is taken from the README (Apache 2.0). The card's usage snippet still has a placeholder user name; the repository id is HarrisDe/chronos2-lora-eu-load. Not verified: that the adapter loads under our pinned chronos-forecasting 2.3.2 (the Hub shows a parsing warning for task_type null, and models/uv.lock has no peft); which base revision the adapter was trained against (none recorded); behaviour at 168 hours or with a temperature covariate, neither of which the adapter was trained on; the published date, which is the Hub creation date. Budget used: 1 research task (standard), 0 searches, 9 pages fetched in 3 calls, none failed."
+ },
+ "evidence_strength": "moderate",
+ "license": "Apache-2.0 (adapter; the base model amazon/chronos-2 is Apache-2.0 as stated by the repository)",
+ "license_ok_for_commercial": true,
+ "runnable_class": "direct_adapter",
+ "label": "ACCEPT_RUN",
+ "label_reason": "A public, ungated Apache-2.0 adapter for the model in our primary comparison, with a model card, a repository that reruns its 2019 test and a zero-shot baseline on identical inputs, and it loads through the Chronos-2 pipeline we already run. The evidence is one author's 3.7% gain with no interval, at day-ahead without weather, so on our week-ahead, temperature-driven benchmark it is a secondary row whose weights postdate every scored week.",
+ "implementation_hint": "models/chronos2.py (direct_adapter), with HarrisDe/chronos2-lora-eu-load in place of the base repository: Chronos2Pipeline.from_pretrained on the adapter id loads it over amazon/chronos-2. Needs three small changes, all inside the adapter: add peft to the models/ environment (models/uv.lock has none; the adapter was written by PEFT 0.21.3, and chronos-forecasting 2.3.2, which we already pin, carries the fix for PEFT 0.20 and later); add a models/pins.json entry for the adapter at revision 33c7845df96052d360d0d84ecbc247c786cfb933 (2026-11-15); and keep the base at our existing amazon/chronos-2 pin, checking that the adapter does not pull the base at head, since adapter_config.json records no base revision. Check first that it loads at all (the Hub flags task_type null). Run it as secondary rows next to the matching zero-shot Chronos-2 rows, same context and same inputs: univariate, which is what it was trained for, and with temperature per regime if a row with covariates is wanted, labelled as outside its training. The receipt compares adapter against zero-shot Chronos-2 and against the temperature-only regression; claimed is a 3.7% lower MASE than zero-shot at 24 h, we measure at 168 h. n_windows_after_weights is 0, so the row carries the weights-inside-or-after-window label. Gate origins first, CPU; the base model already fits the runtime limit.",
+ "receipt": null,
+ "provenance": {
+  "run_id": "20261203T225455_judge_youcom_chronos2-lora-eu-load_c49b",
+  "session_id": "04291785-e8e2-4dad-90cb-06c48ca409be",
+  "cli_version": "2.1.323 (Claude Code)"
+ }
+}
