@@ -1,0 +1,118 @@
+{
+ "candidate_id": "hybrid-medium-term-load-deep-learning",
+ "title": "Hybrid deep learning models for medium-term electricity load forecasting",
+ "spec_version": "spec-v1",
+ "discovered_via": {
+  "url": "https://www.sciencedirect.com/science/article/abs/pii/S0378475426003368",
+  "provider": "youcom",
+  "retrieved_at": "2026-12-04T05:28:57Z"
+ },
+ "candidate_type": "paper",
+ "primary_sources": [
+  {
+   "url": "https://www.sciencedirect.com/science/article/abs/pii/S0378475426003368",
+   "kind": "docs",
+   "paraphrase": "Publisher's abstract page (full text closed). Proposes TitanResNet: deterministic decomposition, dilated-CNN residual model, LightGBM correction and a meta-ensemble, for hourly system demand weeks to months ahead without true future weather. Abstract: MAPE about 4% and R2 above 0.95 at 720 to 2160 h on one public dataset. Baselines are NeuralForecast models. No tables, code or data link visible.",
+   "evidence_id": "7dd07367977c"
+  },
+  {
+   "url": "https://airi.uniri.hr/research/hybrid-deep-learning-models-for-medium-term-electricity-load-forecasting/",
+   "kind": "docs",
+   "paraphrase": "The authors' institute page (University of Rijeka): abstract and metadata only. Repeats the abstract figures (MAPE about 4%, R2 above 0.95 at 720 to 2160 h) and the caveat that generality needs other datasets. Gives 10 Aug 2026 as the publishing date. No full text, code or data link.",
+   "evidence_id": "aa9ba31e74a4"
+  },
+  {
+   "url": "https://api.crossref.org/works/10.1016/j.matcom.2026.07.047",
+   "kind": "docs",
+   "paraphrase": "Crossref record of the paper: Mathematics and Computers in Simulation vol. 251, pp. 10-30, issue dated January 2027, record created 5 Aug 2026, Elsevier, all rights reserved. The dataset (reference 20) is listed as Grewal 2025, Electricity demand historical data, with no DOI or URL. NHITS and N-BEATS are among the 23 references.",
+   "evidence_id": "59906e62f836"
+  }
+ ],
+ "claims": [
+  {
+   "text": "The hybrid (TitanResNet residual model, LightGBM correction, meta-ensemble) reaches a MAPE of about 4% on hourly system demand at horizons of 720 to 2160 hours, on the one dataset studied, under a chronological split.",
+   "metric": "MAPE (%)",
+   "value": 4.0,
+   "dataset": "one public hourly demand dataset in MW (the paper's reference 20, Grewal 2025); not located",
+   "horizon": "720 to 2160 h (30 to 90 days)",
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "At the same horizons R2 is above 0.95 (a lower bound as stated in the abstract, not a point value).",
+   "metric": "R2 (lower bound)",
+   "value": 0.95,
+   "dataset": "one public hourly demand dataset in MW (the paper's reference 20, Grewal 2025); not located",
+   "horizon": "720 to 2160 h (30 to 90 days)",
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "Standard univariate deep models (NeuralForecast, light and Optuna-tuned) are unreliable at distant horizons under a leakage-aware protocol; the hybrid is compared with them and with causal exogenous baselines on the same chronological split. No baseline number is public.",
+   "metric": null,
+   "value": null,
+   "dataset": "same dataset",
+   "horizon": "weeks to months",
+   "baseline": "univariate NeuralForecast models; causal exogenous baselines (architectures not listed on the public page)",
+   "baseline_same_inputs": "partly",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "The model needs no true future exogenous measurements: future features are climatological averages estimated on the training data, and scaling and rolling features are built without looking ahead.",
+   "metric": null,
+   "value": null,
+   "dataset": null,
+   "horizon": null,
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "The authors state that the result holds for the investigated dataset and that the framework's generality needs validation on other datasets.",
+   "metric": null,
+   "value": null,
+   "dataset": null,
+   "horizon": null,
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 1,
+   "ci90": null
+  }
+ ],
+ "relevance": {
+  "target_match": 3,
+  "horizon_match": 1,
+  "covariates_match": 2,
+  "rationale": "Target 3: an hourly, system-level electric demand series in MW. Horizon 1: the headline result is for 720 to 2160 hours (30 to 90 days) and the paper speaks of weeks to six months; no week-ahead (168 h) number is public, so it falls under other horizons. Covariates 2: the model is not univariate, but it deliberately does not use weather as a known-future input; future features are train-only climatological averages, which is neither our oracle nor our forecast regime. The queue row's wording, without exogenous data, is one of the paper's research questions; the abstract describes climatological stand-ins for future weather."
+ },
+ "checks": {
+  "pre_registered": "no",
+  "training_overlap_risk": "unknown",
+  "independent_replication": "unknown",
+  "notes": "Central model: the TitanResNet plus LightGBM hybrid with its meta-ensemble, trained from scratch on one dataset. No pretrained weights exist, so there is no weights date: training_overlap_risk is unknown as the spec defines it; a run of ours would train only on data before each cutoff. pre_registered: no source mentions a plan or registration. independent_replication: unknown; the research call and one search found no replication, critique, preprint or repository (Crossref counts one citing work, not identified). evidence_strength is weak: numbers without code, the full text is closed, and the test window is not public. Only the abstract, introduction and section openings were readable. Not verified: every horizon-specific MAE, MAPE, RMSE and R2 value and all baseline numbers; the split dates and test window length; which baselines got which inputs (the univariate ones by definition did not get the hybrid's features, hence partly); whether historical weather enters as a past input; the list of the nine variables; the dataset's country, years and location. The research answer suggested the Spanish Kaggle demand and weather dataset; no source ties it to the paper and the Crossref reference list names a different one (Grewal 2025), so that guess is left out. The 4% and 0.95 are approximate abstract values, not table entries; no interval is given, so no ci90. Dates disagree: Crossref record created 5 Aug 2026, institute page says 10 Aug 2026, the issue is dated January 2027. Tool notes: the first fetch of the publisher page came back with a wrong page title and without the abstract; the abstract was taken from the research call's source snippets for the same URL and matches the fetched institute page. Usage: 1 research task (standard), 2 searches, 3 pages fetched. Research sources not fetched are in the ledger as not used."
+ },
+ "evidence_strength": "weak",
+ "license": null,
+ "license_ok_for_commercial": null,
+ "runnable_class": "not_runnable",
+ "label": "PARTIAL",
+ "label_reason": "On target for the series (hourly system load) and with a primary source, but the evidence is thin: one dataset, approximate abstract figures of about 4% MAPE at 30 to 90 days, closed full text, no code, and a test window and baseline numbers that cannot be read. It is not runnable (no weights or code, trained from scratch) and its headline horizon and climatological inputs do not match our week-ahead, weather-informed setup.",
+ "implementation_hint": "Nothing to run today: no weights repository and no script, and no model in runnable_models stands in for it. A re-implementation from the closed paper would be new modelling work (decomposition, dilated-CNN residual net, LightGBM correction, meta-ensemble), with per-cutoff training on the harness's own cutoffs, in a new protocol version as a secondary row. If the full text is obtained, the points to read first are the test window, the baseline inputs and any 168 h result. The idea that carries over cheaply is a climatology-as-future-temperature input, which would be a third weather regime and so a protocol change, not a row.",
+ "receipt": null,
+ "provenance": {
+  "run_id": "20261204T052702_judge_youcom_hybrid-medium-term-load-deep-learning_c8e7",
+  "session_id": "bbfb19dd-aee7-46bd-9c30-580e7fa93ea9",
+  "cli_version": "2.1.323 (Claude Code)"
+ }
+}

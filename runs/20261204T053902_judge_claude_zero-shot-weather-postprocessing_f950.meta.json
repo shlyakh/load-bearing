@@ -1,0 +1,112 @@
+{
+ "run_id": "20261204T053902_judge_claude_zero-shot-weather-postprocessing_f950",
+ "skill": "judge",
+ "provider": "claude",
+ "args": [
+  "zero-shot-weather-postprocessing"
+ ],
+ "note": "Weekly run. The candidate row is in candidates/merged/queue_2026-12-04.jsonl. Write the scorecard to scorecards/claude/zero-shot-weather-postprocessing.json.",
+ "model_requested": "claude-fable-5-2",
+ "provider_tools_allowed": [
+  "WebSearch",
+  "WebFetch"
+ ],
+ "provider_tools_denied": [],
+ "mcp_server": null,
+ "mcp_servers": [],
+ "search_tools_present": [
+  "WebFetch",
+  "WebSearch"
+ ],
+ "git_commit": "0b1bbcd-dirty",
+ "cli_version": "2.1.323 (Claude Code)",
+ "started_at": "2026-12-04T05:39:02+00:00",
+ "wall_seconds": 182.2,
+ "exit_code": 0,
+ "timed_out": false,
+ "session_id": "e2755963-b290-4762-8814-97828fbb01d3",
+ "is_error": false,
+ "api_error_status": null,
+ "error_text": null,
+ "num_turns": 24,
+ "total_cost_usd": 1.7946081999999999,
+ "usage": {
+  "input_tokens": 20,
+  "cache_creation_input_tokens": 59263,
+  "cache_read_input_tokens": 477690,
+  "output_tokens": 17835,
+  "output_tokens_details": {
+   "thinking_tokens": 1994
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 59263,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1328,
+    "cache_read_input_tokens": 69313,
+    "cache_creation_input_tokens": 6094,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 6094
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-fable-5-2": {
+   "inputTokens": 20,
+   "outputTokens": 17835,
+   "cacheReadInputTokens": 477690,
+   "cacheCreationInputTokens": 59263,
+   "webSearchRequests": 0,
+   "costUSD": 1.7573059999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1994,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 59263,
+   "canonicalModel": "claude-fable-5-2",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-haiku-5-5": {
+   "inputTokens": 76567,
+   "outputTokens": 19291,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 2,
+   "costUSD": 0.037302199999999994,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 8672,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Bash": 9,
+  "ToolSearch": 1,
+  "WebFetch": 10,
+  "WebSearch": 2,
+  "Write": 1
+ },
+ "failure": null,
+ "scorecards_stamped": [
+  "scorecards/claude/zero-shot-weather-postprocessing.json"
+ ]
+}

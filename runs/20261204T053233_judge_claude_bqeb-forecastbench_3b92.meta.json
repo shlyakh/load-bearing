@@ -1,0 +1,115 @@
+{
+ "run_id": "20261204T053233_judge_claude_bqeb-forecastbench_3b92",
+ "skill": "judge",
+ "provider": "claude",
+ "args": [
+  "bqeb-forecastbench"
+ ],
+ "note": "Weekly run. The candidate row is in candidates/merged/queue_2026-12-04.jsonl. Write the scorecard to scorecards/claude/bqeb-forecastbench.json.",
+ "model_requested": "claude-fable-5-2",
+ "provider_tools_allowed": [
+  "WebSearch",
+  "WebFetch"
+ ],
+ "provider_tools_denied": [],
+ "mcp_server": null,
+ "mcp_servers": [],
+ "search_tools_present": [
+  "WebFetch",
+  "WebSearch"
+ ],
+ "git_commit": "0b1bbcd-dirty",
+ "cli_version": "2.1.323 (Claude Code)",
+ "started_at": "2026-12-04T05:32:33+00:00",
+ "wall_seconds": 178.9,
+ "exit_code": 0,
+ "timed_out": false,
+ "session_id": "15b62565-9d24-4996-93c2-d20a4aee07fc",
+ "is_error": false,
+ "api_error_status": null,
+ "error_text": null,
+ "num_turns": 39,
+ "total_cost_usd": 1.7000530999999999,
+ "usage": {
+  "input_tokens": 36,
+  "cache_creation_input_tokens": 50531,
+  "cache_read_input_tokens": 840663,
+  "output_tokens": 17058,
+  "output_tokens_details": {
+   "thinking_tokens": 2120
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 50531,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1334,
+    "cache_read_input_tokens": 66106,
+    "cache_creation_input_tokens": 569,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 569
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-fable-5-2": {
+   "inputTokens": 36,
+   "outputTokens": 17058,
+   "cacheReadInputTokens": 840663,
+   "cacheCreationInputTokens": 50531,
+   "webSearchRequests": 0,
+   "costUSD": 1.6592366,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2120,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 50531,
+   "canonicalModel": "claude-fable-5-2",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-haiku-5-5": {
+   "inputTokens": 145015,
+   "outputTokens": 12630,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 2,
+   "costUSD": 0.04081649999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 6762,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Bash": 21,
+  "ToolSearch": 1,
+  "WebFetch": 9,
+  "WebSearch": 2,
+  "Read": 1,
+  "Grep": 2,
+  "Write": 1,
+  "Edit": 1
+ },
+ "failure": null,
+ "scorecards_stamped": [
+  "scorecards/claude/bqeb-forecastbench.json"
+ ]
+}

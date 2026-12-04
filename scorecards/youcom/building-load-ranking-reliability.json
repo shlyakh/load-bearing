@@ -1,0 +1,124 @@
+{
+ "candidate_id": "building-load-ranking-reliability",
+ "title": "Ranking reliability in building level day ahead load forecasting: analysis code",
+ "spec_version": "spec-v1",
+ "discovered_via": {
+  "url": "https://zenodo.org/records/22285117",
+  "provider": "youcom",
+  "retrieved_at": "2026-12-04T05:39:41Z"
+ },
+ "candidate_type": "practitioner_backtest",
+ "primary_sources": [
+  {
+   "url": "https://zenodo.org/records/22285117",
+   "kind": "zenodo",
+   "paraphrase": "Software record v1.0.0 of 3 Sep 2026, one author, MIT. Code and figures for a study of how the number of forecast origins and the number of models compared affect ranking reliability in day-ahead load forecasting for one building: sixteen forecasters, a ten-origin and a 238-origin protocol, fields of 7, 12, 14 and 16 models. States no result; links no paper; no citations.",
+   "evidence_id": "8d436b2238d2"
+  },
+  {
+   "url": "https://zenodo.org/records/22285117/files/README.md?download=1",
+   "kind": "zenodo",
+   "paraphrase": "The README: load known to the end of the previous day, next-day temperature forecast simulated from observed temperature plus autoregressive error; ten origins are two blocks of five working days, 238 are every valid day; Kendall rank correlation between protocols, origin and model subsets; Chronos-Bolt and Chronos-2 zero shot. Several GPU hours for a full run.",
+   "evidence_id": "716fc9660fe8"
+  },
+  {
+   "url": "https://zenodo.org/records/22285117/preview/figures.zip?include_deleted=0",
+   "kind": "zenodo",
+   "paraphrase": "Listing of the figures archive: six figures (accuracy against cost, dataset overview, field size, horizon coverage diagnostics, rank transfer, window stability). Only the file names were read; the images, which are the only place the record shows results, could not be opened.",
+   "evidence_id": "f2b5b95d6dd0"
+  },
+  {
+   "url": "https://zenodo.org/records/14275645",
+   "kind": "zenodo",
+   "paraphrase": "The input dataset's own record (Polytechnic Institute of Porto, 4 Dec 2024): one year of 5-minute readings from one smart building, with power, voltage, current, generation power and temperature, released for a 2025 forecasting competition. One xlsx file. The text returned shows no licence field and no calendar dates.",
+   "evidence_id": "e6b72fc30645"
+  }
+ ],
+ "claims": [
+  {
+   "text": "The length of the evaluation window (number of forecast origins) and the number of forecasters compared affect how reliable a model ranking is. The record describes this as what the code measures; it gives no direction, size or number for either effect.",
+   "metric": "Kendall rank correlation between protocols (named as the method; no value given)",
+   "value": null,
+   "dataset": "GECAD 2025 competition dataset v1.0, one institutional building, aggregated to hourly",
+   "horizon": "day-ahead (next day, hourly)",
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": 238,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "The extended protocol rolls the origin over every valid day with an expanding training window, 238 origins in all.",
+   "metric": "number of forecast origins",
+   "value": 238,
+   "dataset": "GECAD 2025 competition dataset v1.0",
+   "horizon": "day-ahead (next day, hourly)",
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": 238,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "The competition protocol scores ten origins: two blocks of five consecutive working days.",
+   "metric": "number of forecast origins",
+   "value": 10,
+   "dataset": "GECAD 2025 competition dataset v1.0",
+   "horizon": "day-ahead (next day, hourly)",
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": 10,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "Sixteen forecasters from six families (seasonal naive, penalised linear, gradient boosted trees, direct and recursive deep networks, pretrained models with an optional residual layer) are compared on identical data, in nested fields of 7, 12, 14 and 16.",
+   "metric": "number of forecasters",
+   "value": 16,
+   "dataset": "GECAD 2025 competition dataset v1.0",
+   "horizon": "day-ahead (next day, hourly)",
+   "baseline": "seasonal naive is in the field; no single baseline is named",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": 238,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "Every forecaster gets a next-day temperature forecast that is simulated (observed temperature plus an autoregressive error with a daily bias), and the size of that error is varied in a sensitivity sweep.",
+   "metric": null,
+   "value": null,
+   "dataset": "GECAD 2025 competition dataset v1.0",
+   "horizon": "day-ahead (next day, hourly)",
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 1,
+   "ci90": null
+  }
+ ],
+ "relevance": {
+  "target_match": 3,
+  "horizon_match": 2,
+  "covariates_match": 3,
+  "rationale": "Hourly electric load, scored 3 on the scale, but of one institutional building (power in watts, with its own closures and outages), not a PJM zone. Day-ahead, issued daily, against our week ahead issued once a week. Temperature is a known-future input for the next day; it is a simulated forecast (observed plus noise), which sits between our oracle and forecast regimes and is neither. The relevance is to our method more than to any model: our leaderboard ranks a handful of models on 45 to 52 weekly origins, and this study asks how far a ranking from few origins and a given field of models can be trusted. Chronos-2, the model in our primary comparison, is one of the sixteen."
+ },
+ "checks": {
+  "pre_registered": "no",
+  "training_overlap_risk": "low",
+  "independent_replication": "unknown",
+  "notes": "Central model: none. The headline claim is about evaluation protocols (number of origins, number of models compared), not about a model, so the judging rule for studies has nothing to attach to. runnable_class is not_runnable for that reason and because the package as shipped needs several GPU hours for its seven configurations (README), over our 60-minute CPU limit; the pretrained members themselves (Chronos-2, Chronos-Bolt) are runnable, and Chronos-2 is already on our leaderboard. training_overlap_risk is given for Chronos-2, the only member we run: weights committed 2025-10-30 (Hub commit list fetched; later commits are README and guide edits by title), before our first scored week (2025-11-10), so low. Chronos-Bolt dates from November 2024 by the research call's sources (not fetched); which Bolt size the code loads, and at which revision either model is loaded, is not stated in the README. The value says nothing about the study's own data: whether this public 2024 building dataset is in any pretraining corpus is not addressed. pre_registered: the record names no plan or registration. independent_replication: unknown. One research task and one search found no paper or preprint by the author, no citation (Zenodo shows none) and no rerun; a cross-building reliability study the research call returned uses other data and another design and is not a replication. evidence_strength is weak, and the spec's wording fits only loosely: the code is public and the data are public, which points to moderate for a descriptive claim, but no result is stated anywhere in the text read. The record and README describe what is computed and say nothing of what was found: no Kendall value, no ranking, no error table, not even the direction of the effect. Outputs are not redistributed; the six figures are the only results in the record and could not be opened with the provider's tools. A reader who opens window_stability and field_size could reasonably raise this to moderate. Also against it: one building, one year, one author, no review. test_window_days 238 is the number of daily origins of the extended protocol; their calendar span is longer (invalid days are skipped) and is not stated. baseline_same_inputs is unknown throughout: the README says identical data and one information set, but the code was not read (only the archive listing), and the pretrained models with a residual layer may not see the same inputs as the zero-shot ones. Not verified: the code itself; the figures; requirements.txt versions; the dataset licence (CC BY 4.0 is the README's statement, the dataset page text showed no licence field); the calendar period and identity of the building; whether a paper is under review. No ci90: no source gives a number, let alone an interval. The candidate row's claim matches the record. Budget: 1 research task, 1 search, 10 pages fetched (two of them archive listings, one an HTML commit list without dates)."
+ },
+ "evidence_strength": "weak",
+ "license": "MIT (analysis code and figures). Weights of the pretrained members: Apache-2.0 (amazon/chronos-2 fetched; Chronos-Bolt from research sources)",
+ "license_ok_for_commercial": true,
+ "runnable_class": "not_runnable",
+ "label": "PARTIAL",
+ "label_reason": "Relevant to how our own leaderboard should be read (rankings from a limited number of origins and a small field of models, Chronos-2 among them) and backed by a primary source with public code and public data, but that source states no result: the record and README say what is measured, not what was found, there is no paper, and the figures could not be read. There is no headline model to run, so nothing here can be put through the benchmark as a transfer test; the idea can be applied to our existing per-window forecasts instead.",
+ "implementation_hint": "Nothing to pass to /run-candidate: no central model, and a receipt (error ratio against the temperature-only regression) does not express a claim about ranking stability. The pretrained members are amazon/chronos-2 (direct_adapter, models/chronos2.py, already scored) and Chronos-Bolt (a FoundationForecast wrapper, ff_univariate). What transfers is the analysis, and it needs no model run: on the per-window forecasts already in results/, draw random and contiguous subsets of the scored origins at growing sizes, rank the models on each subset, and report the Kendall rank correlation with the full-window ranking with a block bootstrap interval, per zone and regime; repeat for subsets of the model field. That would be a secondary, descriptive analysis of forecasts already scored; it changes neither protocol.yaml nor the outcome sentence, and needs Yuri's go-ahead as new scope. Differences to keep in view: 24 hours issued daily against 168 hours once a week; 238 daily origins against 52 weekly ones (ours are fewer but each covers a full week); one building against a zone; a simulated temperature forecast against archived forecasts and reanalysis kept apart; pooled RMSE, MAE and MASE against our error ratio; sixteen models against our smaller field. Before leaning on the study, open the window_stability and field_size figures by hand, or run the code on the dataset (several GPU hours), to learn what it found.",
+ "receipt": null,
+ "provenance": {
+  "run_id": "20261204T053726_judge_youcom_building-load-ranking-reliability_7ea4",
+  "session_id": "0fa0c89a-235c-49a8-9b48-ae58caa96e51",
+  "cli_version": "2.1.323 (Claude Code)"
+ }
+}

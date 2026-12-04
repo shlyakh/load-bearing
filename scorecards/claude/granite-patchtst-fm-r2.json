@@ -1,0 +1,142 @@
+{
+ "candidate_id": "granite-patchtst-fm-r2",
+ "title": "Granite TimeSeries PatchTST-FM-r2",
+ "spec_version": "spec-v1",
+ "discovered_via": {
+  "url": "https://huggingface.co/ibm-granite/granite-timeseries-patchtst-fm-r2",
+  "provider": "claude",
+  "retrieved_at": "2026-12-04T05:21:23Z"
+ },
+ "candidate_type": "model_release",
+ "primary_sources": [
+  {
+   "url": "https://huggingface.co/ibm-granite/granite-timeseries-patchtst-fm-r2",
+   "kind": "hf_card",
+   "paraphrase": "Model card: about 385M parameters, conformer blocks, 99-quantile head, trained at context 8,192; Apache-2.0 or OpenMDW-1.0 at the user's choice. Says that as of 2026-08-31 it is second on GIFT-Eval (CRPS and MASE) among replicable zero-shot models and first among permissively licensed ones; scores in charts only. Example passes a target column only. No load result.",
+   "evidence_id": "9e46a3c933b8"
+  },
+  {
+   "url": "https://huggingface.co/blog/ibm-research/ibm-releases-sota-granite-time-series",
+   "kind": "blog",
+   "paraphrase": "IBM Research announcement (2026-09-09). Gives the GIFT-Eval geometric means CRPS 0.467 and MASE 0.6846, second among replicable zero-shot models behind TimesFM-3, third on CRPS and fourth on MASE when pretrained models are included. Covariates are not mentioned and there is no electricity-load result.",
+   "evidence_id": "46660cb2ea43"
+  },
+  {
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-timeseries-patchtst-fm-r2/commits/main",
+   "kind": "hf_card",
+   "paraphrase": "Commit list with full dates. The weights file was last changed by commit 3cee2c3f on 2026-08-28; the head of main is b125275f (2026-09-09), and the commits in between are titled signature, figure, ranking-text and readme updates.",
+   "evidence_id": "853122865ab9"
+  },
+  {
+   "url": "https://huggingface.co/ibm-granite/granite-timeseries-patchtst-fm-r2/commits/main/model.safetensors",
+   "kind": "hf_card",
+   "paraphrase": "History of the weights file: two commits, f8298d9 on Aug 10 and 3cee2c3f on Aug 28 (page shows no year; the API commit list gives 2026).",
+   "evidence_id": "9152d44c80a1"
+  },
+  {
+   "url": "https://github.com/SalesforceAIResearch/gift-eval/pull/204",
+   "kind": "github",
+   "paraphrase": "The authors' results submission to GIFT-Eval, opened 2026-08-28 and merged 2026-08-31. The merging maintainer wrote that the results were replicated on a small subset. The author states the model is zero-shot with no test overlap in its training data. No scores on the page.",
+   "evidence_id": "752f5cd99259"
+  },
+  {
+   "url": "https://arxiv.org/abs/2602.06909",
+   "kind": "arxiv",
+   "paraphrase": "Paper linked from the card for the model family (v1 2026-02-06, v2 2026-11-06); abstract only read. Argues that a plain patch Transformer with a simple training protocol matches leading pretrained forecasters zero-shot. No numbers in the abstract; r2, covariates and electricity load are not mentioned.",
+   "evidence_id": "0fbd757f7559"
+  },
+  {
+   "url": "https://github.com/ibm-granite/granite-tsfm",
+   "kind": "github",
+   "paraphrase": "Code repository for the Granite time-series models (Apache-2.0, Python 3.10 to 3.13) with a PatchTST-FM notebook. The front page says nothing on covariate input for PatchTST-FM or on CPU inference.",
+   "evidence_id": "927797686ec2"
+  }
+ ],
+ "claims": [
+  {
+   "text": "As of 2026-08-31, PatchTST-FM-r2 ranks second on GIFT-Eval for both CRPS and MASE among replicable zero-shot models, and is the best such model under a permissive, commercial-friendly licence.",
+   "metric": null,
+   "value": null,
+   "dataset": "GIFT-Eval",
+   "horizon": null,
+   "baseline": "other replicable zero-shot leaderboard entries (TimesFM-3 ahead)",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "Its GIFT-Eval CRPS (geometric mean over the benchmark's configurations) is 0.467.",
+   "metric": "CRPS",
+   "value": 0.467,
+   "dataset": "GIFT-Eval",
+   "horizon": null,
+   "baseline": "other leaderboard entries",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "Its GIFT-Eval MASE (geometric mean) is 0.6846.",
+   "metric": "MASE",
+   "value": 0.6846,
+   "dataset": "GIFT-Eval",
+   "horizon": null,
+   "baseline": "other leaderboard entries",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "When pretrained models (which may train on GIFT-Eval training splits) are included, it ranks third on CRPS and fourth on MASE.",
+   "metric": null,
+   "value": null,
+   "dataset": "GIFT-Eval",
+   "horizon": null,
+   "baseline": "replicable zero-shot and pretrained leaderboard entries",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "The model is zero-shot on GIFT-Eval: trained on a GiftEvalPretrain subset, synthetic series and a TSMixup set built from datasets outside the evaluation set, with no test overlap according to the authors.",
+   "metric": null,
+   "value": null,
+   "dataset": "GIFT-Eval",
+   "horizon": null,
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 4,
+   "ci90": null
+  }
+ ],
+ "relevance": {
+  "target_match": 1,
+  "horizon_match": 1,
+  "covariates_match": 1,
+  "rationale": "A general-purpose pretrained forecaster whose evidence is a mixed-domain leaderboard aggregate; none of the sources gives an hourly electric-load result (target 1). The benchmark horizons are not stated in the sources read and nothing is reported at about a week ahead; the model's forecast length is flexible with context up to 8,192 steps, so 168 hours is within reach but not what was evaluated (horizon 1). No source mentions covariate input and the examples pass the target only; spec.yaml lists the PatchTSTFM wrapper as univariate, so temperature cannot be supplied (covariates 1)."
+ },
+ "checks": {
+  "pre_registered": "no",
+  "training_overlap_risk": "high",
+  "independent_replication": "yes",
+  "notes": "pre_registered: no; the sources are a model card, a vendor announcement, a leaderboard submission and a paper abstract, none describing a plan fixed before the results. training_overlap_risk: model.safetensors was last changed on 2026-08-28 (commit 3cee2c3f64615e2d6decf6786784948f864c38fd; year from the Hugging Face API commit list, the file-history page shows day and month only). Of the 52 scored weeks (2025-11-10 to 2026-11-02), 10 start after that date (2026-08-31 to 11-02), fewer than half, so high. The card gives no training-data cutoff and does not name the GiftEvalPretrain datasets used; PJM or EIA are not named, and whether that corpus holds US load series was not checked. independent_replication: yes, in a narrow sense only: the GIFT-Eval maintainer who merged the results (PR 204) wrote that they were replicated on a small subset. No full rerun by a party outside IBM was found. A third-party post (Zetta360, 2026-09-12) recomputed the aggregates and ranks from the published result files, which checks the arithmetic, not the model; it also reports that the gain over r1 is small on energy and transport (CRPS 2.6% lower) and that r2 is worse than r1 on 24 of 97 configurations. FoundationForecast registered r2 for a one-configuration CI rerun (PR 28) but shows no numbers. Nothing replicates a result on electricity load, because there is none. evidence_strength: moderate; public weights and code and a merged public leaderboard entry, but author-reported, not pre-registered, the headline claim is a descriptive leaderboard rank, and the test-window length was not found. baseline_same_inputs is unknown on every claim: the leaderboard was not opened, so what inputs the other entries used was not checked. Date discrepancy: the card dates the ranking 2026-08-31, the announcement as read dates it 2026-09-08; the candidate row follows the card. The card still calls the GIFT-Eval pull request pending; it was merged on 2026-08-31. Licence: the card states a dual licence, Apache-2.0 or OpenMDW-1.0; the Hub tag shows only openmdw-1.0. Not verified: the leaderboard itself and the chart values on the card; the full text of the paper (abstract only, and it does not mention r2); that the model takes no covariates (inferred from silence and target-only examples, not from a statement); CPU runtime of a 385M-parameter model within the 60-minute limit (no CPU timing found anywhere); that the PatchTSTFM wrapper at our pinned FoundationForecast commit loads r2 (r2 support arrived in v0.1.8 on 2026-09-18, our pin cd67b608 is later and models_ff/uv.lock has granite-tsfm 0.3.12, but nothing was executed here)."
+ },
+ "evidence_strength": "moderate",
+ "license": "Apache-2.0 or OpenMDW-1.0 (dual, user's choice)",
+ "license_ok_for_commercial": true,
+ "runnable_class": "ff_univariate",
+ "label": "ACCEPT_RUN",
+ "label_reason": "A model release with open, permissively licensed weights, a model card, public code and a merged GIFT-Eval entry, and spec.yaml lists its FoundationForecast wrapper (PatchTSTFM) as runnable on load history only. It takes no temperature, has no electricity-load or week-ahead evidence of its own, and its weights date (2026-08-28) leaves 10 of 52 scored weeks after them, so the run is a secondary, univariate row that must carry that label.",
+ "implementation_hint": "Run models_ff/run_ff.py with ibm-granite/granite-timeseries-patchtst-fm-r2 through the PatchTSTFM wrapper (ff_univariate, load history only; label the row univariate, secondary). It needs a model entry in run_ff.py and a pin in models/pins.json: revision b125275f9204d37cbb81fe47b9cf5e08a521e829 (weights file from commit 3cee2c3f64615e2d6decf6786784948f864c38fd, 2026-08-28). Report n_windows_after_weights = 10 of 52. Requires granite-tsfm 0.3.9 or later (the lock has 0.3.12). The library example uses context 8,192; our other FoundationForecast rows use 2,048 hours, so state the context used. Check on the gate origins first that the wrapper at the pinned commit loads r2 from a local snapshot and that a 385M-parameter model finishes on CPU within 60 minutes; if either fails, stop and report rather than changing the pin or the method silently.",
+ "receipt": null,
+ "provenance": {
+  "run_id": "20261204T051833_judge_claude_granite-patchtst-fm-r2_1ea5",
+  "session_id": "cdf89aa9-8825-4289-a25e-69a680872900",
+  "cli_version": "2.1.323 (Claude Code)"
+ }
+}
