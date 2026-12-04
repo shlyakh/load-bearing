@@ -1,0 +1,106 @@
+{
+  "candidate_id": "zero-shot-weather-postprocessing",
+  "title": "Zero-shot time series foundation models for statistical postprocessing of weather forecasts: how much training data do they replace?",
+  "spec_version": "spec-v1",
+  "discovered_via": {
+    "url": "https://zenodo.org/records/22662544",
+    "provider": "claude",
+    "retrieved_at": "2026-12-04T05:41:05Z"
+  },
+  "candidate_type": "paper",
+  "primary_sources": [
+    {
+      "url": "https://zenodo.org/records/22662544",
+      "kind": "zenodo",
+      "paraphrase": "Zenodo software record v1.0.0 (2026-09-08, one author, MIT, DOI 10.5281/zenodo.22662544). It has no abstract; the description only says it is superseded by v2.0.0. It states no models, data, test window or results.",
+      "evidence_id": "14dfe2a4dc16"
+    },
+    {
+      "url": "https://zenodo.org/records/23299384",
+      "kind": "zenodo",
+      "paraphrase": "Zenodo software record v2.0.0 (2026-10-11, Avci and Tan, MIT): analysis code for a manuscript submitted to ASCMO. TimesFM-3 and Chronos-2 zero-shot with the ensemble mean as covariate against EMOS variants, a distributional regression network and variance inflation; 2 m temperature, 49 German EUPPBench stations, leads 0-120 h. No numbers, test dates or pre-registration stated.",
+      "evidence_id": "566b8482d270"
+    },
+    {
+      "url": "https://github.com/elendmire/zero-shot-postprocessing",
+      "kind": "github",
+      "paraphrase": "Public repository (MIT code, 2 commits, both 2026-10-11). Description names zero-shot TimesFM-3 against trained EMOS/DRN on EUPPBench. Zero-shot runs need a GPU; tables and figures rebuild on CPU from precomputed aggregate parquet files. No plan or pre-registration file.",
+      "evidence_id": "7ffb16b0f7ee"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elendmire/zero-shot-postprocessing/main/README.md",
+      "kind": "github",
+      "paraphrase": "README: timesfm 3.0.1 with google/timesfm-3.0-pytorch and chronos-forecasting 2.3.2 with amazon/chronos-2, no revision hashes. Ensemble mean as covariate; extra runs add ensemble spread, drop the covariate, vary context length or withhold the last 24 h. States no results, test dates or preprint.",
+      "evidence_id": "875c400a86e6"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elendmire/zero-shot-postprocessing/main/results/reference_scores.json",
+      "kind": "github",
+      "paraphrase": "Results sidecar written 2026-10-09: runs are the raw ensemble, TimesFM-3 at context lengths 4 to 640 and Chronos-2 at 40 to 640; lead buckets 0-24 h, 24-72 h and 72-120 h. Configuration only, no scores; its git sha is not one of the two public commits.",
+      "evidence_id": "414c2ab09172"
+    },
+    {
+      "url": "https://huggingface.co/api/models/google/timesfm-3.0-pytorch/tree/main?expand=true",
+      "kind": "hf_card",
+      "paraphrase": "Weights repository of the central model: model.safetensors (1.32 GB) last changed in commit 6455822fd4703713f3bf9cb2845f7ba51dc65250 on 2026-08-24; later commits touched only LICENSE and README.",
+      "evidence_id": "4af269dc5bdc"
+    },
+    {
+      "url": "https://huggingface.co/google/timesfm-3.0-pytorch",
+      "kind": "hf_card",
+      "paraphrase": "Model card of the central model: TimesFM Non-Commercial License v1.0, commercial use offered through BigQuery; 0.3B parameters; not shown as gated. No release date, covariate or hardware information on the card.",
+      "evidence_id": "3d72f61333f5"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Study design, not a result: zero-shot TimesFM-3 and Chronos-2, given the ensemble mean as a covariate, are compared with trained postprocessing (EMOS variants, a distributional regression network, variance inflation) fitted on varying amounts of reforecast data, recent rolling windows, or other stations only, to find how much station-specific training data the zero-shot models replace. No source read states the answer: no number, direction or interval was found.",
+      "metric": "CRPS",
+      "value": null,
+      "dataset": "EUPPBench v1.0, German subset, 2 m temperature, 49 stations",
+      "horizon": "lead times 0 to 120 h",
+      "baseline": "trained EMOS variants, distributional regression network, variance inflation, raw ensemble",
+      "baseline_same_inputs": "partly",
+      "test_window_days": null,
+      "citation_idx": 1,
+      "ci90": null
+    },
+    {
+      "text": "Sensitivity runs exist for context length (TimesFM-3 at 4 to 640 steps, Chronos-2 at 40 to 640), for adding ensemble spread as a second covariate, for dropping the covariate, and for withholding the most recent 24 h of observations. Their outcomes are not stated in any page read.",
+      "metric": "CRPS",
+      "value": null,
+      "dataset": "EUPPBench v1.0, German subset, 2 m temperature, 49 stations",
+      "horizon": "lead buckets 0-24 h, 24-72 h, 72-120 h",
+      "baseline": null,
+      "baseline_same_inputs": "unknown",
+      "test_window_days": null,
+      "citation_idx": 4,
+      "ci90": null
+    }
+  ],
+  "relevance": {
+    "target_match": 1,
+    "horizon_match": 3,
+    "covariates_match": 3,
+    "rationale": "The target is station 2 m temperature, a weather series and not load or another energy series (1). Lead times run from 0 to 120 h, five days, which is nearer to our week-ahead than to day-ahead (3); the scoring is per lead-time bucket rather than over one 168 h path, and 1 would be defensible on a strict reading. The covariate is an archived weather forecast (the ensemble mean, in one run also the spread) known for the future hours, which is the same kind of input as our forecast regime (3); note it is a forecast of the target itself, not of a driver of it."
+  },
+  "checks": {
+    "pre_registered": "no",
+    "training_overlap_risk": "high",
+    "independent_replication": "unknown",
+    "notes": "Central model: TimesFM-3 (google/timesfm-3.0-pytorch). The headline claim could not be read, so the choice rests on the repository description, which names TimesFM-3 alone, and on v2.0.0 adding Chronos-2 to it; Chronos-2 is the second model. pre_registered: no. Neither Zenodo record nor the README mentions a pre-registration and the file tree holds no plan or protocol; the manuscript itself was not found, so this is absence of any stated plan, not a statement by the authors. training_overlap_risk (about our run): the weights file was committed on 2026-08-24; by my count 10 of the 52 scored weeks (2025-11-10 to 2026-11-02) start after it, fewer than half: high. independent_replication: two searches returned only the authors' own repository and records. evidence_strength is weak: code and aggregate results are public, but no finding is stated in any readable page (the primary record has no abstract and is superseded; the v2.0.0 record and README describe the design only), the manuscript is under submission and no preprint was found, and the test window is not stated (the split is by file: reforecasts for training, forecasts for testing; EUPPBench's periods were not looked up and are not inferred from memory). baseline_same_inputs is partly: the trained baselines use ensemble statistics as the zero-shot models do, but they are fitted on a training archive the zero-shot models never see, which is the point of the study; in the main run the models get the ensemble mean only. Unverified: every page was read through fetch summaries; the parquet result files and the figures were not opened, so the numbers exist publicly but were not read; the v1.0.0 archive was not opened (the scan row and a search summary suggest it covered TimesFM-3 only); the results sidecar records a git sha that is not among the public commits; no weights revision is given by the authors; the model card says nothing about covariate support, which is taken from spec.yaml's wrapper list. Nothing was downloaded or run."
+  },
+  "evidence_strength": "weak",
+  "license": "TimesFM Non-Commercial License v1.0",
+  "license_ok_for_commercial": false,
+  "runnable_class": "ff_native_exog",
+  "label": "PARTIAL",
+  "label_reason": "The design is close to our forecast regime (zero-shot foundation models fed an archived weather forecast as a known-future covariate, leads to 120 h) and it is sourced by two Zenodo records and a public repository, but the target is station temperature, not load, and no source read states a finding: the primary record has no abstract and is superseded, the later record and README give the design only, and the manuscript was not found. Its comparison (zero-shot against postprocessing trained on varying amounts of reforecast data) has no counterpart on our benchmark, so there is nothing to re-measure and the label stays at PARTIAL.",
+  "implementation_hint": "Nothing to run for this study. Its central model is already covered by the TimesFM 3.0 release candidate (scorecards/claude/timesfm-3.json): models_ff/run_ff.py, entry timesfm3_temperature, weights google/timesfm-3.0-pytorch (weights file committed 2026-08-24; 10 of 52 scored weeks after it, so run only with that label; non-commercial licence). The second model, Chronos-2, is models/chronos2.py (amazon/chronos-2, Apache-2.0). The study ran both through their own packages (timesfm 3.0.1, chronos-forecasting 2.3.2) on a GPU, not through FoundationForecast. Repeating its comparison would need EUPPBench data and EMOS/DRN baselines, none of which are in our harness. If the manuscript appears, re-judge: the context-length and withheld-observations runs may bear on how our forecast-regime rows are read.",
+  "receipt": null,
+  "provenance": {
+    "run_id": "20261204T053902_judge_claude_zero-shot-weather-postprocessing_f950",
+    "session_id": "e2755963-b290-4762-8814-97828fbb01d3",
+    "cli_version": "2.1.323 (Claude Code)"
+  }
+}

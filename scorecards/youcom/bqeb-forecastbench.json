@@ -1,0 +1,208 @@
+{
+ "candidate_id": "bqeb-forecastbench",
+ "title": "BQEB ForecastBench: Benchmarking AI Models for Smart Grid Forecasting Using BQEB-Data v1",
+ "spec_version": "spec-v1",
+ "discovered_via": {
+  "url": "https://zenodo.org/records/22261785",
+  "provider": "claude",
+  "retrieved_at": "2026-12-04T05:36:19Z"
+ },
+ "candidate_type": "benchmark",
+ "primary_sources": [
+  {
+   "url": "https://zenodo.org/records/22261785",
+   "kind": "zenodo",
+   "paraphrase": "Paper record, version 3 of 2 Sep 2026, one author. Abstract: three classical models on BQEB-Data v1 with a chronological split, for next-hour load and day-ahead price; linear regression is best on both (load RMSE 9.94 MW, R2 0.9288; price RMSE 4.39 USD/MWh, R2 0.2078). Links the software record. Zenodo shows no citations.",
+   "evidence_id": "7b7bc12aeea5"
+  },
+  {
+   "url": "https://zenodo.org/records/22261785/files/Cameraready45.pdf?download=1",
+   "kind": "zenodo",
+   "paraphrase": "The paper itself: 10,512 rows at 15 minutes, 37 variables, January to April 2026, split 70/15/15 in time order; full MAE, RMSE, MAPE and R2 tables for linear regression, random forest and gradient boosting on both tasks. No intervals, no naive baseline, no pretrained model, no per-task feature list. It does not say the data are synthetic.",
+   "evidence_id": "10b42f07014f"
+  },
+  {
+   "url": "https://zenodo.org/records/21735978",
+   "kind": "zenodo",
+   "paraphrase": "Software record v1.0.0 of 1 Aug 2026: a zip of the GitHub repository with a benchmark runner, three scikit-learn baselines, frozen result tables and checksums. The listed artifacts are tiny (a 267-byte test split, a 6.1 kB predictions file) and the full dataset is not in the archive.",
+   "evidence_id": "9f17cabc80bd"
+  },
+  {
+   "url": "https://zenodo.org/records/19657256",
+   "kind": "zenodo",
+   "paraphrase": "Dataset record by the same author, 20 Apr 2026: BQEB-Data v1 is described as a synthetic multimodal dataset of 10,512 records at 15-minute steps (demand, renewables, storage, EV charging, weather, prices, grid health, cyber events). The record's file list shows figures, a report and a script, no data file.",
+   "evidence_id": "df10c4fa7974"
+  },
+  {
+   "url": "https://github.com/RakeshKumarAgrawal/BQEB-ForecastBench",
+   "kind": "github",
+   "paraphrase": "The repository: 23 commits by one contributor, one release (v1.0.0, 1 Aug 2026), last commit 12 Aug 2026, MIT licence, no forks. The README describes the pipeline and gives no result numbers; the raw data folder is a placeholder and only a small sample file is shipped.",
+   "evidence_id": "405d4e8b7ebe"
+  },
+  {
+   "url": "https://github.com/RakeshKumarAgrawal/BQEB-ForecastBench/blob/v1.0.0/artifacts/tables/Table5_BenchmarkResults.md",
+   "kind": "github",
+   "paraphrase": "The release's frozen results table: gradient boosting first (RMSE 25.34, R2 -84.1), random forest second (26.37), linear regression last (RMSE 44.21, R2 -258.0). The ranking is the reverse of the paper's and no value matches the paper's tables.",
+   "evidence_id": "bb7cfb2c9ddd"
+  },
+  {
+   "url": "https://github.com/RakeshKumarAgrawal/BQEB-ForecastBench/blob/v1.0.0/artifacts/reports/benchmark_report.md",
+   "kind": "github",
+   "paraphrase": "The release's benchmark report: the run behind the frozen table used a dataset named bqeb_test with 20 unique samples and 60 prediction records, seed 42, on 1 Aug 2026. The archived results therefore come from a 20-row sample, not from the 10,512-row dataset the paper reports on.",
+   "evidence_id": "089d5e334ea3"
+  },
+  {
+   "url": "https://www.preprints.org/manuscript/202608.2262",
+   "kind": "docs",
+   "paraphrase": "The same author's follow-up preprint (4 Sep 2026) on the surrounding framework. It records a ForecastBench metric discrepancy between the Research Square preprint and a Zenodo deposit as disclosed and not reconciled, states that no significance results exist for the model comparison, and lists single-investigator provenance and synthetic data as limits.",
+   "evidence_id": "23771fd0317a"
+  }
+ ],
+ "claims": [
+  {
+   "text": "For next-hour load, linear regression has the lowest RMSE of the three models, 9.94 MW (R2 0.9288), against 10.18 for gradient boosting and 10.42 for random forest.",
+   "metric": "RMSE (MW)",
+   "value": 9.94,
+   "dataset": "BQEB-Data v1 (synthetic), last 15% in time order",
+   "horizon": "next hour",
+   "baseline": "gradient boosting (10.18), random forest (10.42)",
+   "baseline_same_inputs": "yes",
+   "test_window_days": 16,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "For next-hour load, linear regression has an MAE of 7.81 MW (MAPE 2.13%).",
+   "metric": "MAE (MW)",
+   "value": 7.81,
+   "dataset": "BQEB-Data v1 (synthetic), last 15% in time order",
+   "horizon": "next hour",
+   "baseline": null,
+   "baseline_same_inputs": "yes",
+   "test_window_days": 16,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "For next-hour load, gradient boosting has an MAE of 8.11 MW (MAPE 2.21%), so linear regression's MAE is about 0.96 of it.",
+   "metric": "MAE (MW)",
+   "value": 8.11,
+   "dataset": "BQEB-Data v1 (synthetic), last 15% in time order",
+   "horizon": "next hour",
+   "baseline": "linear regression (7.81)",
+   "baseline_same_inputs": "yes",
+   "test_window_days": 16,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "For next-hour load, random forest has an MAE of 8.36 MW (MAPE 2.29%), the highest of the three.",
+   "metric": "MAE (MW)",
+   "value": 8.36,
+   "dataset": "BQEB-Data v1 (synthetic), last 15% in time order",
+   "horizon": "next hour",
+   "baseline": "linear regression (7.81)",
+   "baseline_same_inputs": "yes",
+   "test_window_days": 16,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "For day-ahead price, linear regression has the lowest RMSE, 4.39 USD/MWh, with an R2 of only 0.2078; gradient boosting has 4.53 and random forest 4.71.",
+   "metric": "RMSE (USD/MWh)",
+   "value": 4.39,
+   "dataset": "BQEB-Data v1 (synthetic), last 15% in time order",
+   "horizon": "day-ahead",
+   "baseline": "gradient boosting (4.53), random forest (4.71)",
+   "baseline_same_inputs": "yes",
+   "test_window_days": 16,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "For day-ahead price, linear regression has an MAE of 3.42 USD/MWh (MAPE 7.84%), against 3.58 for gradient boosting and 3.76 for random forest.",
+   "metric": "MAE (USD/MWh)",
+   "value": 3.42,
+   "dataset": "BQEB-Data v1 (synthetic), last 15% in time order",
+   "horizon": "day-ahead",
+   "baseline": "gradient boosting (3.58), random forest (3.76)",
+   "baseline_same_inputs": "yes",
+   "test_window_days": 16,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "The dataset the benchmark runs on is synthetic: 10,512 generated records at 15-minute steps, about 110 days.",
+   "metric": "number of records",
+   "value": 10512,
+   "dataset": "BQEB-Data v1",
+   "horizon": null,
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 3,
+   "ci90": null
+  },
+  {
+   "text": "In the results frozen in the software release, linear regression is last of the three with an RMSE of 44.21 and a negative R2; gradient boosting is first with 25.34. The ranking is the reverse of the paper's.",
+   "metric": "RMSE (unit not stated)",
+   "value": 44.21,
+   "dataset": "bqeb_test, the release's sample",
+   "horizon": null,
+   "baseline": "gradient boosting (25.34), random forest (26.37)",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 5,
+   "ci90": null
+  },
+  {
+   "text": "The run behind the release's frozen results used 20 samples, not the 10,512-row dataset.",
+   "metric": "number of samples",
+   "value": 20,
+   "dataset": "bqeb_test, the release's sample",
+   "horizon": null,
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 6,
+   "ci90": null
+  },
+  {
+   "text": "The author's own follow-up records that two published versions of the ForecastBench results give different metric values and that the difference has not been reconciled; it also says no significance test of the model comparison exists.",
+   "metric": null,
+   "value": null,
+   "dataset": "BQEB-Data v1",
+   "horizon": null,
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 7,
+   "ci90": null
+  }
+ ],
+ "relevance": {
+  "target_match": 3,
+  "horizon_match": 1,
+  "covariates_match": 2,
+  "rationale": "The load task is electric system load, so the target is scored 3 on the scale, with a large caveat: the series is synthetic, at 15 minutes, a few hundred MW in size, and not a real zone. The load horizon is one hour ahead (the day-ahead task is price, not load), nowhere near a week, so the horizon is scored 1. Weather columns, temperature included, are in the feature table, but as values at the time of the row; nothing says future weather is given to the model as a known-future input, so covariates are scored 2."
+ },
+ "checks": {
+  "pre_registered": "no",
+  "training_overlap_risk": "unknown",
+  "independent_replication": "unknown",
+  "notes": "Central model: linear regression, the model in the headline claim; random forest and gradient boosting are its comparators. None is a pretrained model, so there is no weights file, no weights date and nothing in runnable_models that matches: training_overlap_risk is unknown because no date exists, and the question does not really apply. pre_registered: no source names a plan or registration; the paper was posted in several versions (ResearchGate April 2026, Research Square 29 Jul 2026, Zenodo version 3 on 2 Sep 2026). independent_replication: unknown. One search and the research task found only the author's own records; Zenodo lists no citations; the repository has no forks. The author's follow-up says cross-environment reruns were never run, which is a statement about his own checks, not a source for 'no'. evidence_strength is weak on two counts in spec.yaml: (1) the test window is under the 90-day minimum. The whole dataset spans about 110 days (10,512 rows at 15 minutes) and the test share is 15%, about 1,577 rows or 16 days; that figure is my arithmetic, the paper gives no test dates, and target shifting may shorten it. (2) The numbers are not backed by public code and data that produce them: the release's frozen table comes from a 20-sample run with the opposite ranking (linear regression last), and the full dataset is not in the software archive. That table does not refute the paper either: 20 rows show that the archived artifacts are a smoke test, not what the full run gives. Other weaknesses: data are synthetic (stated on the dataset record, not in the paper, which gives a January to April 2026 span as if observed); the gaps are small (load MAE 7.81 against 8.11, about 4%) with no interval or test; no naive or persistence baseline; the paper's figure text repeats the same table under week labels with slightly different numbers; the schema holds current load beside the next-hour target and the feature list per task is not given, so leakage or a near-persistence fit cannot be ruled out. baseline_same_inputs is 'yes' on the paper's word that all three models share features and preprocessing; not checked in code. The disclosed discrepancy: the follow-up names the Research Square preprint and a Zenodo deposit but gives no numbers in the passages read. The research answer attributes different price values to the ResearchGate copy (random forest RMSE 4.58, gradient boosting 4.41); that page was not fetched and its snippet is garbled, so this is unverified. No ci90: no source gives an interval. Licence: code MIT (repository page); the research answer says paper and dataset are CC BY 4.0, which the fetched Zenodo pages did not show in the returned text. Not verified: the Harvard Dataverse copy of the dataset (10.7910/DVN/VUVTED) and whether the full data file is downloadable there; the IEEE DataPort record; the release's experiment manifest, configs and preprocessing code (which features, which lags, how the targets are shifted); the Research Square and ResearchGate versions; the earlier Zenodo version (records/19716383). The candidate row dates the item 2026-08-01, which is the software record; the paper record fetched is version 3 of 2 Sep 2026. Budget: 1 research task, 1 search, 8 pages fetched. The follow-up preprint was read by keyword and surrounding passages, not in full; the paper PDF text was read in full with long table lines cut at 600 to 900 characters. Kind 'docs' is used for the follow-up preprint because the schema has no preprint kind outside arXiv and Zenodo."
+ },
+ "evidence_strength": "weak",
+ "license": "MIT (benchmark code); there are no model weights",
+ "license_ok_for_commercial": true,
+ "runnable_class": "not_runnable",
+ "label": "REJECT",
+ "label_reason": "The claim rests on synthetic data, a test window of about 16 days and a one-hour load horizon, and the public release does not reproduce it: its frozen results come from a 20-sample run in which linear regression is last, and the author's own follow-up records an unreconciled discrepancy between published versions. There is no pretrained model to run, and a ranking of three scikit-learn models on generated data gives nothing that could be measured for transfer on our week-ahead zonal benchmark.",
+ "implementation_hint": "Nothing to run. The central model is plain linear regression fitted on the benchmark's own generated table; it is not a release, has no weights and matches no entry in runnable_models. The comparison it stands for (a linear model against tree ensembles on load) is already covered on our side by the temperature-only regression and the LightGBM row, on real data at 168 h. If the item is ever revisited, the first step is to get the full data file from the Harvard Dataverse record and rerun the release's BenchmarkRunner on it to see whether the paper's tables come out; that is a check of the paper, not a receipt.",
+ "receipt": null,
+ "provenance": {
+  "run_id": "20261204T053351_judge_youcom_bqeb-forecastbench_bf86",
+  "session_id": "823e32e1-894d-45ad-a266-2f874d87b052",
+  "cli_version": "2.1.323 (Claude Code)"
+ }
+}

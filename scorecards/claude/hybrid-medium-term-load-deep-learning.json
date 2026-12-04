@@ -1,0 +1,100 @@
+{
+ "candidate_id": "hybrid-medium-term-load-deep-learning",
+ "title": "Hybrid deep learning models for medium-term electricity load forecasting",
+ "spec_version": "spec-v1",
+ "discovered_via": {
+  "url": "https://www.sciencedirect.com/science/article/abs/pii/S0378475426003368",
+  "provider": "youcom",
+  "retrieved_at": "2026-12-04T05:28:07Z"
+ },
+ "candidate_type": "paper",
+ "primary_sources": [
+  {
+   "url": "https://airi.uniri.hr/research/hybrid-deep-learning-models-for-medium-term-electricity-load-forecasting/",
+   "kind": "blog",
+   "paraphrase": "Research page of the authors' institute (University of Rijeka) carrying the abstract: a hybrid of deterministic decomposition, a dilated-convolution residual network (TitanResNet), LightGBM residual correction and a meta-model. MAPE about 4% and R2 above 0.95 at 720 to 2160 h. Future weather only as climatological averages. Dataset and baselines not named; no code or data link.",
+   "evidence_id": "aa9ba31e74a4"
+  },
+  {
+   "url": "https://api.crossref.org/works?query.bibliographic=Hybrid+deep+learning+models+for+medium-term+electricity+load+forecasting&filter=issn:0378-4754&rows=3",
+   "kind": "docs",
+   "paraphrase": "Crossref record for DOI 10.1016/j.matcom.2026.07.047: Mathematics and Computers in Simulation vol. 251, pp. 10-30 (issue dated 2027-01), record created 2026-08-05, four authors, Elsevier text-mining licences only, no abstract and no linked preprint or dataset.",
+   "evidence_id": "d08a147dbd1e"
+  }
+ ],
+ "claims": [
+  {
+   "text": "The proposed hybrid (decomposition + TitanResNet + LightGBM correction + meta-model) reaches a MAPE of about 4% at horizons of 720 to 2160 hours under a chronological evaluation.",
+   "metric": "MAPE",
+   "value": 4.0,
+   "dataset": "not named in the abstract",
+   "horizon": "720 to 2160 h",
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "On the same horizons its R2 is above 0.95.",
+   "metric": "R2",
+   "value": 0.95,
+   "dataset": "not named in the abstract",
+   "horizon": "720 to 2160 h",
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "Univariate deep models degrade significantly at longer horizons, which the hybrid is said to avoid; no baseline is named and no number is given for the gap.",
+   "metric": null,
+   "value": null,
+   "dataset": "not named in the abstract",
+   "horizon": "weeks to months",
+   "baseline": "univariate deep models (unnamed)",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "Future exogenous features are built only from climatological averages, so the method needs no future weather measurements or forecasts.",
+   "metric": null,
+   "value": null,
+   "dataset": null,
+   "horizon": null,
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  }
+ ],
+ "relevance": {
+  "target_match": 3,
+  "horizon_match": 1,
+  "covariates_match": 2,
+  "rationale": "Electric load with horizons counted in hours, so the series is taken to be hourly (the abstract does not state the resolution, the system or the country). The reported results are for 720 to 2160 h (30 to 90 days); the abstract mentions 'a few weeks' as the lower end but gives no week-ahead number, so the horizon is scored as 'other'. Weather enters the future window only as climatological averages, a calendar-like covariate rather than a temperature forecast or actual, so covariates are scored 2, not 3. The scan row described the method as using no exogenous data; the abstract does not support that wording."
+ },
+ "checks": {
+  "pre_registered": "unknown",
+  "training_overlap_risk": "unknown",
+  "independent_replication": "unknown",
+  "notes": "The ScienceDirect article page returned HTTP 403 and the paper is not open access (Crossref lists Elsevier text-mining licences only; Semantic Scholar marks it closed), so only the abstract was read, on the authors' institute page. Not verified: the dataset, its country and resolution, the test window length, the named baselines and whether they got the same inputs, any week-ahead result, and whether the paper has a data or code availability statement. pre_registered: nothing in the abstract or metadata mentions a registration; unknown rather than no because the full text was not read. training_overlap_risk: unknown, because there are no released weights and so no weights date; the model is trained from scratch on its own dataset. independent_replication: three searches (exact title and DOI, the model name TitanResNet, authors plus architecture) found no replication, code, data record or preprint; Crossref shows one citing work, which was not identified. evidence_strength is weak: numbers without code or data, and a test window that could not be established. The value 0.95 for R2 is a lower bound and 4% for MAPE is approximate, as the abstract states them. Publication date: Crossref record created 2026-08-05; the institute page gives 2026-08-10."
+ },
+ "evidence_strength": "weak",
+ "license": null,
+ "license_ok_for_commercial": null,
+ "runnable_class": "not_runnable",
+ "label": "PARTIAL",
+ "label_reason": "On target (electric load, a horizon range said to start at a few weeks) with a journal article as primary source, but only the abstract could be read and it gives two rounded numbers at 30 to 90 day horizons with no named dataset or baseline. No code, weights or data were found, the model is not in runnable_models, and nothing in it can be re-measured on our benchmark now.",
+ "implementation_hint": "Nothing to run: no public code or weights, and the method is a custom pipeline (decomposition, a dilated-convolution network, LightGBM, a meta-model) trained from scratch, not a model in runnable_models. If the full text is obtained and gives a week-ahead result with a named public dataset, re-judge; a re-implementation would be Stage 3 work.",
+ "receipt": null,
+ "provenance": {
+  "run_id": "20261204T052647_judge_claude_hybrid-medium-term-load-deep-learning_b3a5",
+  "session_id": "dacc744d-9c35-4bb3-b42a-8a525848937f",
+  "cli_version": "2.1.323 (Claude Code)"
+ }
+}

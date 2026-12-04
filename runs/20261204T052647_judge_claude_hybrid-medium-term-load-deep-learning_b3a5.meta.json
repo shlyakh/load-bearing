@@ -1,0 +1,112 @@
+{
+ "run_id": "20261204T052647_judge_claude_hybrid-medium-term-load-deep-learning_b3a5",
+ "skill": "judge",
+ "provider": "claude",
+ "args": [
+  "hybrid-medium-term-load-deep-learning"
+ ],
+ "note": "Weekly run. The candidate row is in candidates/merged/queue_2026-12-04.jsonl. Write the scorecard to scorecards/claude/hybrid-medium-term-load-deep-learning.json.",
+ "model_requested": "claude-fable-5-2",
+ "provider_tools_allowed": [
+  "WebSearch",
+  "WebFetch"
+ ],
+ "provider_tools_denied": [],
+ "mcp_server": null,
+ "mcp_servers": [],
+ "search_tools_present": [
+  "WebFetch",
+  "WebSearch"
+ ],
+ "git_commit": "0b1bbcd-dirty",
+ "cli_version": "2.1.323 (Claude Code)",
+ "started_at": "2026-12-04T05:26:47+00:00",
+ "wall_seconds": 115.1,
+ "exit_code": 0,
+ "timed_out": false,
+ "session_id": "dacc744d-9c35-4bb3-b42a-8a525848937f",
+ "is_error": false,
+ "api_error_status": null,
+ "error_text": null,
+ "num_turns": 19,
+ "total_cost_usd": 1.1842282,
+ "usage": {
+  "input_tokens": 20,
+  "cache_creation_input_tokens": 39427,
+  "cache_read_input_tokens": 402282,
+  "output_tokens": 10539,
+  "output_tokens_details": {
+   "thinking_tokens": 1178
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 39427,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1046,
+    "cache_read_input_tokens": 52788,
+    "cache_creation_input_tokens": 2783,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2783
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-fable-5-2": {
+   "inputTokens": 20,
+   "outputTokens": 10539,
+   "cacheReadInputTokens": 402282,
+   "cacheCreationInputTokens": 39427,
+   "webSearchRequests": 0,
+   "costUSD": 1.1330084,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1178,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 39427,
+   "canonicalModel": "claude-fable-5-2",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-haiku-5-5": {
+   "inputTokens": 74233,
+   "outputTokens": 7593,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 4,
+   "costUSD": 0.051219799999999996,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3206,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Bash": 7,
+  "ToolSearch": 1,
+  "WebFetch": 5,
+  "WebSearch": 4,
+  "Write": 1
+ },
+ "failure": null,
+ "scorecards_stamped": [
+  "scorecards/claude/hybrid-medium-term-load-deep-learning.json"
+ ]
+}
