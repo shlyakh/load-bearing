@@ -1,0 +1,106 @@
+{
+ "run_id": "20261210T230842_scan_youcom_all_6bc0",
+ "skill": "scan",
+ "provider": "youcom",
+ "args": [],
+ "note": "Weekly run. Write the candidates to candidates/youcom/scan_2026-12-10.jsonl and use `--candidate scan-2026-12-10` for the scan ledger.",
+ "model_requested": "claude-opus-5-5",
+ "provider_tools_allowed": [
+  "mcp__you-com__you-search",
+  "mcp__you-com__you-contents",
+  "mcp__you-com__you-research"
+ ],
+ "provider_tools_denied": [
+  "WebSearch",
+  "WebFetch"
+ ],
+ "mcp_server": {
+  "name": "you-com",
+  "url": "https://api.you.com/mcp?tools=you-search,you-contents,you-research"
+ },
+ "mcp_servers": [
+  {
+   "name": "you-com",
+   "status": "connected"
+  }
+ ],
+ "search_tools_present": [
+  "mcp__you-com__you-contents",
+  "mcp__you-com__you-research",
+  "mcp__you-com__you-search"
+ ],
+ "git_commit": "f3f45ae",
+ "cli_version": "2.1.323 (Claude Code)",
+ "started_at": "2026-12-10T23:08:42+00:00",
+ "wall_seconds": 921.0,
+ "exit_code": 0,
+ "timed_out": false,
+ "session_id": "0ed6f762-4cfe-4e39-b5e5-9f6e9710b02f",
+ "is_error": false,
+ "api_error_status": null,
+ "error_text": null,
+ "num_turns": 121,
+ "total_cost_usd": 11.462413399999997,
+ "usage": {
+  "input_tokens": 178,
+  "cache_creation_input_tokens": 512405,
+  "cache_read_input_tokens": 25726307,
+  "output_tokens": 110860,
+  "output_tokens_details": {
+   "thinking_tokens": 20481
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 512405,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2335,
+    "cache_read_input_tokens": 524699,
+    "cache_creation_input_tokens": 638,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 638
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 178,
+   "outputTokens": 110860,
+   "cacheReadInputTokens": 25726307,
+   "cacheCreationInputTokens": 512405,
+   "webSearchRequests": 0,
+   "costUSD": 11.462413399999997,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 20481,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 512405,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Bash": 55,
+  "Write": 6,
+  "Grep": 9,
+  "Read": 10,
+  "ToolSearch": 1,
+  "mcp__you-com__you-search": 37,
+  "mcp__you-com__you-contents": 2
+ },
+ "failure": null
+}

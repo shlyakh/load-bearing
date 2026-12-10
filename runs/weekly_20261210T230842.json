@@ -1,0 +1,562 @@
+{
+ "weekly_id": "weekly_20261210T230842",
+ "date": "2026-12-10",
+ "started_at": "2026-12-10T23:08:42+00:00",
+ "providers": [
+  "claude",
+  "youcom"
+ ],
+ "cap": 6,
+ "scan_model": "claude-opus-5-5",
+ "judge_model": "claude-fable-5-2",
+ "new_first": true,
+ "git_commit": "f3f45ae",
+ "scans": [
+  {
+   "run_id": "20261210T230842_scan_claude_all_d176",
+   "wall_seconds": 1034.2,
+   "num_turns": 333,
+   "total_cost_usd": 6.9977956,
+   "failure": null,
+   "session_id": "874f6427-c850-4eb7-a808-63cac624bdba",
+   "provider": "claude",
+   "file": "candidates/claude/scan_2026-12-10.jsonl",
+   "limit": false
+  },
+  {
+   "run_id": "20261210T230842_scan_youcom_all_6bc0",
+   "wall_seconds": 921.0,
+   "num_turns": 121,
+   "total_cost_usd": 11.462413399999997,
+   "failure": null,
+   "session_id": "0ed6f762-4cfe-4e39-b5e5-9f6e9710b02f",
+   "provider": "youcom",
+   "file": "candidates/youcom/scan_2026-12-10.jsonl",
+   "limit": false
+  }
+ ],
+ "judges": [
+  {
+   "candidate_id": "chronos-3",
+   "provider": "claude",
+   "run_id": "20261210T232556_judge_claude_chronos-3_b833",
+   "wall_seconds": 211.1,
+   "num_turns": 27,
+   "total_cost_usd": 2.1940307999999993,
+   "failure": null,
+   "session_id": "04ab40d8-6d97-4b08-b94e-b8f856938bf8",
+   "label": "ACCEPT_RUN",
+   "runnable_class": "direct_adapter"
+  },
+  {
+   "candidate_id": "chronos-3",
+   "provider": "youcom",
+   "run_id": "20261210T232556_judge_youcom_chronos-3_33d1",
+   "wall_seconds": 277.9,
+   "num_turns": 33,
+   "total_cost_usd": 3.9712207999999998,
+   "failure": null,
+   "session_id": "e23a4463-76de-4441-804b-142382fb38de",
+   "label": "ACCEPT_RUN",
+   "runnable_class": "direct_adapter"
+  },
+  {
+   "candidate_id": "winder-timestral-gb-demand",
+   "provider": "claude",
+   "run_id": "20261210T232927_judge_claude_winder-timestral-gb-demand_e820",
+   "wall_seconds": 287.4,
+   "num_turns": 38,
+   "total_cost_usd": 2.2436992999999994,
+   "failure": null,
+   "session_id": "34d3486a-5779-4026-9239-ebde9ce8aeaf",
+   "label": "PARTIAL",
+   "runnable_class": "ff_native_exog"
+  },
+  {
+   "candidate_id": "winder-timestral-gb-demand",
+   "provider": "youcom",
+   "run_id": "20261210T233034_judge_youcom_winder-timestral-gb-demand_55a6",
+   "wall_seconds": 327.2,
+   "num_turns": 49,
+   "total_cost_usd": 4.715325600000001,
+   "failure": null,
+   "session_id": "6751c805-3a1e-4b00-8283-f07074c38d8a",
+   "label": "ACCEPT_RUN",
+   "runnable_class": "ff_native_exog"
+  },
+  {
+   "candidate_id": "polish-demand-fm-forecast-weather",
+   "provider": "claude",
+   "run_id": "20261210T233415_judge_claude_polish-demand-fm-forecast-weather_59e6",
+   "wall_seconds": 228.0,
+   "num_turns": 37,
+   "total_cost_usd": 1.9267935000000003,
+   "failure": null,
+   "session_id": "ffaacf13-c98f-476b-8b5a-6d6af2616f7d",
+   "label": "PARTIAL",
+   "runnable_class": "ff_native_exog"
+  },
+  {
+   "candidate_id": "polish-demand-fm-forecast-weather",
+   "provider": "youcom",
+   "run_id": "20261210T233601_judge_youcom_polish-demand-fm-forecast-weather_a91e",
+   "wall_seconds": 231.7,
+   "num_turns": 49,
+   "total_cost_usd": 3.1387706,
+   "failure": null,
+   "session_id": "0153c80e-e995-4495-9c9d-da8cac8dfc70",
+   "label": "ACCEPT_RUN",
+   "runnable_class": "ff_native_exog"
+  },
+  {
+   "candidate_id": "germany-load-lightgbm-chronos2",
+   "provider": "claude",
+   "run_id": "20261210T233803_judge_claude_germany-load-lightgbm-chronos2_323c",
+   "wall_seconds": 173.8,
+   "num_turns": 29,
+   "total_cost_usd": 1.7097162000000001,
+   "failure": "the CLI exited with status 1",
+   "session_id": "730a8fe4-d1cb-445b-a107-95e5b7e5da0f"
+  },
+  {
+   "candidate_id": "germany-load-lightgbm-chronos2",
+   "provider": "youcom",
+   "run_id": "20261210T233953_judge_youcom_germany-load-lightgbm-chronos2_b074",
+   "wall_seconds": 38.7,
+   "num_turns": 13,
+   "total_cost_usd": 1.5725014,
+   "failure": "the CLI exited with status 1",
+   "session_id": "9d164c85-c6a9-466d-b620-517e74adc22d"
+  },
+  {
+   "candidate_id": "volt-power-system-fm",
+   "provider": "claude",
+   "skipped": "usage_limit"
+  },
+  {
+   "candidate_id": "volt-power-system-fm",
+   "provider": "youcom",
+   "skipped": "usage_limit"
+  },
+  {
+   "candidate_id": "rpvdrift-rooftop-pv-load",
+   "provider": "claude",
+   "skipped": "usage_limit"
+  },
+  {
+   "candidate_id": "rpvdrift-rooftop-pv-load",
+   "provider": "youcom",
+   "skipped": "usage_limit"
+  }
+ ],
+ "stopped": "usage_limit",
+ "tool_errors": [],
+ "budget": {
+  "week_budget_usd": 105.0,
+  "week_started": "2026-12-04T03:00:00+00:00",
+  "spent_before_usd": 41.26,
+  "left_usd": 63.74
+ },
+ "cli_version": "2.1.323 (Claude Code)",
+ "registry": {
+  "new": [
+   "hf:amazon/chronos-3-base",
+   "url:winder.ai/timestral-ai-demand-forecasting",
+   "gh:kacperwarp/foundation-models-energy-forecasting",
+   "gh:hfthefeitong-dev/germany-load-forecast",
+   "arxiv:2612.10678",
+   "zenodo:24631435",
+   "gh:winderai/demand-forecasting-benchmark",
+   "hf:h2oai/timeh2o-v1#timeh2o-v1-h2o-ai-s-time-series-foundation-model",
+   "hf:yhatlabs/chakrats-os-10m",
+   "hf:tomcupr/zitra-titan-v3",
+   "gh:abel-ai-lab/simons",
+   "arxiv:2612.06335",
+   "zenodo:24845971",
+   "arxiv:2612.06888",
+   "arxiv:2610.08118",
+   "arxiv:2612.13597",
+   "url:medium.com/@nazmul_hasan/zero-shot-chronos-2-and-timesfm-beat-autoarima-and-ets-on-data-they-never-saw-d54fedcd7c41",
+   "hf:harrisde/chronos2-lora-eu-load#chronos-2-lora-adapter-for-european-day-ahead-load-forecasti",
+   "arxiv:2612.09799",
+   "t:chronos 2 on par with elia s day ahead load forecaster masterclass recap",
+   "zenodo:23787860",
+   "zenodo:24853251",
+   "zenodo:24992612",
+   "zenodo:24814077",
+   "arxiv:2612.08361",
+   "arxiv:2612.13610",
+   "zenodo:24983790",
+   "zenodo:24533749",
+   "zenodo:22059613",
+   "arxiv:2610.31959",
+   "arxiv:2610.02397",
+   "zenodo:24862338",
+   "arxiv:2611.15413",
+   "t:time series foundation models on four district heating networks master s thesis scieneers",
+   "arxiv:2612.07139"
+  ],
+  "known": [
+   "zenodo:24161799",
+   "arxiv:2610.07232",
+   "arxiv:2609.06656",
+   "arxiv:2611.19970",
+   "url:ietresearch.onlinelibrary.wiley.com/doi/10.1049/gtd2.70435",
+   "arxiv:2611.07784",
+   "arxiv:2609.17000",
+   "gh:klitihamataj/tsfm-belgian-load-forecast",
+   "zenodo:24469995",
+   "zenodo:24194671",
+   "hf:mistralai/timestral-209m",
+   "arxiv:2610.12638",
+   "arxiv:2609.24559",
+   "arxiv:2609.18588",
+   "arxiv:2611.14535",
+   "arxiv:2610.28200",
+   "hf:google/timesfm-3.0-pytorch#timesfm-3-0-natively-multivariate-zero-shot-forecasting-with",
+   "arxiv:2610.31869",
+   "zenodo:23003932",
+   "gh:google-research/timesfm@v3.0.0",
+   "zenodo:23481889",
+   "arxiv:2611.02895",
+   "arxiv:2610.08538",
+   "arxiv:2611.06508",
+   "zenodo:23143335",
+   "arxiv:2610.23119",
+   "arxiv:2609.31806",
+   "arxiv:2608.20024",
+   "zenodo:22261785",
+   "url:sciencedirect.com/science/article/pii/s2352484726005639",
+   "zenodo:22285117",
+   "arxiv:2611.03049",
+   "arxiv:2609.34120",
+   "arxiv:2609.13956",
+   "zenodo:23872120",
+   "arxiv:2610.25389",
+   "url:lfenergy.org/openstef-4-0-is-here-any-ml-approach-any-it-stack-one-energy-forecasting-ecosystem",
+   "url:community.sap.com/t5/technology-blog-posts-by-sap/sap-rpt-ts-sap-s-new-time-series-foundation-model/ba-p/14507166",
+   "arxiv:2610.11734",
+   "arxiv:2609.17895",
+   "arxiv:2609.25788",
+   "arxiv:2610.00589",
+   "arxiv:2609.00089"
+  ],
+  "unjudged_seen_before": [
+   "gh:omidgolchin/nova-load-forecasting",
+   "arxiv:2611.29653",
+   "zenodo:24392802",
+   "zenodo:24421272",
+   "arxiv:2611.38847",
+   "zenodo:23550591",
+   "zenodo:23671887",
+   "zenodo:24531763",
+   "zenodo:24489319",
+   "zenodo:24715104",
+   "arxiv:2611.33732",
+   "arxiv:2611.31619",
+   "arxiv:2609.30880",
+   "arxiv:2612.00749",
+   "gh:continuousintelligence/ci",
+   "hf:ibm-granite/granite-timeseries-ensemble-r1",
+   "hf:autogluon/pathfm-300m",
+   "zenodo:24311255",
+   "arxiv:2610.02058",
+   "arxiv:2610.26582",
+   "url:aihorizonforecast.substack.com/p/can-foundation-models-beat-a-tuned",
+   "url:aihorizonforecast.substack.com/p/timestral-and-t0-gamma-do-the-leaderboard"
+  ],
+  "possible_new_version": [
+   "hf:h2oai/timeh2o-v1#timeh2o-v1-h2o-ai-s-time-series-foundation-model",
+   "hf:harrisde/chronos2-lora-eu-load#chronos-2-lora-adapter-for-european-day-ahead-load-forecasti"
+  ],
+  "shares_url_with_known": [
+   "zenodo:24845971 ~ zenodo:24421272",
+   "arxiv:2612.13597 ~ hf:h2oai/timeh2o-v1"
+  ],
+  "carried_over": [
+   "zenodo:23951292",
+   "zenodo:23962005",
+   "arxiv:2610.26582",
+   "arxiv:2611.03592",
+   "arxiv:2611.29653",
+   "arxiv:2611.31619",
+   "arxiv:2611.33732",
+   "gh:continuousintelligence/ci",
+   "gh:omidgolchin/nova-load-forecasting",
+   "hf:abel-lab/simons-297m",
+   "hf:cisco-ai/cisco-time-series-model-1.5",
+   "hf:ibm-granite/granite-timeseries-ensemble-r1",
+   "url:aihorizonforecast.substack.com/p/can-foundation-models-beat-a-tuned",
+   "url:aihorizonforecast.substack.com/p/timestral-and-t0-gamma-do-the-leaderboard",
+   "url:rational.is/news/timestral",
+   "zenodo:23671887",
+   "zenodo:24421272",
+   "zenodo:24489319",
+   "zenodo:24531763",
+   "arxiv:2610.02058",
+   "arxiv:2610.35074",
+   "arxiv:2611.38847",
+   "arxiv:2612.00749",
+   "gh:hfossdal/timestral-norway-load",
+   "hf:autogluon/pathfm-300m",
+   "url:aihorizonforecast.substack.com/p/forecasting-2-electricity-prices",
+   "zenodo:22976253",
+   "zenodo:24311255",
+   "zenodo:24392802",
+   "zenodo:24662574",
+   "zenodo:24715104"
+  ],
+  "queued": [
+   "hf:amazon/chronos-3-base",
+   "url:winder.ai/timestral-ai-demand-forecasting",
+   "gh:kacperwarp/foundation-models-energy-forecasting",
+   "gh:hfthefeitong-dev/germany-load-forecast",
+   "arxiv:2612.10678",
+   "zenodo:24631435"
+  ],
+  "deferred_by_cap": [
+   "gh:winderai/demand-forecasting-benchmark",
+   "hf:h2oai/timeh2o-v1#timeh2o-v1-h2o-ai-s-time-series-foundation-model",
+   "hf:yhatlabs/chakrats-os-10m",
+   "hf:tomcupr/zitra-titan-v3",
+   "gh:abel-ai-lab/simons",
+   "arxiv:2612.06335",
+   "zenodo:24845971",
+   "arxiv:2612.06888",
+   "arxiv:2610.08118",
+   "arxiv:2612.13597",
+   "url:medium.com/@nazmul_hasan/zero-shot-chronos-2-and-timesfm-beat-autoarima-and-ets-on-data-they-never-saw-d54fedcd7c41",
+   "hf:harrisde/chronos2-lora-eu-load#chronos-2-lora-adapter-for-european-day-ahead-load-forecasti",
+   "arxiv:2612.09799",
+   "t:chronos 2 on par with elia s day ahead load forecaster masterclass recap",
+   "zenodo:23550591",
+   "zenodo:23787860",
+   "zenodo:24853251",
+   "zenodo:24992612",
+   "zenodo:24814077",
+   "arxiv:2612.08361",
+   "arxiv:2612.13610",
+   "arxiv:2609.30880",
+   "zenodo:24983790",
+   "zenodo:24533749",
+   "zenodo:22059613",
+   "arxiv:2610.31959",
+   "arxiv:2610.02397",
+   "zenodo:24862338",
+   "arxiv:2611.15413",
+   "t:time series foundation models on four district heating networks master s thesis scieneers",
+   "arxiv:2612.07139",
+   "zenodo:23951292",
+   "zenodo:23962005",
+   "arxiv:2610.26582",
+   "arxiv:2611.03592",
+   "arxiv:2611.29653",
+   "arxiv:2611.31619",
+   "arxiv:2611.33732",
+   "gh:continuousintelligence/ci",
+   "gh:omidgolchin/nova-load-forecasting",
+   "hf:abel-lab/simons-297m",
+   "hf:cisco-ai/cisco-time-series-model-1.5",
+   "hf:ibm-granite/granite-timeseries-ensemble-r1",
+   "url:aihorizonforecast.substack.com/p/can-foundation-models-beat-a-tuned",
+   "url:aihorizonforecast.substack.com/p/timestral-and-t0-gamma-do-the-leaderboard",
+   "url:rational.is/news/timestral",
+   "zenodo:23671887",
+   "zenodo:24421272",
+   "zenodo:24489319",
+   "zenodo:24531763",
+   "arxiv:2610.02058",
+   "arxiv:2610.35074",
+   "arxiv:2611.38847",
+   "arxiv:2612.00749",
+   "gh:hfossdal/timestral-norway-load",
+   "hf:autogluon/pathfm-300m",
+   "url:aihorizonforecast.substack.com/p/forecasting-2-electricity-prices",
+   "zenodo:22976253",
+   "zenodo:24311255",
+   "zenodo:24392802",
+   "zenodo:24662574",
+   "zenodo:24715104"
+  ]
+ },
+ "queue": [
+  {
+   "candidate_id": "chronos-3",
+   "title": "Chronos-3: steering forecasts with natural language",
+   "primary_url": "https://huggingface.co/amazon/chronos-3-base",
+   "other_urls": [
+    "https://github.com/amazon-science/chronos-forecasting",
+    "https://github.com/amazon-science/chronos-forecasting/releases/tag/v3.0.0",
+    "https://huggingface.co/amazon/chronos-3-large",
+    "https://huggingface.co/amazon/chronos-3-mini",
+    "https://huggingface.co/amazon/chronos-3-small",
+    "https://huggingface.co/amazon/chronos-3-tiny",
+    "https://huggingface.co/collections/amazon/chronos-3-models",
+    "https://pypi.org/project/chronos-forecasting/3.0.0/",
+    "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
+    "https://www.linkedin.com/posts/oleksandrshchur_chronos-3-is-here-im-excited-about-this-activity-7534934643738079233-KLEJ"
+   ],
+   "published_at": "2026-11-27",
+   "candidate_type": "model_release",
+   "claim": "Amazon's successor to Chronos-2 comes in five Apache-2.0 sizes with past and optional future covariates plus text context; a holiday note cut its error on Austrian hourly grid load by 53% against the same model without text.",
+   "why_relevant": "The successor of the model in our primary comparison, with known-future covariate support; the base size is said to need a GPU while tiny and mini target CPU.",
+   "query": "feed:huggingface",
+   "claim_basis": "page",
+   "found_by": [
+    "claude",
+    "youcom"
+   ],
+   "ranks": {
+    "claude": 6,
+    "youcom": 1
+   },
+   "ids": {
+    "claude": "chronos-3",
+    "youcom": "chronos-3"
+   },
+   "from_listing": true,
+   "registry_key": "hf:amazon/chronos-3-base",
+   "carried_over": false
+  },
+  {
+   "candidate_id": "winder-timestral-gb-demand",
+   "title": "Timestral tested: how much data AI demand forecasting needs (retail and GB grid demand)",
+   "primary_url": "https://winder.ai/timestral-ai-demand-forecasting/",
+   "other_urls": [],
+   "published_at": "2026-11-21",
+   "candidate_type": "practitioner_backtest",
+   "claim": "In a published backtest with code, pretrained models (Timestral, Chronos-2, TimesFM, t0) and LightGBM, all given measured temperature but only a summer of GB demand history, kept forecasting summer levels into autumn, while a temperature-threshold demand model fitted on the previous year had less than a third of their error.",
+   "why_relevant": "GB national demand with temperature as a covariate against a weather-driven regression-style model, the same contrast as our primary comparison, though at day-ahead and with oracle temperature.",
+   "query": "TimesFM OR Chronos-2 OR Timestral OR TabPFN-TS electricity load",
+   "claim_basis": "page",
+   "found_by": [
+    "youcom"
+   ],
+   "ranks": {
+    "youcom": 4
+   },
+   "ids": {
+    "youcom": "winder-timestral-gb-demand"
+   },
+   "from_listing": false,
+   "registry_key": "url:winder.ai/timestral-ai-demand-forecasting",
+   "carried_over": false
+  },
+  {
+   "candidate_id": "polish-demand-fm-forecast-weather",
+   "title": "Foundation models for Polish power demand and Baltic offshore wind",
+   "primary_url": "https://github.com/kacperwarp/foundation-models-energy-forecasting",
+   "other_urls": [],
+   "published_at": "2026-12-09",
+   "candidate_type": "practitioner_backtest",
+   "claim": "On hourly Polish demand 24 h ahead over 84 test days, Timestral with calendar and weather forecasts issued a day earlier has the lowest MAE (333 MW against 360 MW for the operator PSE), but PSE stays best when the models are given PSE's earlier issue time.",
+   "why_relevant": "National hourly load with archived weather forecasts given identically to Chronos-2, TimesFM 3.0 and Timestral, which matches our forecast regime; day-ahead and a test window under 90 days.",
+   "query": "zero-shot forecasting with covariates weather",
+   "claim_basis": "page",
+   "found_by": [
+    "claude"
+   ],
+   "ranks": {
+    "claude": 5
+   },
+   "ids": {
+    "claude": "polish-demand-fm-forecast-weather"
+   },
+   "from_listing": false,
+   "registry_key": "gh:kacperwarp/foundation-models-energy-forecasting",
+   "carried_over": false
+  },
+  {
+   "candidate_id": "germany-load-lightgbm-chronos2",
+   "title": "Day-ahead load forecasts for Germany: LightGBM and Chronos-2 ensemble",
+   "primary_url": "https://github.com/hfthefeitong-dev/germany-load-forecast",
+   "other_urls": [],
+   "published_at": "2026-11-08",
+   "candidate_type": "practitioner_backtest",
+   "claim": "An ensemble of LightGBM and Chronos-2 is reported to have about 30% lower error than the official TSO forecast for German day-ahead load over 21 test months, with live forecasts published before the outcome.",
+   "why_relevant": "National load with Chronos-2 against an operator forecast over a long test window; day-ahead, and the weather inputs are not confirmed.",
+   "query": "lead follow-up: Sirris Chronos-2 Elia day-ahead load (scout post)",
+   "claim_basis": "search summary",
+   "found_by": [
+    "claude"
+   ],
+   "ranks": {
+    "claude": 8
+   },
+   "ids": {
+    "claude": "germany-load-lightgbm-chronos2"
+   },
+   "from_listing": false,
+   "registry_key": "gh:hfthefeitong-dev/germany-load-forecast",
+   "carried_over": false
+  },
+  {
+   "candidate_id": "volt-power-system-fm",
+   "title": "VOLT: A Foundation Model for Universal Time-Series Forecasting of Power Systems",
+   "primary_url": "https://arxiv.org/abs/2612.10678",
+   "other_urls": [],
+   "published_at": "2026-12-07",
+   "candidate_type": "paper",
+   "claim": "A covariate-informed foundation model for load, PV and wind that uses future meteorological inputs reduces zero-shot load RMSE by 32.6% against the second-best foundation model.",
+   "why_relevant": "A pretrained model for load that takes future weather; weights and horizons are not stated in the abstract.",
+   "query": "feed:arxiv",
+   "claim_basis": "abstract",
+   "found_by": [
+    "claude",
+    "youcom"
+   ],
+   "ranks": {
+    "claude": 15,
+    "youcom": 10
+   },
+   "ids": {
+    "claude": "volt-power-system-fm",
+    "youcom": "volt-power-systems-fm"
+   },
+   "from_listing": true,
+   "registry_key": "arxiv:2612.10678",
+   "carried_over": false
+  },
+  {
+   "candidate_id": "rpvdrift-rooftop-pv-load",
+   "title": "RPVDrift: data and code for day-ahead load forecasting under rooftop PV growth",
+   "primary_url": "https://zenodo.org/records/24631435",
+   "other_urls": [
+    "https://zenodo.org/records/24631840"
+   ],
+   "published_at": "2026-11-28",
+   "candidate_type": "practitioner_backtest",
+   "claim": "A code and data package compares Chronos-2, LightGBM, other zero-shot models and an operational baseline for day-ahead half-hourly demand under growing rooftop PV, using both ERA5 and archived day-ahead weather forecasts.",
+   "why_relevant": "Load with reanalysis and archived forecast weather, mirroring our two regimes, and Chronos-2 among the models; day-ahead, and the record states no headline result.",
+   "query": "TimesFM OR Chronos-2 OR Timestral OR TabPFN-TS electricity load",
+   "claim_basis": "page",
+   "found_by": [
+    "claude"
+   ],
+   "ranks": {
+    "claude": 12
+   },
+   "ids": {
+    "claude": "rpvdrift-rooftop-pv-load"
+   },
+   "from_listing": false,
+   "registry_key": "zenodo:24631435",
+   "carried_over": false
+  }
+ ],
+ "sync": {
+  "judged": [
+   "hf:amazon/chronos-3-base",
+   "url:winder.ai/timestral-ai-demand-forecasting",
+   "gh:kacperwarp/foundation-models-energy-forecasting"
+  ],
+  "unfinished": [
+   "gh:hfthefeitong-dev/germany-load-forecast",
+   "arxiv:2612.10678",
+   "zenodo:24631435"
+  ]
+ },
+ "total_cost_usd": 39.93,
+ "wall_minutes": 32.2,
+ "ok": false
+}

@@ -1,0 +1,113 @@
+{
+ "run_id": "20261210T233034_judge_youcom_winder-timestral-gb-demand_55a6",
+ "skill": "judge",
+ "provider": "youcom",
+ "args": [
+  "winder-timestral-gb-demand"
+ ],
+ "note": "Weekly run. The candidate row is in candidates/merged/queue_2026-12-10.jsonl. Write the scorecard to scorecards/youcom/winder-timestral-gb-demand.json.",
+ "model_requested": "claude-fable-5-2",
+ "provider_tools_allowed": [
+  "mcp__you-com__you-search",
+  "mcp__you-com__you-contents",
+  "mcp__you-com__you-research"
+ ],
+ "provider_tools_denied": [
+  "WebSearch",
+  "WebFetch"
+ ],
+ "mcp_server": {
+  "name": "you-com",
+  "url": "https://api.you.com/mcp?tools=you-search,you-contents,you-research"
+ },
+ "mcp_servers": [
+  {
+   "name": "you-com",
+   "status": "connected"
+  }
+ ],
+ "search_tools_present": [
+  "mcp__you-com__you-contents",
+  "mcp__you-com__you-research",
+  "mcp__you-com__you-search"
+ ],
+ "git_commit": "f3f45ae-dirty",
+ "cli_version": "2.1.323 (Claude Code)",
+ "started_at": "2026-12-10T23:30:34+00:00",
+ "wall_seconds": 327.2,
+ "exit_code": 0,
+ "timed_out": false,
+ "session_id": "6751c805-3a1e-4b00-8283-f07074c38d8a",
+ "is_error": false,
+ "api_error_status": null,
+ "error_text": null,
+ "num_turns": 49,
+ "total_cost_usd": 4.715325600000001,
+ "usage": {
+  "input_tokens": 50,
+  "cache_creation_input_tokens": 169301,
+  "cache_read_input_tokens": 2976948,
+  "output_tokens": 35268,
+  "output_tokens_details": {
+   "thinking_tokens": 5894
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 169301,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1667,
+    "cache_read_input_tokens": 184332,
+    "cache_creation_input_tokens": 978,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 978
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-fable-5-2": {
+   "inputTokens": 50,
+   "outputTokens": 35268,
+   "cacheReadInputTokens": 2976948,
+   "cacheCreationInputTokens": 169301,
+   "webSearchRequests": 0,
+   "costUSD": 4.715325600000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 5894,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 169301,
+   "canonicalModel": "claude-fable-5-2",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Bash": 33,
+  "ToolSearch": 1,
+  "mcp__you-com__you-contents": 3,
+  "mcp__you-com__you-research": 3,
+  "Grep": 1,
+  "Read": 1,
+  "mcp__you-com__you-search": 2,
+  "Write": 1,
+  "Edit": 3
+ },
+ "failure": null,
+ "scorecards_stamped": [
+  "scorecards/youcom/winder-timestral-gb-demand.json"
+ ]
+}

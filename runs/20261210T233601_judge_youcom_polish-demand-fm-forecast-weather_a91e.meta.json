@@ -1,0 +1,112 @@
+{
+ "run_id": "20261210T233601_judge_youcom_polish-demand-fm-forecast-weather_a91e",
+ "skill": "judge",
+ "provider": "youcom",
+ "args": [
+  "polish-demand-fm-forecast-weather"
+ ],
+ "note": "Weekly run. The candidate row is in candidates/merged/queue_2026-12-10.jsonl. Write the scorecard to scorecards/youcom/polish-demand-fm-forecast-weather.json.",
+ "model_requested": "claude-fable-5-2",
+ "provider_tools_allowed": [
+  "mcp__you-com__you-search",
+  "mcp__you-com__you-contents",
+  "mcp__you-com__you-research"
+ ],
+ "provider_tools_denied": [
+  "WebSearch",
+  "WebFetch"
+ ],
+ "mcp_server": {
+  "name": "you-com",
+  "url": "https://api.you.com/mcp?tools=you-search,you-contents,you-research"
+ },
+ "mcp_servers": [
+  {
+   "name": "you-com",
+   "status": "connected"
+  }
+ ],
+ "search_tools_present": [
+  "mcp__you-com__you-contents",
+  "mcp__you-com__you-research",
+  "mcp__you-com__you-search"
+ ],
+ "git_commit": "f3f45ae-dirty",
+ "cli_version": "2.1.323 (Claude Code)",
+ "started_at": "2026-12-10T23:36:01+00:00",
+ "wall_seconds": 231.7,
+ "exit_code": 0,
+ "timed_out": false,
+ "session_id": "0153c80e-e995-4495-9c9d-da8cac8dfc70",
+ "is_error": false,
+ "api_error_status": null,
+ "error_text": null,
+ "num_turns": 49,
+ "total_cost_usd": 3.1387706,
+ "usage": {
+  "input_tokens": 42,
+  "cache_creation_input_tokens": 114474,
+  "cache_read_input_tokens": 1909253,
+  "output_tokens": 23125,
+  "output_tokens_details": {
+   "thinking_tokens": 3893
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 114474,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1558,
+    "cache_read_input_tokens": 120828,
+    "cache_creation_input_tokens": 9655,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 9655
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-fable-5-2": {
+   "inputTokens": 42,
+   "outputTokens": 23125,
+   "cacheReadInputTokens": 1909253,
+   "cacheCreationInputTokens": 114474,
+   "webSearchRequests": 0,
+   "costUSD": 3.1387706,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3893,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 114474,
+   "canonicalModel": "claude-fable-5-2",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Bash": 27,
+  "ToolSearch": 1,
+  "mcp__you-com__you-contents": 4,
+  "mcp__you-com__you-research": 12,
+  "mcp__you-com__you-search": 1,
+  "Grep": 1,
+  "Read": 1,
+  "Write": 1
+ },
+ "failure": null,
+ "scorecards_stamped": [
+  "scorecards/youcom/polish-demand-fm-forecast-weather.json"
+ ]
+}
