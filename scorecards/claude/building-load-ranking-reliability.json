@@ -1,0 +1,112 @@
+{
+ "candidate_id": "building-load-ranking-reliability",
+ "title": "Ranking reliability in building level day ahead load forecasting: analysis code",
+ "spec_version": "spec-v1",
+ "discovered_via": {
+  "url": "https://zenodo.org/records/22285117",
+  "provider": "claude",
+  "retrieved_at": "2026-12-04T05:38:13Z"
+ },
+ "candidate_type": "practitioner_backtest",
+ "primary_sources": [
+  {
+   "url": "https://zenodo.org/records/22285117",
+   "kind": "zenodo",
+   "paraphrase": "Software record v1.0.0 (2026-09-03, MIT, one author). Code and figures for a study of how the number of forecast origins and the number of compared forecasters change ranking reliability in day-ahead building load forecasting: 16 forecasters, a 10-origin and a 238-origin protocol on the same data, nested fields of 7, 12, 14 and 16 models. No result numbers and no linked paper on the record.",
+   "evidence_id": "8d436b2238d2"
+  },
+  {
+   "url": "https://zenodo.org/records/22285117/files/README.md?download=1",
+   "kind": "zenodo",
+   "paraphrase": "README: one institutional building, a year of 5-minute data aggregated to hourly. Models see load to the previous day's end and a simulated next-day temperature forecast (observed plus autoregressive error). Families run from seasonal naive to zero-shot Chronos-Bolt and Chronos-2. Rankings are compared by Kendall correlation with block bootstrap intervals. No result numbers.",
+   "evidence_id": "716fc9660fe8"
+  },
+  {
+   "url": "https://zenodo.org/records/14275645",
+   "kind": "zenodo",
+   "paraphrase": "Input dataset record (2024-12-04, CC BY 4.0, Polytechnic Institute of Porto): data for a 2025 building consumption forecasting competition. One smart building; v1.0 is a year of 5-minute readings of power, voltage, current, generation and temperature. The first competition period was 6 to 10 January 2025. Location is not stated.",
+   "evidence_id": "e6b72fc30645"
+  },
+  {
+   "url": "https://huggingface.co/amazon/chronos-2",
+   "kind": "hf_card",
+   "paraphrase": "Model card of the one model in the study's field that is in our runnable_models: Apache-2.0, about 120M parameters, past and known-future covariates supported. The weights file was last committed on 2025-10-30 (repository file tree).",
+   "evidence_id": "f090fb358b2c"
+  }
+ ],
+ "claims": [
+  {
+   "text": "The code measures how the number of forecast origins in the evaluation window changes the reliability of a model ranking, using random and contiguous origin subsets of increasing size and Kendall rank correlation with block bootstrap intervals. The sources read state the method only; no finding or number is given outside the figures archive.",
+   "metric": "Kendall rank correlation",
+   "value": null,
+   "dataset": "2025 building consumption competition dataset v1.0 (one building, one year, hourly after aggregation)",
+   "horizon": "day-ahead",
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": 238,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "The code measures how the number of models compared changes ranking reliability, over nested fields of 7, 12, 14 and 16 forecasters and random model subsets at each field size.",
+   "metric": "Kendall rank correlation",
+   "value": null,
+   "dataset": "2025 building consumption competition dataset v1.0 (one building, one year, hourly after aggregation)",
+   "horizon": "day-ahead",
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": 238,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "A 10-origin competition protocol (two blocks of five consecutive working days) is compared with a 238-origin rolling protocol with an expanding training window, on identical data.",
+   "metric": null,
+   "value": null,
+   "dataset": "2025 building consumption competition dataset v1.0 (one building, one year, hourly after aggregation)",
+   "horizon": "day-ahead",
+   "baseline": "the 238-origin rolling protocol as the reference ranking",
+   "baseline_same_inputs": "yes",
+   "test_window_days": 10,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "Sixteen forecasters are compared, from seasonal naive, penalised linear, gradient boosted trees and deep networks to zero-shot Chronos-Bolt and Chronos-2 with an optional residual adaptation layer; all receive load to the end of the previous day and a simulated next-day temperature forecast.",
+   "metric": null,
+   "value": null,
+   "dataset": "2025 building consumption competition dataset v1.0 (one building, one year, hourly after aggregation)",
+   "horizon": "day-ahead",
+   "baseline": "seasonal naive",
+   "baseline_same_inputs": "partly",
+   "test_window_days": 238,
+   "citation_idx": 1,
+   "ci90": null
+  }
+ ],
+ "relevance": {
+  "target_match": 3,
+  "horizon_match": 2,
+  "covariates_match": 3,
+  "rationale": "The target is measured electric load at hourly resolution (aggregated from 5-minute readings), so 3 on the scale, with the caveat that it is one institutional building and not a utility zone. The horizon is day-ahead (2); nothing is tested near 168 hours. Temperature is given as a known-future input in forecast form (3), but the forecast is simulated from observed temperature plus an error process, not an archived forecast product as in our forecast regime. The subject is ranking reliability against the number of origins and of models, which bears on how our 45 to 52 origin leaderboard should be read, not on any one model's accuracy."
+ },
+ "checks": {
+  "pre_registered": "no",
+  "training_overlap_risk": "low",
+  "independent_replication": "unknown",
+  "notes": "Central model: the headline claim is about ranking reliability and names no model, so the judging rule has no direct answer. runnable_class, license and training_overlap_risk are filled for Chronos-2, the one model in the study's field that is in runnable_models; this is my reading, not something the source states. training_overlap_risk low: amazon/chronos-2 model.safetensors was last committed 2025-10-30 (file tree, evidence 5d0eecf69138, and commit history, 0ef9cfca3ddb), before the first scored week 2025-11-10. The study does not state which Chronos-2 or Chronos-Bolt checkpoint or revision it loaded. pre_registered: no source describes a plan fixed before the results. independent_replication: unknown; three searches found only the record itself (evidence 52fcdb239544). evidence_strength moderate: the code is public under MIT with fixed seeds and an open CC BY dataset, the 238-origin protocol is over the 90-day minimum, and the headline is descriptive; it is not pre-registered, not replicated, and rests on one building and one year. Important limit: I read no result at all. The record and README give the design only; the findings are in figures.zip (1.2 MB), which was not fetched, and no paper or preprint was found. Every claim above is therefore a statement of what the code measures, with value null. Not verified: the contents of code.zip. It was fetched and its 17 file names read, but the unpack command was not approved in this run, so the scripts, requirements.txt, the names of the 16 models, the Chronos checkpoint ids, the form of the simulated temperature error and the meaning of the temperature sweep labels (0.8, 1.6, 2.0) were not read. Also not verified: the origin dates of either protocol; whether the 238 origins are contiguous (they are described as every valid day of one year, so the window is at least 238 days; test_window_days 238 is the count of scored days); the building's location; whether the code reproduces as described (not run). baseline_same_inputs is partly on the field claim because Chronos-Bolt takes no covariates, so within the pretrained family the temperature input cannot have been identical; for the other families the README describes one shared information set. The 10-origin block matches the length of the dataset's first competition period (five days in January 2025), but the README does not give its dates. Budget: 3 searches, 8 fetches."
+ },
+ "evidence_strength": "moderate",
+ "license": "Apache-2.0",
+ "license_ok_for_commercial": true,
+ "runnable_class": "direct_adapter",
+ "label": "ACCEPT_STAGE3",
+ "label_reason": "Relevant and sourced: a public MIT code release on measured hourly building load with a known-future temperature input, measuring how ranking reliability depends on the number of origins and of models, which is the question behind our 45 to 52 origin leaderboard. It is not ACCEPT_RUN because the headline is not a model-against-baseline comparison that a receipt can re-measure; testing whether it transfers needs an origin-subsampling analysis on our saved per-window forecasts, which is work beyond an adapter. The label rests on the design alone: no finding was read (the results are in an unfetched figures archive, there is no paper), and the study covers one building at a day-ahead horizon.",
+ "implementation_hint": "No model to add: Chronos-2 (amazon/chronos-2, models/chronos2.py, direct_adapter) is already on the leaderboard, and Chronos-Bolt would be ff_univariate through models_ff/run_ff.py. The transferable part is the analysis, written as our own code: take the per-window forecasts in results/, draw random and contiguous subsets of the scored origins at increasing sizes, rank the models per zone and regime on each subset, and report Kendall rank correlation against the full-window ranking with block bootstrap intervals; repeat over subsets of the model field. That would be a secondary result and would not touch the primary comparison or the frozen protocol. Before starting, read figures.zip and the scripts gecad_stability.py and gecad_reliability.py for the study's actual findings and subset design.",
+ "receipt": null,
+ "provenance": {
+  "run_id": "20261204T053532_judge_claude_building-load-ranking-reliability_92ff",
+  "session_id": "b7b30a9e-f388-4044-acc4-f1e5599260d7",
+  "cli_version": "2.1.323 (Claude Code)"
+ }
+}

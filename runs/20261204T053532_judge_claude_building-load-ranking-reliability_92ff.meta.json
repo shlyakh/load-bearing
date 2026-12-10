@@ -1,0 +1,115 @@
+{
+ "run_id": "20261204T053532_judge_claude_building-load-ranking-reliability_92ff",
+ "skill": "judge",
+ "provider": "claude",
+ "args": [
+  "building-load-ranking-reliability"
+ ],
+ "note": "Weekly run. The candidate row is in candidates/merged/queue_2026-12-04.jsonl. Write the scorecard to scorecards/claude/building-load-ranking-reliability.json.",
+ "model_requested": "claude-fable-5-2",
+ "provider_tools_allowed": [
+  "WebSearch",
+  "WebFetch"
+ ],
+ "provider_tools_denied": [],
+ "mcp_server": null,
+ "mcp_servers": [],
+ "search_tools_present": [
+  "WebFetch",
+  "WebSearch"
+ ],
+ "git_commit": "0b1bbcd-dirty",
+ "cli_version": "2.1.323 (Claude Code)",
+ "started_at": "2026-12-04T05:35:32+00:00",
+ "wall_seconds": 210.0,
+ "exit_code": 0,
+ "timed_out": false,
+ "session_id": "b7b30a9e-f388-4044-acc4-f1e5599260d7",
+ "is_error": false,
+ "api_error_status": null,
+ "error_text": null,
+ "num_turns": 42,
+ "total_cost_usd": 1.8052749999999997,
+ "usage": {
+  "input_tokens": 38,
+  "cache_creation_input_tokens": 56186,
+  "cache_read_input_tokens": 996117,
+  "output_tokens": 16528,
+  "output_tokens_details": {
+   "thinking_tokens": 3074
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 56186,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1284,
+    "cache_read_input_tokens": 71724,
+    "cache_creation_input_tokens": 606,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 606
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-fable-5-2": {
+   "inputTokens": 38,
+   "outputTokens": 16528,
+   "cacheReadInputTokens": 996117,
+   "cacheCreationInputTokens": 56186,
+   "webSearchRequests": 0,
+   "costUSD": 1.7596234,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3074,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 56186,
+   "canonicalModel": "claude-fable-5-2",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-haiku-5-5": {
+   "inputTokens": 95626,
+   "outputTokens": 12178,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 3,
+   "costUSD": 0.04565160000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 5216,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Bash": 24,
+  "ToolSearch": 1,
+  "WebFetch": 7,
+  "WebSearch": 3,
+  "Read": 2,
+  "Grep": 2,
+  "Write": 1,
+  "Edit": 1
+ },
+ "failure": null,
+ "scorecards_stamped": [
+  "scorecards/claude/building-load-ranking-reliability.json"
+ ]
+}

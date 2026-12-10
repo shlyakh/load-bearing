@@ -1,0 +1,178 @@
+{
+ "candidate_id": "household-electricity-forecasting-survey-benchmark",
+ "title": "A survey and benchmark for household electricity forecasting: From statistical to foundation models",
+ "spec_version": "spec-v1",
+ "discovered_via": {
+  "url": "https://www.sciencedirect.com/science/article/pii/S2352484726005639",
+  "provider": "youcom",
+  "retrieved_at": "2026-12-04T05:45:00Z"
+ },
+ "candidate_type": "benchmark",
+ "primary_sources": [
+  {
+   "url": "https://research.tue.nl/p/file/document/418697905/1-s2.0-S2352484726005639-main.pdf",
+   "kind": "docs",
+   "paraphrase": "Published PDF (Energy Reports 16, 109594, CC BY) from the authors' university portal. 30 models at default settings on single-customer load, PV and battery series from four public datasets; one split per series with the last 48 h (96 h for London) as the test set; MAE and RMSE on min-max scaled data. LightGBM is best among trained models, Timer-XL among five zero-shot foundation models.",
+   "evidence_id": "d4ff2f8f6d19"
+  },
+  {
+   "url": "https://research.tue.nl/en/publications/a-survey-and-benchmark-for-household-electricity-forecasting-from/",
+   "kind": "docs",
+   "paraphrase": "TU Eindhoven research portal record: six authors (TU/e and the grid operator Alliander), peer-reviewed article in Energy Reports vol. 16, DOI 10.1016/j.egyr.2026.109594, open access CC BY, e-pub 19 Aug 2026, issue Dec 2026. Carries the abstract and links the PDF and the code repository.",
+   "evidence_id": "daa74e61a4c2"
+  },
+  {
+   "url": "https://github.com/dcdube/Forecast-Models-Evaluation",
+   "kind": "github",
+   "paraphrase": "The authors' repository, MIT, 47 commits (Dec 2025 to Sep 2026), no tagged release. One script per model family, the four datasets as local files, conda environments per library. README examples name the checkpoints thuml/timer-base-84m, amazon/chronos-bolt-small, google/timesfm-1.0-200m-pytorch and MOIRAI small; it does not say these produced the paper's tables.",
+   "evidence_id": "5adec5d8c11c"
+  },
+  {
+   "url": "https://huggingface.co/thuml/timer-base-84m",
+   "kind": "hf_card",
+   "paraphrase": "Model card of the checkpoint the repository's Timer-XL script loads: univariate decoder-only model, 84M parameters, pre-trained on 260B points, zero-shot point forecasts, context up to 2880, loaded through transformers with remote code. Apache-2.0. No covariate input. The file listing shows the weights file last committed over a year before 4 Dec 2026 (relative date only).",
+   "evidence_id": "ddee90ec85da"
+  },
+  {
+   "url": "https://www.sciencedirect.com/science/article/pii/S2352484726005639",
+   "kind": "docs",
+   "paraphrase": "Publisher page of the article. The fetch returned only the model summary table (30 models with type, forecasting mode, strengths and limits; foundation models TimeGPT, TimesFM, MOIRAI, Chronos, Timer-XL) under a wrong page title; everything else was read from the portal's PDF.",
+   "evidence_id": "14d8daa38991"
+  }
+ ],
+ "claims": [
+  {
+   "text": "The study reviews and benchmarks 30 models (statistical, machine learning, deep learning and five zero-shot foundation models: TimeGPT, TimesFM, MOIRAI, Chronos, Timer-XL) on three residential tasks: household load, PV generation and battery operation. Load is one task of three, not the whole benchmark.",
+   "metric": null,
+   "value": null,
+   "dataset": "single customers from WPuQ (Germany), London LCL, Zonnedael (Netherlands), Belgian PV and battery data; 12 series in all, 4 of them load",
+   "horizon": "48 h (96 h for the London series)",
+   "baseline": null,
+   "baseline_same_inputs": "yes",
+   "test_window_days": 2,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "LightGBM is the most accurate and most stable of the trained models: average MAE 0.06 on min-max scaled series across all 12 series (read from the paper's Fig. 14).",
+   "metric": "MAE (scaled 0-1)",
+   "value": 0.06,
+   "dataset": "average over all 12 load, PV and battery series",
+   "horizon": "48 h (96 h for the London series)",
+   "baseline": "the other 24 trained models, same series and split, default hyperparameters",
+   "baseline_same_inputs": "yes",
+   "test_window_days": 2,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "LightGBM's average RMSE on the scaled series is 0.10 (Fig. 14).",
+   "metric": "RMSE (scaled 0-1)",
+   "value": 0.1,
+   "dataset": "average over all 12 load, PV and battery series",
+   "horizon": "48 h (96 h for the London series)",
+   "baseline": "the other 24 trained models, same series and split, default hyperparameters",
+   "baseline_same_inputs": "yes",
+   "test_window_days": 2,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "Timer-XL is the best of the five zero-shot foundation models: average MAE 0.08 on the scaled series (Fig. 14), above LightGBM's 0.06 and level with PatchTST, TCN and DeepNPTS.",
+   "metric": "MAE (scaled 0-1)",
+   "value": 0.08,
+   "dataset": "average over all 12 load, PV and battery series",
+   "horizon": "48 h (96 h for the London series)",
+   "baseline": "LightGBM trained on the same series (0.06); TimeGPT, TimesFM, MOIRAI and Chronos zero-shot",
+   "baseline_same_inputs": "yes",
+   "test_window_days": 2,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "Timer-XL's average RMSE on the scaled series is 0.13 (Fig. 14), against 0.10 for LightGBM.",
+   "metric": "RMSE (scaled 0-1)",
+   "value": 0.13,
+   "dataset": "average over all 12 load, PV and battery series",
+   "horizon": "48 h (96 h for the London series)",
+   "baseline": "LightGBM trained on the same series (0.10)",
+   "baseline_same_inputs": "yes",
+   "test_window_days": 2,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "On the German household load series alone (SFH 19, 15-minute data) Timer-XL zero-shot has a scaled MAE of 0.062 against 0.064 for trained LightGBM (appendix tables A.4 and A.9, full sampling rate).",
+   "metric": "MAE (scaled 0-1)",
+   "value": 0.062,
+   "dataset": "WPuQ SFH 19, one household, 15 min",
+   "horizon": "48 h (192 steps)",
+   "baseline": "LightGBM trained on the same series (0.064)",
+   "baseline_same_inputs": "yes",
+   "test_window_days": 2,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "Timer-XL's lead among foundation models comes mainly from the PV series. On the four load series at the full sampling rate, Chronos and TimesFM have a lower MAE than Timer-XL on three of four (our reading of table A.9; the paper does not make this point).",
+   "metric": null,
+   "value": null,
+   "dataset": "SFH 19, LCL 33, ZHC 8, ZHC 43 (household load)",
+   "horizon": "48 h (96 h for the London series)",
+   "baseline": "Chronos, TimesFM (zero-shot)",
+   "baseline_same_inputs": "yes",
+   "test_window_days": 2,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "The authors state that the significance tests rest on a single test window of 2 to 4 days per dataset, that medium and long horizons may give other outcomes, and that all models ran at default hyperparameters, so rankings may change with tuning.",
+   "metric": null,
+   "value": null,
+   "dataset": null,
+   "horizon": null,
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": 2,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "Code and the four datasets are public in the authors' repository under MIT; the foundation models are run from public checkpoints (TimeGPT through a paid API).",
+   "metric": null,
+   "value": null,
+   "dataset": null,
+   "horizon": null,
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 2,
+   "ci90": null
+  }
+ ],
+ "relevance": {
+  "target_match": 2,
+  "horizon_match": 2,
+  "covariates_match": 1,
+  "rationale": "Target 2: electric load is one of three tasks, and it is single-household load at 15 or 30 minutes (hourly only in the 25% sampling variant), with PV and battery series making up 8 of the 12 series; a single meter behaves very differently from a zonal aggregate in MW, so it is scored as another energy series and not as our target. Horizon 2: 48 hours (96 for one series), nearer to day-ahead than to a week; no 168 h result. Covariates 1: every model forecasts from the target series alone; no weather or other exogenous input is described, although several of the models could take one."
+ },
+ "checks": {
+  "pre_registered": "no",
+  "training_overlap_risk": "low",
+  "independent_replication": "unknown",
+  "notes": "Central model: the headline names two, LightGBM (best trained) and Timer-XL (best zero-shot). LightGBM is trained from scratch and already a row in our harness, so the weights fields (runnable_class, license, training_overlap_risk) refer to Timer-XL, taken as thuml/timer-base-84m because the repository's Timer-XL script names it. The paper itself does not name any checkpoint, so that link is an assumption, as are chronos-bolt-small, timesfm-1.0-200m and MOIRAI small for the other rows. training_overlap_risk low: the Hugging Face file listing shows the weights file last committed over a year before 4 Dec 2026, which puts it before our first scored week (2025-11-10) only if the relative date is read as at least about 13 months; no exact commit date or revision hash was visible, so this must be confirmed when the revision is pinned. pre_registered no: a retrospective benchmark, no plan or registration is mentioned. independent_replication unknown: one search and the research call found none; the two other GitHub copies the research call returned are copies of the authors' repository without reproduced results, and the arXiv household benchmark it returned (2410.09487) is a different, earlier study, not a replication. evidence_strength weak: code and data are public and the inputs are the same for all models, but each series has one test window of 2 to 4 days, far under the 90-day minimum, with one customer per dataset and no intervals; the authors themselves say many pairwise differences are not significant. Not verified: the Fig. 14 averages are taken from text extracted from a figure and it is not stated which sampling rate they average over; some sampling-rate labels in the extracted appendix tables are garbled, so only rows clearly labelled 100% were used; the context length given to the foundation models; the hardware; whether the repository reproduces the tables (not run); whether min-max scaling used the whole series including the test block (the formula suggests series-wide minimum and maximum, which would be a small leak). The research answer said a copy of the repository mentions TimesFM 2.5; that is not in the authors' README and is left out. Tool notes: the publisher page fetch returned only one table under a wrong title; the PDF came back empty on the first fetch and in full on the second. Usage: 1 research task (standard), 1 search, 6 pages fetched."
+ },
+ "evidence_strength": "weak",
+ "license": "Apache-2.0",
+ "license_ok_for_commercial": true,
+ "runnable_class": "direct_adapter",
+ "label": "PARTIAL",
+ "label_reason": "A sourced, open benchmark with public code, but the evidence is thin for our purpose: one test window of 2 to 4 days per series on single households, at 48 hours and without weather, and load is only a third of the tasks. Its headline zero-shot model, Timer-XL, is not among the models we can run today, so the headline comparison cannot be re-measured without a new adapter.",
+ "implementation_hint": "Timer-XL is not in runnable_models and not among the FoundationForecast wrappers listed in spec.yaml, so it would need its own adapter in models/ (weights thuml/timer-base-84m, Apache-2.0, loaded through transformers with remote code; the card advises transformers 4.40.1 and Python 3.10, which may need a separate environment). It is univariate: a row would be labelled univariate, with a 168 h horizon produced autoregressively from a context of up to 2880 hours, pinned at a recorded revision, as a secondary row. The LightGBM side of the headline already exists in our harness. The other foundation models tested (Chronos, TimesFM, MOIRAI) run through models_ff/run_ff.py as ff_univariate, but the paper's checkpoints for them are older than ours and are not the headline.",
+ "receipt": null,
+ "provenance": {
+  "run_id": "20261204T052939_judge_youcom_household-electricity-forecasting-survey_dfd5",
+  "session_id": "0b3aa918-125f-4d01-9fea-403979e8b3c9",
+  "cli_version": "2.1.323 (Claude Code)"
+ }
+}

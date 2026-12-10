@@ -1,0 +1,256 @@
+{
+ "candidate_id": "openstef-4",
+ "title": "OpenSTEF 4.0: modular short-term energy forecasting with a foundation-model forecaster and a backtesting framework",
+ "spec_version": "spec-v1",
+ "discovered_via": {
+  "url": "https://lfenergy.org/openstef-4-0-is-here-any-ml-approach-any-it-stack-one-energy-forecasting-ecosystem/",
+  "provider": "youcom",
+  "retrieved_at": "2026-12-04T05:25:28Z"
+ },
+ "candidate_type": "library_feature",
+ "primary_sources": [
+  {
+   "url": "https://lfenergy.org/openstef-4-0-is-here-any-ml-approach-any-it-stack-one-energy-forecasting-ecosystem/",
+   "kind": "blog",
+   "paraphrase": "LF Energy announcement: 4.0 is a rewrite into five packages (core, models, meta ensembles, beam backtesting, foundation-models). The foundation forecaster needs no per-target training; the model behind it is not named. Gives no accuracy number, dataset or test window, and says classical models can still beat foundation models on domain-specific data.",
+   "evidence_id": "eff858cdd76a"
+  },
+  {
+   "url": "https://openstef.github.io/openstef/user_guide/guides/benchmark_results.html",
+   "kind": "docs",
+   "paraphrase": "The project's own results on the public Liander 2024 benchmark: 55 Dutch grid targets in 5 groups, day-ahead with inputs cut at 06:00 the day before, sequential backtest over 2024. Zero-shot Chronos-2 has the lowest mean rCRPS overall and in every group, ahead of its small variant, the trained ensemble, GBLinear and XGBoost. The page warns the numbers are bound to this dataset.",
+   "evidence_id": "3cb24a5d1804"
+  },
+  {
+   "url": "https://openstef.github.io/openstef/user_guide/getting_started/foundation_model_forecasting_quickstart.html",
+   "kind": "docs",
+   "paraphrase": "The foundation forecaster is zero-shot Chronos-2 run through ONNX. The example uses 60 days of 15-minute feeder load and a 7-day horizon, with temperature, wind speed and solar radiation passed as known-future covariates, and four origins in one batch. It shows plots only, no error metric.",
+   "evidence_id": "b72bface14e8"
+  },
+  {
+   "url": "https://github.com/OpenSTEF/openstef/releases/tag/v4.9.0",
+   "kind": "github",
+   "paraphrase": "Latest release, tagged 1 Dec 2026 at commit 590c4fc: CI across operating systems, a Python upper bound for the foundation-models package, and RMSE and rRMSE metrics in the backtesting package. No accuracy claim.",
+   "evidence_id": "3c3ced2f736a"
+  },
+  {
+   "url": "https://pypi.org/project/openstef/4.9.0/",
+   "kind": "docs",
+   "paraphrase": "Package record: 4.9.0 uploaded 1 Dec 2026, licence MPL-2.0, Python 3.12 or later. The release history dates 4.0.0 to 26 May 2026, three months before the announcement. The install text names Chronos-2 as the foundation model.",
+   "evidence_id": "42d5f2deb345"
+  },
+  {
+   "url": "https://huggingface.co/OpenSTEF/chronos-2-onnx",
+   "kind": "hf_card",
+   "paraphrase": "Card of the checkpoint the library loads: an ONNX export of amazon/chronos-2 made on 19 Jun 2026, weights not retrained, Apache-2.0 like the source. The static variant is fixed to one target plus 3 covariates, a 5,760-step context and a 672-step (7-day) horizon; the fp32 exports match torch to about 2e-5, the int8 one does not. The source revision is recorded as unknown.",
+   "evidence_id": "f9afc16ad1c4"
+  },
+  {
+   "url": "https://huggingface.co/api/models/amazon/chronos-2/tree/main?expand=true",
+   "kind": "hf_card",
+   "paraphrase": "File listing of the central model's upstream weights: model.safetensors and config.json were last changed in commit 95a9710 on 2025-10-30 14:58:57 UTC; README.md in 29ec376 on 2026-06-05.",
+   "evidence_id": "5d0eecf69138"
+  },
+  {
+   "url": "https://github.com/OpenSTEF/openstef/issues/1182",
+   "kind": "github",
+   "paraphrase": "Issue in the candidate's repository (7 Nov 2026): a user reran the Chronos-2 benchmark script and showed the published table used an older equal-weight CRPS; the current metric scores about 15% higher. Maintainers updated the page on 26 Nov 2026 and closed the issue.",
+   "evidence_id": "712e47483b58"
+  },
+  {
+   "url": "https://github.com/OpenSTEF/openstef/issues/1209",
+   "kind": "github",
+   "paraphrase": "Issue in the candidate's repository (25 Nov 2026): a user matched the page's GBLinear scores with xgboost 3.3.0 and got about 10% worse with 3.4.1, a shift the size of the GBLinear to ensemble gap. A maintainer replied that the page was regenerated with xgboost 3.4.1.",
+   "evidence_id": "41ce55af0010"
+  },
+  {
+   "url": "https://pypi.org/project/openstef-foundation-models/4.9.0/",
+   "kind": "docs",
+   "paraphrase": "Package record of the foundation-model component: pretrained ONNX models for OpenSTEF; the catalogue holds Chronos-2 base and small only, each in a dynamic and a static-shape variant. Released 1 Dec 2026.",
+   "evidence_id": "aaf14f9a9248"
+  }
+ ],
+ "claims": [
+  {
+   "text": "OpenSTEF 4.0 is a modular rewrite that adds a pretrained foundation-model forecaster needing no per-target training, a metalearning ensemble and a backtesting and evaluation framework (BEAM). The announcement attaches no accuracy number to any of them.",
+   "metric": null,
+   "value": null,
+   "dataset": null,
+   "horizon": "hours to days ahead (as the announcement puts it)",
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "The foundation-model forecaster is zero-shot Chronos-2 (base or small) run through ONNX, and it takes known-future weather, temperature included, as covariates; the documented example forecasts 7 days at 15-minute resolution.",
+   "metric": null,
+   "value": null,
+   "dataset": "Liander 2024 (one MV feeder, example only)",
+   "horizon": "7 days (672 steps of 15 minutes), unscored example",
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 2,
+   "ci90": null
+  },
+  {
+   "text": "On the Liander 2024 benchmark, zero-shot Chronos-2 has a mean rCRPS of 0.051 over all 55 targets, the lowest of the five models reported.",
+   "metric": "rCRPS (CRPS over the P1 to P99 range, interval-weighted quantiles), mean over 55 targets",
+   "value": 0.051,
+   "dataset": "Liander 2024 STEF benchmark, 55 Dutch grid targets",
+   "horizon": "day-ahead, inputs cut at 06:00 the day before",
+   "baseline": "trained ensemble, GBLinear, XGBoost",
+   "baseline_same_inputs": "partly",
+   "test_window_days": null,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "The trained ensemble (learned-weight blend of LightGBM and GBLinear) scores 0.059 on the same measure, the best of the trained models.",
+   "metric": "rCRPS, mean over 55 targets",
+   "value": 0.059,
+   "dataset": "Liander 2024 STEF benchmark, 55 Dutch grid targets",
+   "horizon": "day-ahead, inputs cut at 06:00 the day before",
+   "baseline": null,
+   "baseline_same_inputs": "partly",
+   "test_window_days": null,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "GBLinear, the linear trained model, scores 0.061 on the same measure.",
+   "metric": "rCRPS, mean over 55 targets",
+   "value": 0.061,
+   "dataset": "Liander 2024 STEF benchmark, 55 Dutch grid targets",
+   "horizon": "day-ahead, inputs cut at 06:00 the day before",
+   "baseline": null,
+   "baseline_same_inputs": "partly",
+   "test_window_days": null,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "XGBoost scores 0.070 on the same measure, the highest of the five.",
+   "metric": "rCRPS, mean over 55 targets",
+   "value": 0.07,
+   "dataset": "Liander 2024 STEF benchmark, 55 Dutch grid targets",
+   "horizon": "day-ahead, inputs cut at 06:00 the day before",
+   "baseline": null,
+   "baseline_same_inputs": "partly",
+   "test_window_days": null,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "Chronos-2 small scores 0.054 on the same measure, between the base model and the trained ensemble.",
+   "metric": "rCRPS, mean over 55 targets",
+   "value": 0.054,
+   "dataset": "Liander 2024 STEF benchmark, 55 Dutch grid targets",
+   "horizon": "day-ahead, inputs cut at 06:00 the day before",
+   "baseline": "trained ensemble, GBLinear, XGBoost",
+   "baseline_same_inputs": "partly",
+   "test_window_days": null,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "On the medium-voltage feeder group, the load group closest to ours, Chronos-2 scores 0.041 against 0.048 for the ensemble, 0.051 for GBLinear and 0.057 for XGBoost.",
+   "metric": "rCRPS, mean over the MV feeder targets",
+   "value": 0.041,
+   "dataset": "Liander 2024 STEF benchmark, MV feeder group",
+   "horizon": "day-ahead, inputs cut at 06:00 the day before",
+   "baseline": "trained ensemble (0.048), GBLinear (0.051), XGBoost (0.057)",
+   "baseline_same_inputs": "partly",
+   "test_window_days": null,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "On the median point forecast, Chronos-2 has a mean rMAE of 0.072 over all targets against 0.085 for GBLinear (ensemble 0.081, XGBoost 0.082), a ratio of about 0.85 to the linear model.",
+   "metric": "rMAE of the P50 forecast (MAE over the P1 to P99 range), mean over 55 targets",
+   "value": 0.072,
+   "dataset": "Liander 2024 STEF benchmark, 55 Dutch grid targets",
+   "horizon": "day-ahead, inputs cut at 06:00 the day before",
+   "baseline": "GBLinear (0.085)",
+   "baseline_same_inputs": "partly",
+   "test_window_days": null,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "Under the peak-weighted rCRPS the lead is not uniform: Chronos-2 is lowest overall at 0.059, but the trained ensemble is ahead on solar parks (0.078 against 0.081) and level on wind parks.",
+   "metric": "rCRPS, sample-weighted towards high load, mean over 55 targets",
+   "value": 0.059,
+   "dataset": "Liander 2024 STEF benchmark, 55 Dutch grid targets",
+   "horizon": "day-ahead, inputs cut at 06:00 the day before",
+   "baseline": "trained ensemble (0.067 overall)",
+   "baseline_same_inputs": "partly",
+   "test_window_days": null,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "The published benchmark numbers changed in November 2026: recomputing with the current CRPS definition raises the scores by about 15%, and the page was regenerated on 26 November.",
+   "metric": "relative change in rCRPS from the metric definition",
+   "value": 0.15,
+   "dataset": "Liander 2024 STEF benchmark",
+   "horizon": null,
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 7,
+   "ci90": null
+  },
+  {
+   "text": "GBLinear's benchmark scores depend on the xgboost version: about 10% worse with 3.4.1 than with 3.3.0, a shift as large as its gap to the ensemble.",
+   "metric": "relative change in GBLinear peak-weighted rCRPS between xgboost versions",
+   "value": 0.1,
+   "dataset": "Liander 2024 STEF benchmark, solar and wind parks",
+   "horizon": null,
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 8,
+   "ci90": null
+  },
+  {
+   "text": "Version 4.0.0 was published on 26 May 2026, three months before the announcement of 26 August 2026; the latest release is 4.9.0 of 1 December 2026, under MPL-2.0.",
+   "metric": null,
+   "value": null,
+   "dataset": null,
+   "horizon": null,
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 4,
+   "ci90": null
+  }
+ ],
+ "relevance": {
+  "target_match": 3,
+  "horizon_match": 2,
+  "covariates_match": 3,
+  "rationale": "A grid operators' load forecasting library whose own benchmark is electric load on feeders, stations and transformers (plus solar and wind parks), so the target is scored 3; it is distribution-level and at 15 minutes, not zonal and hourly. The only scored results are day-ahead, so the horizon is scored 2: the library and the checkpoint support 7 days and the tutorial plots a 7-day forecast, but no week-ahead score is published. Weather forecasts, temperature among them, go in as known-future covariates and the benchmark uses versioned weather forecasts cut at the forecast moment, which is our forecast regime, so covariates are scored 3."
+ },
+ "checks": {
+  "pre_registered": "no",
+  "training_overlap_risk": "low",
+  "independent_replication": "yes",
+  "notes": "The candidate row says 'no accuracy claim'; that holds for the announcement, but the project's documentation carries a benchmark results page, and that page is what is judged here. Central model: amazon/chronos-2, the model in the benchmark's headline (lowest rCRPS) and the only model behind the foundation forecaster; the library's trained forecasters (GBLinear, XGBoost, LightGBM, the ensemble) are the baselines. pre_registered: no source names a plan or registration; the benchmark notebooks are public but are not executed in the docs build. independent_replication: yes, on the same data only. (a) timescale/forecast-store (fetched; an outside project, Apache-2.0, last commit 8 Sep 2026) reran the Liander 2024 benchmark from its own database over what it calls the full official window, 5 wind parks times 306 days, and solar: Chronos-2 with the 3 example covariates 0.0726 wind and 0.0424 solar against the page's 0.074 and 0.043; XGBoost 0.0946 and 0.0552 against 0.096 and 0.056. Its GBLinear (0.0947 wind, 0.0571 solar) is clearly worse than the page's 0.082 and 0.049, so the size of Chronos-2's margin over the linear model is not reproduced, only its sign; that run predates the page's regeneration and the two may differ in metric version, xgboost version and retraining schedule. It covers wind and solar only, not the load groups. (b) Issue 1182: a user's rerun of the Chronos-2 script gave 0.0736 on wind, which the regenerated page (0.074) now matches. (c) Issue 1209: a user reproduced the old GBLinear numbers with xgboost 3.3.0. Whether the two issue authors are outside the project was not checked. Nobody was found testing it on other data at benchmark scale; a second outside project (Georgia-WindCast, research snippet, not fetched) reports small local trials only. evidence_strength is moderate: public data, code and results with a same-data rerun and a test window of most of a year, but not pre-registered, no intervals, and the baseline inputs match only partly (the trained models get the full engineered feature set and weekly retraining per the outside rerun; how many covariates Chronos-2 gets in the official script was not read, the tutorial passes 3). The published numbers moved twice in a month (metric definition, xgboost version), so any quoted value needs the page date; values here are as fetched on 4 Dec 2026, after the 26 Nov regeneration. test_window_days is null in the claims because the page says 'over 2024' without a day count; the 306 days is the outside rerun's figure. No ci90: no source gives an interval. training_overlap_risk is about our run: upstream model.safetensors was last changed on 2025-10-30 (per-file commit date from the Hub listing), before our first scored week (2025-11-10), so all 52 weeks start after it: low. The research answer gave 17 Oct 2025 for the model; the file date was used. For the candidate's own benchmark the question is different: its test year is 2024 and whether Chronos-2's training data contains the Liander series was not checked. The ONNX export records its source revision as 'unknown', so that it equals the revision we pin is not shown. Dates: the announcement page text carries no date (26 Aug 2026 is from the candidate row); 4.0.0 on PyPI is 26 May 2026. Licence: weights Apache-2.0 (ONNX card), library code MPL-2.0, a file-level copyleft that permits commercial use. Not verified: the Liander 2024 benchmark README and run scripts, the dataset card, the BEAM leakage mechanism beyond what the pages say, the metalearning ensemble's code, the upstream Chronos-2 card, CPU runtime of the ONNX path. Fetches: 13 pages against a budget of about 10 (the benchmark page and the weights listing were added after the research call); 1 research task, 0 searches. The PyPI page for openstef was read by keyword and its first part, not in full. Research sources not fetched are in the ledger as not used."
+ },
+ "evidence_strength": "moderate",
+ "license": "Apache-2.0 (Chronos-2 weights, also as exported by OpenSTEF); the OpenSTEF library code is MPL-2.0",
+ "license_ok_for_commercial": true,
+ "runnable_class": "direct_adapter",
+ "label": "ACCEPT_RUN",
+ "label_reason": "An operator-grade load forecasting library with primary sources and a public, partly rerun benchmark whose headline (zero-shot Chronos-2 with weather forecasts beats trained linear and tree models on grid load, day-ahead) rests on amazon/chronos-2, which we already run with temperature; that comparison is the protocol's primary one, so it can be read from the existing row without a new run. The announcement itself makes no accuracy claim, the benchmark is day-ahead on Dutch distribution-level series against baselines other than ours, and its numbers were regenerated twice in November 2026.",
+ "implementation_hint": "Central model amazon/chronos-2 (direct_adapter, models/chronos2.py, temperature: true; upstream weights dated 2025-10-30, so all 52 scored weeks start after them). This is the chronos2_temperature entry of the primary comparison in protocol.yaml: read the receipt from that leaderboard row against the temperature-only regression, per zone, forecast regime (the benchmark uses weather forecasts cut at the forecast moment), oracle reported separately; check the row exists at the current protocol version, no new run needed. Claimed side for the receipt: point-forecast rMAE 0.072 against 0.085 for GBLinear (about 0.85) over 55 targets, or rCRPS 0.051 against 0.061; state the page date. Differences to state: 168 h from Monday 00:00 against day-ahead from 06:00 the day before; two PJM zones, hourly, against 55 Dutch feeders, stations, transformers and parks at 15 minutes; temperature only against several weather variables; our lag regression against GBLinear with engineered features and retraining; MAE ratio against range-normalised rCRPS and rMAE. Not runnable today, and work beyond an adapter if wanted: OpenSTEF's own forecasters (GBLinear, the LightGBM plus GBLinear ensemble) or its ONNX Chronos-2 path as rows. That needs a fourth environment (openstef pulls xgboost and onnxruntime; Python 3.12 is supported), our data mapped to its versioned dataset types, the harness and not BEAM owning the cutoffs (hard rule 1), a pinned xgboost version since GBLinear scores move with it, and for the ONNX path the dynamic fp32 variant at a recorded revision (the static one is fixed to 15-minute shapes, int8 is not equivalent). Any such row is secondary, under a new protocol version with a DEVIATIONS.md line, gate origins first.",
+ "receipt": null,
+ "provenance": {
+  "run_id": "20261204T052225_judge_youcom_openstef-4_3959",
+  "session_id": "79676e2e-63db-41ba-b2aa-14deed242b27",
+  "cli_version": "2.1.323 (Claude Code)"
+ }
+}

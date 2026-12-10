@@ -1,0 +1,118 @@
+{
+  "candidate_id": "wind-droughts-preregistered",
+  "title": "Code and results: When Do Time Series Foundation Models Help Forecast Wind Energy Droughts? A Preregistered Evaluation",
+  "spec_version": "spec-v1",
+  "discovered_via": {
+    "url": "https://zenodo.org/records/23872120",
+    "provider": "claude",
+    "retrieved_at": "2026-12-04T05:58:00Z"
+  },
+  "candidate_type": "paper",
+  "primary_sources": [
+    {
+      "url": "https://zenodo.org/records/23872120",
+      "kind": "zenodo",
+      "paraphrase": "The study's deposit, v1.0 (2 Nov 2026, one author): Chronos-2, TimesFM 2.5 and Moirai-2 against climatology, model output statistics, quantile regression and a recurrent network for probabilistic forecasts of cumulative wind energy deficit, 24 h to one week ahead, 16 regions, NWP covariates. Says the protocol was registered before a sealed test was scored once. States no outcome.",
+      "evidence_id": "ff5d4fb0c375"
+    },
+    {
+      "url": "https://zenodo.org/records/24789703",
+      "kind": "zenodo",
+      "paraphrase": "Version 2.0 of the same deposit (created 3 Dec 2026), retitled; adds a second preregistered study on streamflow low-flow deficits and keeps the wind files. Its README discloses lookahead in the wind runs of TimesFM 2.5 with covariates (batched calls), and says no confirmatory test uses those forecasts. Still states no outcome.",
+      "evidence_id": "bc0d0765a62a"
+    },
+    {
+      "url": "https://zenodo.org/records/23872120/preview/tsfm_wind_droughts_v1.0.zip",
+      "kind": "zenodo",
+      "paraphrase": "File tree of the v1.0 archive (names and sizes only, no content read): registered-analysis outputs (report, results file, confirmatory and ranking tables), per-window score files for each method including Chronos-2 with and without NWP, and run logs whose names date the pilots to 31 Oct and the main run to 1 Nov 2026.",
+      "evidence_id": "606a52a4112e"
+    },
+    {
+      "url": "https://huggingface.co/amazon/chronos-2",
+      "kind": "hf_card",
+      "paraphrase": "Model card of the central model: 120M parameters, zero-shot, supports known-future covariates, context up to 8192 steps, prediction length up to 1024, runs on CPU or GPU. Licence Apache-2.0 according to the card metadata. Says nothing about this study.",
+      "evidence_id": "f090fb358b2c"
+    },
+    {
+      "url": "https://huggingface.co/api/models/amazon/chronos-2/commits/main",
+      "kind": "hf_card",
+      "paraphrase": "Commit history of the weights repository: the weights file was added on 30 Oct 2025; the ten other commits, up to 5 Jun 2026, are README or tag edits by their titles.",
+      "evidence_id": "d67e199eeeac"
+    }
+  ],
+  "claims": [
+    {
+      "text": "The study compares zero-shot and fine-tuned foundation models (Chronos-2, TimesFM 2.5, Moirai-2) with climatology, model output statistics, quantile regression and a recurrent network on probabilistic forecasts of the cumulative wind energy deficit below a regional threshold. The deposit does not say which side does better: no hypothesis text, skill value or interval is on any page this run could read.",
+      "metric": "CRPS skill of the normalised cumulative deficit (1 minus the ratio of summed CRPS)",
+      "value": null,
+      "dataset": "hourly wind capacity factors of 16 power systems in Europe, Australia and the US, sealed test January 2024 to September 2026",
+      "horizon": "cumulative deficit over 24 h to 168 h",
+      "baseline": "climatology, MOS and MOS+, hourly quantile regression, LSTM with NWP",
+      "baseline_same_inputs": "unknown",
+      "test_window_days": 1004,
+      "citation_idx": 0,
+      "ci90": null
+    },
+    {
+      "text": "The sealed test period holds 30,113 forecasts and, by the author's account, was scored once after the protocol was registered on OSF on 1 November 2026.",
+      "metric": "number of test forecasts",
+      "value": 30113,
+      "dataset": "16 regions, January 2024 to September 2026",
+      "horizon": "24 h to 168 h",
+      "baseline": null,
+      "baseline_same_inputs": "unknown",
+      "test_window_days": 1004,
+      "citation_idx": 0,
+      "ci90": null
+    },
+    {
+      "text": "The study covers 16 regions on three continents, with weather inputs taken from ECMWF IFS HRES forecast runs.",
+      "metric": "number of regions",
+      "value": 16,
+      "dataset": "Energy-Charts, EIA-930, SPP and AEMO wind generation",
+      "horizon": "24 h to 168 h",
+      "baseline": null,
+      "baseline_same_inputs": "unknown",
+      "test_window_days": 1004,
+      "citation_idx": 0,
+      "ci90": null
+    },
+    {
+      "text": "Version 2.0 discloses that the wind runs of TimesFM 2.5 with covariates were made in batches of up to 256 windows, so regression coefficients applied to an early window were fitted partly on observations from its own horizon; the author says no confirmatory test, decomposition or fairness analysis uses those forecasts.",
+      "metric": "largest batch size of the affected runs (windows)",
+      "value": 256,
+      "dataset": "wind study, TimesFM 2.5 zero-shot with NWP covariates",
+      "horizon": "24 h to 168 h",
+      "baseline": null,
+      "baseline_same_inputs": "unknown",
+      "test_window_days": 1004,
+      "citation_idx": 1,
+      "ci90": null
+    }
+  ],
+  "relevance": {
+    "target_match": 2,
+    "horizon_match": 3,
+    "covariates_match": 3,
+    "rationale": "The target is hourly wind generation (capacity factor) summarised as a cumulative deficit below a threshold: an hourly energy series but supply, not load, so 2. Horizons run from 24 h to one week, and the longest is our 168 h, so 3; the scored quantity is a cumulative deficit over the window, not the hourly path we score. Every weather-informed arm gets numerical weather forecasts issued before the forecast time as known-future input, so 3; the variable is wind speed, where our spec requires temperature. Beyond the scores, the design is close to ours: foundation models against weather-driven statistical baselines, archived forecasts instead of reanalysis, a registered plan and per-window scores."
+  },
+  "checks": {
+    "pre_registered": "yes",
+    "training_overlap_risk": "low",
+    "independent_replication": "unknown",
+    "notes": "Central model: Chronos-2. This is a judgement call, because the headline is a question and its answer could not be read: Chronos-2 is the only model run zero-shot, fine-tuned, with and without weather forecasts, and it is the one in our primary comparison. TimesFM 2.5 (ff_univariate here) and Moirai-2 (a FoundationForecast wrapper, not in runnable_models by name) are the others. pre_registered: yes on the author's own record only. Both Zenodo versions say the protocol was registered on OSF on 1 Nov 2026 and give a SHA-256 of the registered file; the OSF page and the OSF API failed on every attempt (error page, HTTP 500), so the protocol, the hypotheses H1 to H3 and the registration timestamp were not read. File names in the archive tree put the pilots on 31 Oct, the main run log at 14:33 on 1 Nov and the deposit on 2 Nov, so registration and main run fall on the same day and their order rests on the author's statement. If that is judged insufficient, the value is unknown. training_overlap_risk is about our run: the Chronos-2 weights file was committed on 30 Oct 2025, before the first scored week (10 Nov 2025), so all 52 scored weeks start after it: low. The study's own overlap question (test period from January 2024 against a model released in October 2025) is separate; the archive tree has a post-hoc contamination comparison that was not read. independent_replication: unknown; one research call and two searches found no preprint, replication or critique, and Zenodo lists no citations. The archive's 'independent recheck' script is the author's own. evidence_strength: moderate. The deposit is public and reproducible on its face, the test window is about 1,004 days and the design is declared pre-registered, but strong is not supported from what was read: the outcome is on no page this provider could open (it sits in results/analysis inside a 152 MB zip), so the only claim held here is descriptive; whether the baselines had the same inputs is unknown, and the post-hoc 'fairness analyses' planned on 2 Nov suggest the registered comparison left a question there; the registration itself is unread. baseline_same_inputs is therefore unknown on every claim. The v2.0 lookahead disclosure concerns TimesFM with covariates only, not the Chronos-2 arms. The article is described as submitted (v1.0 names IEEE TKDE, v2.0 names no venue) and no manuscript was found. v2.0 describes the baselines differently from v1.0 (gradient-boosted quantile regression, no mention of MOS); whether the wind analysis changed is not known, the README says the wind files did not. Not verified: everything inside the zip (report, results, hypotheses, per-window scores, run logs, model revisions used by the study), the three OSF records, the article text. Licence: Apache-2.0 from the Chronos-2 card metadata as returned in the research call's sources; the study's code is MIT and its data CC BY 4.0. discovered_via: first seen in the Claude-provider scan of 13 Nov 2026 (registry), carried over in the queue. Budget: 1 research task at the standard tier, 2 searches, 16 URLs fetched in 6 calls (over the 10-page guide; 7 of them were OSF attempts that failed). Process note: while writing a helper file I opened a leftover script from the parallel claude-provider run for this candidate; it held that run's ledger notes, which contain nothing beyond what this run's own fetches show, and none of it is used here."
+  },
+  "evidence_strength": "moderate",
+  "license": "Apache-2.0",
+  "license_ok_for_commercial": true,
+  "runnable_class": "direct_adapter",
+  "label": "PARTIAL",
+  "label_reason": "Relevant in design (hourly energy series, week-ahead, weather forecasts as known-future inputs, declared pre-registration) and sourced to a public deposit, but the deposit's pages state no result, so there is no headline comparison to re-measure and nothing to put on the claimed side of a receipt. The central model, Chronos-2, is runnable now, so the label becomes ACCEPT_RUN once the outcome is read from the archive's registered-analysis report, which this provider's tools could not open.",
+  "implementation_hint": "Chronos-2 through models/chronos2.py (weights amazon/chronos-2, direct_adapter, with temperature), against the temperature-only regression, per zone and regime; this is the protocol's primary comparison and is already measured, so no new run is needed for a receipt once the study's outcome is known. To get it, read results/analysis/report.md and confirmatory.csv in tsfm_wind_droughts_v1.0.zip (or the v2.0 zip), in a separate directory. Other models in the study: TimesFM 2.5 (google/timesfm-2.5-200m-pytorch, ff_univariate via models_ff/run_ff.py; its covariate arm in the study has a disclosed lookahead problem) and Moirai-2 (FoundationForecast wrapper, ff_univariate). Differences to state in any receipt: wind generation against load; CRPS of a cumulative deficit below a threshold against our error ratio on the hourly path; 24 h to 168 h windows issued every 12 h against 168 h from Monday origins; wind-speed forecasts against temperature; the study's fine-tuned Chronos-2 has no counterpart here.",
+  "receipt": null,
+  "provenance": {
+    "run_id": "20261204T054430_judge_youcom_wind-droughts-preregistered_5d27",
+    "session_id": "7f27e06e-42f5-4f37-be4d-16165ac4855c",
+    "cli_version": "2.1.323 (Claude Code)"
+  }
+}

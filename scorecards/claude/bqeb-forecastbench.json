@@ -1,0 +1,136 @@
+{
+ "candidate_id": "bqeb-forecastbench",
+ "title": "BQEB ForecastBench: Benchmarking AI Models for Smart Grid Forecasting Using BQEB-Data v1",
+ "spec_version": "spec-v1",
+ "discovered_via": {
+  "url": "https://zenodo.org/records/22261785",
+  "provider": "claude",
+  "retrieved_at": "2026-12-04T05:33:53Z"
+ },
+ "candidate_type": "benchmark",
+ "primary_sources": [
+  {
+   "url": "https://zenodo.org/records/22261785",
+   "kind": "zenodo",
+   "paraphrase": "Preprint record (v3, 2026-09-02, CC BY 4.0). Abstract: next-hour load and day-ahead price tasks on BQEB-Data v1; linear regression, random forest and gradient boosting under a chronological split. Linear regression is best on load (RMSE 9.94 MW, R2 0.9288) and has the lowest price RMSE (4.39 USD/MWh, R2 0.2078). No other model's numbers in the abstract.",
+   "evidence_id": "7b7bc12aeea5"
+  },
+  {
+   "url": "https://zenodo.org/records/21735978",
+   "kind": "zenodo",
+   "paraphrase": "Software record v1.0.0 (2026-08-01, MIT), an archive of the GitHub tag: a Python 3.12 framework with deterministic preprocessing, train/validation/test partitions, a model registry and a runner that writes tables, figures and checksummed artifacts. No result numbers, features, horizons or split sizes on the record.",
+   "evidence_id": "9f17cabc80bd"
+  },
+  {
+   "url": "https://github.com/RakeshKumarAgrawal/BQEB-ForecastBench",
+   "kind": "github",
+   "paraphrase": "Repository README: MIT; three scikit-learn regressors (linear, random forest, gradient boosting) and pipeline classes for preprocessing, training and benchmarking. Horizons, input features, split sizes and results are not stated; the research data is said to be distributed through external repositories.",
+   "evidence_id": "405d4e8b7ebe"
+  },
+  {
+   "url": "https://zenodo.org/records/19657256",
+   "kind": "zenodo",
+   "paraphrase": "Dataset record by the same author (2026-04-20, CC BY 4.0): a synthetic multimodal dataset of 10,512 records at 15-minute intervals covering demand, renewables, storage, EV charging, weather, prices, grid health and cyber events. The files listed are figures, a report and an analysis script; no data file is listed.",
+   "evidence_id": "df10c4fa7974"
+  }
+ ],
+ "claims": [
+  {
+   "text": "Next-hour load on BQEB-Data v1: linear regression is the best of three models (linear regression, random forest, gradient boosting) with RMSE 9.94 MW.",
+   "metric": "RMSE (MW)",
+   "value": 9.94,
+   "dataset": "BQEB-Data v1 (synthetic, 15-minute records)",
+   "horizon": "next hour",
+   "baseline": "random forest and gradient boosting (their values are not in the abstract)",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "Next-hour load on BQEB-Data v1: linear regression reaches R2 0.9288.",
+   "metric": "R2",
+   "value": 0.9288,
+   "dataset": "BQEB-Data v1 (synthetic, 15-minute records)",
+   "horizon": "next hour",
+   "baseline": "random forest and gradient boosting (their values are not in the abstract)",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "Day-ahead price on BQEB-Data v1: linear regression has the lowest RMSE of the three models, 4.39 USD/MWh.",
+   "metric": "RMSE (USD/MWh)",
+   "value": 4.39,
+   "dataset": "BQEB-Data v1 (synthetic, 15-minute records)",
+   "horizon": "day-ahead",
+   "baseline": "random forest and gradient boosting (their values are not in the abstract)",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "Day-ahead price on BQEB-Data v1: linear regression reaches only R2 0.2078.",
+   "metric": "R2",
+   "value": 0.2078,
+   "dataset": "BQEB-Data v1 (synthetic, 15-minute records)",
+   "horizon": "day-ahead",
+   "baseline": "random forest and gradient boosting (their values are not in the abstract)",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "The dataset behind the benchmark is synthetic: 10,512 records at 15-minute intervals.",
+   "metric": null,
+   "value": null,
+   "dataset": "BQEB-Data v1",
+   "horizon": null,
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 3,
+   "ci90": null
+  },
+  {
+   "text": "The benchmark code is public under MIT as a tagged v1.0.0 release with three scikit-learn regressors.",
+   "metric": null,
+   "value": null,
+   "dataset": null,
+   "horizon": null,
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 2,
+   "ci90": null
+  }
+ ],
+ "relevance": {
+  "target_match": 2,
+  "horizon_match": 1,
+  "covariates_match": 0,
+  "rationale": "The load task is electricity demand, but on a synthetic dataset at 15-minute resolution, not a measured hourly load series, so 2, not 3; the second task is price. The load horizon is the next hour and the price horizon is day-ahead; nothing is tested near 168 hours (1). The dataset is described as containing weather, but no source that could be read states which inputs the models received or whether any is a known-future input (0, not stated)."
+ },
+ "checks": {
+  "pre_registered": "no",
+  "training_overlap_risk": "unknown",
+  "independent_replication": "unknown",
+  "notes": "Central model: linear regression, the model in the headline claim; it and the two comparison models are fitted on the benchmark's own data, so there is no pretrained weights file and no weights date (training_overlap_risk unknown; the question does not arise for a model with no released weights). pre_registered: no source describes a plan fixed before the results. independent_replication: unknown; two searches returned only the author's own pages (Zenodo, Research Square, ResearchGate, preprints.org, a personal site); a scholar profile was listed with a citation count, and the citing works were not opened. evidence_strength: weak. The code is public and tagged, but the dataset is synthetic, the dataset record lists no data file, the abstract gives numbers for the winning model only, and the test window is very likely under the 90-day minimum: 10,512 records at 15 minutes are about 109.5 days in total if contiguous, so a chronological test partition would reach 90 days only if it took over 80% of the data. That last point is my inference, not a figure from a source, so test_window_days is null. Not verified: the body of the preprint. The Research Square page returned only its title and the PDF could not be converted to text in this run, so the split sizes, the input features, the per-model tables (MAE, MAPE, the random forest and gradient boosting values), any naive or persistence baseline and the stated limitations were not read; the claims above come from the Zenodo abstract. The repository's results table (artifacts/tables/Table5_BenchmarkResults at tag v1.0.0) was seen in a listing but not opened. Also not verified: whether the full data file is obtainable (the repository points to external repositories; an IEEE DataPort page is named on the preprint record and was not opened); commit dates of the repository; the EU funding line shown on the preprint record. Version labels are inconsistent: the preprint record is v3 dated 2026-09-02 while the candidate row gives 2026-08-01, which is the date of the software record; the dataset record's header says v2 and its text v1. baseline_same_inputs is unknown on every numeric claim because the inputs per model were not read. Licence field is that of the benchmark code; the preprint and the dataset record are CC BY 4.0. runnable_class: the code is public and would run on a CPU, but nothing here is a pretrained model or a model in runnable_models, and our benchmark already carries a regression and a gradient-boosting row, so there is no candidate model to add; not_runnable is used in that sense. Budget: 2 searches and 10 fetches, 2 of them failed reads and 1 a 404 on a guessed config path."
+ },
+ "evidence_strength": "weak",
+ "license": "MIT",
+ "license_ok_for_commercial": true,
+ "runnable_class": "not_runnable",
+ "label": "REJECT",
+ "label_reason": "Off target: the headline is that linear regression beats random forest and gradient boosting on a synthetic 15-minute dataset at a next-hour horizon, with no pretrained model, no stated known-future weather input and a test window that is very likely under 90 days, so there is nothing to run and no claim that a week-ahead run on measured PJM load could test. The sources are real and the code is public, which would support PARTIAL on evidence alone; REJECT is a judgement on relevance, and the preprint body could not be read.",
+ "implementation_hint": "Nothing to run. The three models are scikit-learn regressors fitted on the benchmark's own synthetic data; none is in runnable_models. The nearest thing we already measure is the temperature-only regression against LightGBM on the leaderboard, which is a different comparison (168 hours, measured load, lagged load and temperature) and should not be presented as a receipt for this claim.",
+ "receipt": null,
+ "provenance": {
+  "run_id": "20261204T053233_judge_claude_bqeb-forecastbench_3b92",
+  "session_id": "15b62565-9d24-4996-93c2-d20a4aee07fc",
+  "cli_version": "2.1.323 (Claude Code)"
+ }
+}
