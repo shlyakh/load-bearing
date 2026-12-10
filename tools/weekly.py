@@ -268,6 +268,10 @@ def markdown(rep: dict, reg: rg.Registry) -> str:
         "(the client's estimate; no You.com charges). "
         f"Wall time {rep['wall_minutes']} min.",
         "",
+        f"Models: scan {rep.get('scan_model') or 'CLI default'}, "
+        f"judge {rep.get('judge_model') or 'CLI default'}"
+        + ("; this run's new finds were queued first." if rep.get("new_first") else "."),
+        "",
     ]
     if rep.get("budget"):
         b = rep["budget"]
@@ -371,6 +375,13 @@ def main() -> None:
     ap.add_argument("--parallel", type=int, default=2, help="judge runs at the same time")
     ap.add_argument("--date", default=date.today().isoformat())
     ap.add_argument("--model", default="", help="model for every step; default is the CLI's own")
+    ap.add_argument("--scan-model", default="", help="model for the scans; default --model")
+    ap.add_argument("--judge-model", default="", help="model for the judges; default --model")
+    ap.add_argument(
+        "--new-first",
+        action="store_true",
+        help="judge this run's new finds before the works deferred by earlier runs",
+    )
     ap.add_argument("--skip-scan", action="store_true", help="use each provider's latest scan")
     ap.add_argument(
         "--scan-every",
@@ -393,6 +404,8 @@ def main() -> None:
         "--dry-run", action="store_true", help="stop after choosing the queue; write nothing"
     )
     a = ap.parse_args()
+    a.scan_model = a.scan_model or a.model
+    a.judge_model = a.judge_model or a.model
     if a.dry_run and not a.skip_scan:
         sys.exit("--dry-run needs --skip-scan (a scan is a paid run)")
     if "youcom" in a.providers and not a.dry_run:
@@ -431,6 +444,9 @@ def main() -> None:
         "started_at": started.isoformat(timespec="seconds"),
         "providers": a.providers,
         "cap": a.cap,
+        "scan_model": a.scan_model or None,
+        "judge_model": a.judge_model or None,
+        "new_first": a.new_first,
         "git_commit": git("rev-parse", "--short", "HEAD"),
         "scans": [],
         "judges": [],
@@ -444,7 +460,8 @@ def main() -> None:
         if budget:
             week = f", week budget ${budget['spent_before_usd']} of ${a.week_budget:g} spent"
         say(
-            f"{weekly_id}: model {a.model or 'the CLI default'}, providers "
+            f"{weekly_id}: scan model {a.scan_model or 'the CLI default'}, judge model "
+            f"{a.judge_model or 'the CLI default'}, providers "
             f"{' '.join(a.providers)}, cap {a.cap}{week}",
             "| Step | Provider | Candidate | Time | Cost | Result |\n|---|---|---|---|---|---|",
         )
@@ -460,7 +477,7 @@ def main() -> None:
             )
     else:
         with ThreadPoolExecutor(len(a.providers)) as pool:
-            rep["scans"] = list(pool.map(lambda p: scan(p, a.date, tag, a.model), a.providers))
+            rep["scans"] = list(pool.map(lambda p: scan(p, a.date, tag, a.scan_model), a.providers))
     scans = {s["provider"]: read_rows(ROOT / s["file"]) for s in rep["scans"] if s.get("file")}
     rep["cli_version"] = cli_version()
     out_json = ROOT / "runs" / f"{weekly_id}.json"
@@ -473,7 +490,9 @@ def main() -> None:
     merged = merge(scans, ROOT)
     reg = rg.Registry(root=ROOT)
     merged_file = ROOT / "candidates" / "merged" / f"scan_{a.date}{tag}.jsonl"
-    res = rg.ingest(reg, merged, a.date, str(merged_file.relative_to(ROOT)), a.cap)
+    res = rg.ingest(
+        reg, merged, a.date, str(merged_file.relative_to(ROOT)), a.cap, new_first=a.new_first
+    )
     rep["registry"], rep["queue"] = res["report"], res["queue"]
     if a.dry_run:
         print(json.dumps({k: len(v) for k, v in res["report"].items()}))
@@ -497,7 +516,7 @@ def main() -> None:
     left = None
     if budget:
         left = budget["left_usd"] - sum(s.get("total_cost_usd") or 0 for s in rep["scans"])
-    judging = Judging(f"{a.date}{tag}", a.model, left)
+    judging = Judging(f"{a.date}{tag}", a.judge_model, left)
     judging.number = {t: i for i, t in enumerate(tasks, 1)}
     scans_cost = sum(s.get("total_cost_usd") or 0 for s in rep["scans"])
     judging.spent_before = (budget["spent_before_usd"] if budget else 0) + scans_cost

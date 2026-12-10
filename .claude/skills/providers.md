@@ -18,8 +18,9 @@ Independent of the provider, `tools/feeds.py` reads the arXiv, Hugging Face and 
 listings directly (`candidates/feeds/`). They give exact dates, which web search does not.
 
 Rules for every provider:
-- `linkedin.com` is never searched, fetched or cited. A LinkedIn URL may be stored as
-  an identifier in `discovered_via` only.
+- `linkedin.com` is never searched or fetched. LinkedIn posts come only from
+  linkedin-scout's export, through `tools/feeds.py` (decision 54); those posts may be
+  cited, from the stored text, with the post URL in the ledger.
 - Store URLs and short paraphrases. Never store the text of someone else's post or page.
 - Search window: `scan.window_days` in `spec.yaml` (120 days).
 - Use only the provider's own tools. A `youcom` run has no WebSearch or WebFetch; if a

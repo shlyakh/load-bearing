@@ -350,7 +350,9 @@ def candidate_row(root: Path, cid: str) -> dict | None:
     return None
 
 
-def ingest(reg: Registry, rows: list[dict], when: str, source: str, cap: int) -> dict:
+def ingest(
+    reg: Registry, rows: list[dict], when: str, source: str, cap: int, new_first: bool = False
+) -> dict:
     """Classify one merged scan and choose what to judge. Returns the queue rows and
     the counts; marks the queue in the registry."""
     reg.refresh()
@@ -383,7 +385,9 @@ def ingest(reg: Registry, rows: list[dict], when: str, source: str, cap: int) ->
         if e not in carried and all(e is not x for x, _ in fresh):
             fresh.append((e, row))
     carried = [e for e in carried if e["status"] not in KNOWN]
-    order = [(e, None) for e in carried] + fresh
+    # Deferred works go first, unless this run puts its own finds first (`--new-first`).
+    old = [(e, None) for e in carried]
+    order = fresh + old if new_first else old + fresh
     queue = []
     for n, (e, row) in enumerate(order):
         since = (e["queue"] or {}).get("since") or when

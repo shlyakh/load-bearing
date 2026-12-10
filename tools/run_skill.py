@@ -59,7 +59,7 @@ COMMON = [*FILE_TOOLS, "Bash(uv run:*)"]  # run-candidate, and any skill not lis
 UV_TOOL = "uv run --project core python tools/"
 BASH_SCRIPTS = {
     "scan": ["feeds.py", "ledger.py", "registry.py"],
-    "judge": ["ledger.py", "validate_scorecard.py", "registry.py"],
+    "judge": ["ledger.py", "validate_scorecard.py", "registry.py", "feeds.py"],
     "smoke": [],
 }
 # Read-only commands the skills use to look at files and saved search results. A CI

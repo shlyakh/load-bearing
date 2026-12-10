@@ -102,3 +102,26 @@ def test_stamp_provenance_only_touches_this_runs_scorecard(monkeypatch, tmp_path
     stamped = json.loads(mine.read_text())
     assert stamped["provenance"]["run_id"] == "r1" and not errors(stamped)
     assert "provenance" not in json.loads(other.read_text())
+
+
+def test_ledger_accepts_only_linkedin_posts_that_scout_found(monkeypatch, tmp_path):
+    monkeypatch.setattr(ledger, "ROOT", tmp_path)
+    feeds_dir = tmp_path / "candidates" / "feeds"
+    feeds_dir.mkdir(parents=True)
+    found = "https://www.linkedin.com/posts/someone_activity-1"
+    row = {"source": "linkedin_scout", "url": found, "title": "t"}
+    (feeds_dir / "feeds_2026-12-10.jsonl").write_text(json.dumps(row) + "\n")
+    a = argparse.Namespace(
+        url=found,
+        title="t",
+        published="2026-11-25",
+        note="paraphrase",
+        provider="claude",
+        candidate="x",
+    )
+    ledger.add(a)
+    a.url = "https://www.linkedin.com/posts/other_activity-2"
+    import pytest
+
+    with pytest.raises(SystemExit):
+        ledger.add(a)

@@ -137,3 +137,15 @@ def test_same_repository_with_a_new_title_is_queued_as_a_possible_new_version(tm
     assert len(reg.entries) == n and res["report"]["possible_new_version"] == []
     assert [q["candidate_id"] for q in res["queue"]] == ["model-2"]
     assert len(new["relations"]) == 1
+
+
+def test_new_first_queues_this_runs_finds_before_deferred_works(tmp_path):
+    (tmp_path / "scorecards" / "claude").mkdir(parents=True)
+    reg = rg.Registry({}, tmp_path)
+    week1 = rg.ingest(reg, rows(5), "2027-01-04", "w1", cap=2)
+    deferred = week1["report"]["deferred_by_cap"]
+    assert len(deferred) == 3
+    week2 = rg.ingest(reg, rows(2, start=100), "2027-01-11", "w2", cap=3, new_first=True)
+    queued = week2["report"]["queued"]
+    assert not any(q["carried_over"] for q in week2["queue"][:2])
+    assert queued[2] in deferred

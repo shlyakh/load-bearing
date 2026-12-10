@@ -21,7 +21,10 @@ name: Weekly scan and judge
 # Secrets: CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`; bills the subscription),
 #          YDC_API_KEY, ARCHIVE_DEPLOY_KEY (write deploy key of the private archive repo),
 #          ARCHIVE_ARTIFACT_KEY (any long random string; encrypts transcripts between jobs),
-#          HEARTBEAT_URL (optional).
+#          HEARTBEAT_URL (optional),
+#          SCOUT_DEPLOY_KEY (read-only deploy key of shlyakh/linkedin-scout; its export of
+#          LinkedIn posts is a feed for /scan, decision 54. Without it the feed is FAILED
+#          and the run goes on without it).
 # Variables: ARCHIVE_REPO (owner/name of the private archive repo).
 # Never add ANTHROPIC_API_KEY here: it would take precedence and bill a metered key.
 #
@@ -43,6 +46,16 @@ on:
       model:
         description: Model for every scan and judge run (the hackathon scorecards used claude-fable-5-2)
         default: "claude-fable-5-2"
+      scan_model:
+        description: Model for the scans only; empty means the model above
+        default: ""
+      judge_model:
+        description: Model for the judges only; empty means the model above
+        default: ""
+      new_first:
+        description: Judge this run's new finds before works deferred by earlier runs
+        type: boolean
+        default: false
       skip_scan:
         description: Judge from the latest scans already on main, without scanning again (a later chunk of the same week)
         type: boolean
@@ -120,9 +133,23 @@ jobs:
           CAP: ${{ inputs.cap }}
           PROVIDERS: ${{ inputs.providers }}
         run: uv run --project core python tools/weekly.py --skip-scan --dry-run --cap "$CAP" --providers $PROVIDERS
+      - name: Get the linkedin-scout export (decision 54)
+        if: ${{ !inputs.queue_only }}
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          repository: shlyakh/linkedin-scout
+          ssh-key: ${{ secrets.SCOUT_DEPLOY_KEY }}
+          persist-credentials: false
+          path: _scout
+          sparse-checkout: exports/load_bearing
       - name: Scan and judge
         if: ${{ !inputs.queue_only }}
         env:
+          SCOUT_EXPORT: ${{ github.workspace }}/_scout/exports/load_bearing/candidates.v1.jsonl
+          SCAN_MODEL: ${{ inputs.scan_model }}
+          JUDGE_MODEL: ${{ inputs.judge_model }}
+          NEW_FIRST: ${{ inputs.new_first && '--new-first' || '' }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           YDC_API_KEY: ${{ secrets.YDC_API_KEY }}
           CAP: ${{ inputs.cap || '4' }}
@@ -133,7 +160,8 @@ jobs:
           SCHEDULED: ${{ github.event_name == 'schedule' && '--scan-every 6 --cap-with-scan 3' || '' }}
         run: >
           uv run --project core python tools/weekly.py --cap "$CAP" --providers $PROVIDERS
-          --model "$MODEL" --week-budget "$WEEK_BUDGET" $SKIP_SCAN $SCHEDULED
+          --model "$MODEL" --scan-model "$SCAN_MODEL" --judge-model "$JUDGE_MODEL"
+          --week-budget "$WEEK_BUDGET" $SKIP_SCAN $SCHEDULED $NEW_FIRST
       - name: Guard, only output paths were changed
         if: ${{ always() && !inputs.queue_only }}
         run: python3 tools/guard_paths.py

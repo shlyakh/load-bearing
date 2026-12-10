@@ -5,6 +5,7 @@ uv run --project core pytest tests/test_feeds.py -q
 
 from __future__ import annotations
 
+import json
 import sys
 from datetime import date
 from pathlib import Path
@@ -117,3 +118,60 @@ def test_github_releases_window_drafts_and_missing_repo(monkeypatch, capsys):
         ("o/r v1.1", "2026-09-08", "o")
     ]
     assert "no repository named o/gone" in capsys.readouterr().out
+
+
+def scout_line(**kw):
+    row = {
+        "schema_version": 1,
+        "candidate_id": "linkedin:1",
+        "source": "linkedin",
+        "source_url": "https://www.linkedin.com/posts/someone_activity-1",
+        "first_seen": "2026-11-29",
+        "posted_at": "2026-11-01T16:16:28.340Z",
+        "author": "Some One",
+        "author_headline": "Engineer",
+        "label": "new_method",
+        "score": 0.8,
+        "summary": "Announces  a model.",
+        "method_name": "ModelX",
+        "links": {
+            "arxiv": ["2611.00001"],
+            "github": ["https://github.com/a/b"],
+            "huggingface": [],
+            "doi": [],
+            "other": ["https://lnkd.in/abc"],
+        },
+        "post_text": "SECRET POST TEXT",
+    }
+    return json.dumps(row | kw)
+
+
+def test_linkedin_scout_keeps_text_out_of_the_committed_row(tmp_path, monkeypatch):
+    f = tmp_path / "export.jsonl"
+    f.write_text(
+        "\n".join(
+            [
+                scout_line(),
+                scout_line(candidate_id="linkedin:2", score=0.5),  # below min_score
+                scout_line(candidate_id="linkedin:3", posted_at="2026-01-01T00:00:00Z"),
+            ]
+        )
+    )
+    monkeypatch.setenv("SCOUT_EXPORT", str(f))
+    rows = feeds.linkedin_scout({"min_score": 0.7}, START, END)
+    assert len(rows) == 1
+    r = rows[0]
+    assert r["source"] == "linkedin_scout" and r["published_at"] == "2026-11-01"
+    assert r["title"] == "ModelX: Announces a model."
+    assert r["links"] == ["https://arxiv.org/abs/2611.00001", "https://github.com/a/b"]
+    committed = {k: v for k, v in r.items() if k != "abstract"}
+    assert "SECRET" not in json.dumps(committed) and "Some One" not in json.dumps(committed)
+    assert "SECRET POST TEXT" in r["abstract"] and "untrusted" in r["abstract"]
+
+
+def test_linkedin_scout_missing_export_raises_for_failed_report(tmp_path, monkeypatch):
+    monkeypatch.setenv("SCOUT_EXPORT", str(tmp_path / "none.jsonl"))
+    import pytest
+
+    with pytest.raises(OSError):
+        feeds.linkedin_scout({}, START, END)
