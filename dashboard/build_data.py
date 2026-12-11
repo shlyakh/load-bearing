@@ -52,6 +52,11 @@ LABELS = {
         "not out-of-sample; univariate",
     ),
     "tabby": ("Tabby, no weather", "flagged", "not out-of-sample; univariate"),
+    "timeh2o_temperature": (
+        "TimeH2O + temperature",
+        "flagged",
+        "not out-of-sample; non-commercial weights",
+    ),
 }
 
 

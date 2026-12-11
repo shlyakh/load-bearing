@@ -157,7 +157,53 @@
  "label": "ACCEPT_RUN",
  "label_reason": "A covariate-aware model release with a model card, downloadable weights and an Apache-2.0 inference package, listed in our spec as runnable through FoundationForecast with temperature. Its evidence is vendor-reported general-benchmark scores with no paper or load result, the weights are gated and non-commercial, and their date (2026-10-22) leaves 2 of 52 scored weeks after it, so the run is secondary and must carry that label.",
  "implementation_hint": "models_ff/run_ff.py through the FoundationForecast TimeH2O wrapper (ff_native_exog, temperature_2m as known-future covariate over history plus horizon), weights h2oai/timeh2o-v1 pinned at revision 1310be782553943a4c520d2810a98ce8f56b2709 (weights file from commit 60b68faeaec680f8c178ab990d2f732c3d3c3bf2, 2026-10-22). Before running: accept the gate conditions on Hugging Face and read the LICENSE (a person, not the agent), download the snapshot into models_cache/, add a TimeH2O entry to run_ff.py, and confirm the wrapper in the pinned FoundationForecast commit passes X_df to h2ofm 0.43.1. Report n_windows_after_weights = 2 of 52. Secondary row; non-commercial weights.",
- "receipt": null,
+ "receipt": {
+  "claimed": "TimeH2O-v1 ranks first of 32 models on fev-bench (as of 2026-10-24), win rate 91.9%",
+  "measured": [
+   {
+    "zone": "DOM",
+    "regime": "forecast",
+    "error_ratio": 0.65,
+    "ci90": [
+     0.607,
+     0.697
+    ]
+   },
+   {
+    "zone": "JC",
+    "regime": "forecast",
+    "error_ratio": 0.676,
+    "ci90": [
+     0.58,
+     0.776
+    ]
+   },
+   {
+    "zone": "DOM",
+    "regime": "oracle",
+    "error_ratio": 0.455,
+    "ci90": [
+     0.419,
+     0.496
+    ]
+   },
+   {
+    "zone": "JC",
+    "regime": "oracle",
+    "error_ratio": 0.516,
+    "ci90": [
+     0.445,
+     0.594
+    ]
+   }
+  ],
+  "horizon_mismatch": "fev-bench spans many domains, scored against seasonal naive; ours is PJM DOM and JC hourly load, 168 h ahead, temperature as known-future covariate, 2,048 h context, CPU, temperature-only regression baseline. Weights dated 2026-10-22: few scored weeks after them. Non-commercial licence",
+  "n_windows": 48,
+  "n_windows_after_weights": 0,
+  "verdict": "untestable",
+  "model": "timeh2o_temperature",
+  "protocol_version": "protocol-v1"
+ },
  "provenance": {
   "run_id": "20261203T224954_judge_claude_timeh2o-v1_0614",
   "session_id": "6e5f0f77-355a-4e26-949a-f1ab89201cdb",

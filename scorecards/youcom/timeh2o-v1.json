@@ -205,7 +205,53 @@
  "label": "ACCEPT_RUN",
  "label_reason": "A covariate-aware model release with public weights, a model card, merged leaderboard submissions and one maintainer rerun, and spec.yaml lists TimeH2O among the FoundationForecast wrappers that take temperature natively. Its evidence is general-benchmark only with narrow, snapshot-dependent margins, only 2 of 52 scored weeks start after the weights, and the run cannot start until Yuri accepts the gated non-commercial terms on Hugging Face.",
  "implementation_hint": "models_ff/run_ff.py with h2oai/timeh2o-v1 (ff_native_exog: FoundationForecast TimeH2O wrapper, temperature_2m as known-future covariate through X_df), pinned at revision 1310be782553943a4c520d2810a98ce8f56b2709 (weights file from commit 60b68faeaec680f8c178ab990d2f732c3d3c3bf2, 2026-10-22). Before anything else: the repository is gated, so Yuri must accept H2O's conditions on the model page with the account behind HF_TOKEN in .env; do not accept on his behalf, and stop if the download is refused. models_ff/uv.lock already resolves h2ofm 0.43.1 under the pinned FoundationForecast commit cd67b608, which suggests the wrapper is in our pin; confirm the class imports before running. Download to models_cache/ and pass the snapshot path, since the wrapper takes no revision. Leave clip_nonnegative and snap_integer at their defaults (off) and say so; the official benchmark runs turn both on. It is a secondary row: gate origins first, CPU, and check the runtime against the 60-minute limit (no CPU timing is published). Report n_windows_after_weights (at most 2: origins 2026-10-26 and 2026-11-02) and label the row as weights inside the scored window; the licence goes on the leaderboard row. h2oai/timeh2o-v1-tiny (5.8M, univariate) is the fallback if CPU runtime is a problem, as an ff_univariate row.",
- "receipt": null,
+ "receipt": {
+  "claimed": "TimeH2O-v1 ranks first of 32 models on fev-bench (as of 2026-10-24), win rate 91.9%",
+  "measured": [
+   {
+    "zone": "DOM",
+    "regime": "forecast",
+    "error_ratio": 0.65,
+    "ci90": [
+     0.607,
+     0.697
+    ]
+   },
+   {
+    "zone": "JC",
+    "regime": "forecast",
+    "error_ratio": 0.676,
+    "ci90": [
+     0.58,
+     0.776
+    ]
+   },
+   {
+    "zone": "DOM",
+    "regime": "oracle",
+    "error_ratio": 0.455,
+    "ci90": [
+     0.419,
+     0.496
+    ]
+   },
+   {
+    "zone": "JC",
+    "regime": "oracle",
+    "error_ratio": 0.516,
+    "ci90": [
+     0.445,
+     0.594
+    ]
+   }
+  ],
+  "horizon_mismatch": "fev-bench spans many domains, scored against seasonal naive; ours is PJM DOM and JC hourly load, 168 h ahead, temperature as known-future covariate, 2,048 h context, CPU, temperature-only regression baseline. Weights dated 2026-10-22: few scored weeks after them. Non-commercial licence",
+  "n_windows": 48,
+  "n_windows_after_weights": 0,
+  "verdict": "untestable",
+  "model": "timeh2o_temperature",
+  "protocol_version": "protocol-v1"
+ },
  "provenance": {
   "run_id": "20261203T225040_judge_youcom_timeh2o-v1_cd62",
   "session_id": "be461879-dc5d-4da3-b6b7-9f489007e41f",
