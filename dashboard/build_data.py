@@ -37,6 +37,21 @@ LABELS = {
         "flagged",
         "not out-of-sample; non-commercial weights",
     ),
+    # Added 2026-12-11 (DEVIATIONS.md): weights newer than the scored weeks.
+    "chronos3_base_temperature": ("Chronos-3 base + temperature", "flagged", "not out-of-sample"),
+    "chronos3_base": ("Chronos-3 base, no weather", "flagged", "not out-of-sample; univariate"),
+    "chronos3_small_temperature": (
+        "Chronos-3 small + temperature",
+        "flagged",
+        "not out-of-sample",
+    ),
+    "chronos3_small": ("Chronos-3 small, no weather", "flagged", "not out-of-sample; univariate"),
+    "granite_patchtst_fm_r2": (
+        "Granite PatchTST-FM-r2, no weather",
+        "flagged",
+        "not out-of-sample; univariate",
+    ),
+    "tabby": ("Tabby, no weather", "flagged", "not out-of-sample; univariate"),
 }
 
 
