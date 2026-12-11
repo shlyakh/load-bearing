@@ -1,0 +1,110 @@
+{
+ "run_id": "20261211T030726_judge_youcom_rpvdrift-rooftop-pv-load_5702",
+ "skill": "judge",
+ "provider": "youcom",
+ "args": [
+  "rpvdrift-rooftop-pv-load"
+ ],
+ "note": "Weekly run. The candidate row is in candidates/merged/queue_2026-12-11.jsonl. Write the scorecard to scorecards/youcom/rpvdrift-rooftop-pv-load.json.",
+ "model_requested": "claude-opus-5-5",
+ "provider_tools_allowed": [
+  "mcp__you-com__you-search",
+  "mcp__you-com__you-contents",
+  "mcp__you-com__you-research"
+ ],
+ "provider_tools_denied": [
+  "WebSearch",
+  "WebFetch"
+ ],
+ "mcp_server": {
+  "name": "you-com",
+  "url": "https://api.you.com/mcp?tools=you-search,you-contents,you-research"
+ },
+ "mcp_servers": [
+  {
+   "name": "you-com",
+   "status": "connected"
+  }
+ ],
+ "search_tools_present": [
+  "mcp__you-com__you-contents",
+  "mcp__you-com__you-research",
+  "mcp__you-com__you-search"
+ ],
+ "git_commit": "7f45593-dirty",
+ "cli_version": "2.1.323 (Claude Code)",
+ "started_at": "2026-12-11T03:07:26+00:00",
+ "wall_seconds": 144.7,
+ "exit_code": 0,
+ "timed_out": false,
+ "session_id": "55838305-bbf1-4a80-bf8f-954b04b460d9",
+ "is_error": false,
+ "api_error_status": null,
+ "error_text": null,
+ "num_turns": 39,
+ "total_cost_usd": 1.5367259999999998,
+ "usage": {
+  "input_tokens": 48,
+  "cache_creation_input_tokens": 108058,
+  "cache_read_input_tokens": 1659250,
+  "output_tokens": 17011,
+  "output_tokens_details": {
+   "thinking_tokens": 2239
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 108058,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1119,
+    "cache_read_input_tokens": 118764,
+    "cache_creation_input_tokens": 3945,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3945
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 48,
+   "outputTokens": 17011,
+   "cacheReadInputTokens": 1659250,
+   "cacheCreationInputTokens": 108058,
+   "webSearchRequests": 0,
+   "costUSD": 1.5367259999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2239,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 108058,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Bash": 20,
+  "ToolSearch": 1,
+  "mcp__you-com__you-contents": 5,
+  "mcp__you-com__you-research": 9,
+  "Write": 2,
+  "mcp__you-com__you-search": 1
+ },
+ "failure": null,
+ "scorecards_stamped": [
+  "scorecards/youcom/rpvdrift-rooftop-pv-load.json"
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "candidate_id": "rpvdrift-rooftop-pv-load",
+ "title": "RPVDrift: data and code for day-ahead load forecasting under rooftop PV growth",
+ "spec_version": "spec-v1",
+ "discovered_via": {
+  "url": "https://zenodo.org/records/24631435",
+  "provider": "claude",
+  "retrieved_at": "2026-12-11T03:08:03Z"
+ },
+ "candidate_type": "practitioner_backtest",
+ "primary_sources": [
+  {
+   "url": "https://zenodo.org/records/24631435",
+   "kind": "zenodo",
+   "paraphrase": "Zenodo record v1 (2026-11-28, one author, CC BY 4.0). No description: the page states no target, region, horizon, test period, metric or result. Files: half-hourly demand, ERA5 and Open-Meteo day-ahead weather points, PV estimates, monthly PV capacity, and scripts for Chronos-2, other zero-shot models, LightGBM, neural models and evaluation.",
+   "evidence_id": "ec9d4ab6bdaa"
+  },
+  {
+   "url": "https://zenodo.org/api/records/24631840",
+   "kind": "zenodo",
+   "paraphrase": "Version 2 (latest) of the same concept record (24631434), same date, author and licence. Its metadata has no description, keywords or related identifiers, so there is no linked paper or repository. It has the same 16 file names as v1, with MD5 checksums.",
+   "evidence_id": "9d72612604b8"
+  },
+  {
+   "url": "https://zenodo.org/api/records/24631840/files/common.py/content",
+   "kind": "zenodo",
+   "paraphrase": "Shared setup: NEM regions SA1, VIC1, QLD1 and NSW1, plus GB, with WA as an external check. Half-hourly demand in MW. Train/test pairs 2018-2019, 2021-2022, 2024-2025 and 2025-2026. Midnight origins, 48 half-hour steps (24 h), context 2048. Weather is irradiance, cloud and 2 m temperature at 4 to 7 points, from ERA5 or Open-Meteo previous-day forecasts.",
+   "evidence_id": "6239346b304e"
+  },
+  {
+   "url": "https://zenodo.org/api/records/24631840/files/chronos2_forecast.py/content",
+   "kind": "zenodo",
+   "paraphrase": "Runs amazon/chronos-2 on CPU without a pinned revision. Five input modes: no weather; one ERA5 point; several points, either aggregated or per point; and ERA5 history with day-ahead forecast weather for the horizon (test years 2025 and 2026). Outputs quantiles 0.05 to 0.95.",
+   "evidence_id": "3f41811b95b7"
+  },
+  {
+   "url": "https://zenodo.org/api/records/24631840/files/evaluate.py/content",
+   "kind": "zenodo",
+   "paraphrase": "Collects forecasts from Chronos-2, Chronos-Bolt, TimesFM-2.5, TiRex, LightGBM, PatchTST and GRU. Scores MAE normalised by the region's 2018 mean demand, split into day (10-15 h) and night. No ratio to a baseline and no intervals. The results file it would write is not in the record.",
+   "evidence_id": "52c349276b6d"
+  },
+  {
+   "url": "https://zenodo.org/api/records/24631840/files/operational.py/content",
+   "kind": "zenodo",
+   "paraphrase": "Despite the file name, it has no operator (AEMO or NESO) forecast baseline. It compares LightGBM and Chronos-2 errors without weather against single- and multi-point weather (mean, P95 and P99 absolute error, daytime bands) for NEM regions.",
+   "evidence_id": "25d7f7e3d219"
+  },
+  {
+   "url": "https://huggingface.co/api/models/amazon/chronos-2/tree/main?expand=true",
+   "kind": "hf_card",
+   "paraphrase": "File listing of amazon/chronos-2, the central model: model.safetensors and config.json were last changed in commit 95a9710e on 2025-10-30.",
+   "evidence_id": "5d0eecf69138"
+  },
+  {
+   "url": "https://huggingface.co/api/models/amazon/chronos-2",
+   "kind": "hf_card",
+   "paraphrase": "Model record of amazon/chronos-2: licence apache-2.0, not gated, head revision 29ec3766 (2026-06-05).",
+   "evidence_id": "d33d62d68de3"
+  }
+ ],
+ "claims": [
+  {
+   "text": "Descriptive headline (the scan's wording, from the file list, since the record has no description): a data and code package that compares Chronos-2, LightGBM, other zero-shot models and neural models for day-ahead half-hourly demand under rooftop PV growth, with ERA5 weather and archived day-ahead forecast weather. No result is stated anywhere in the record.",
+   "metric": null,
+   "value": null,
+   "dataset": "half-hourly demand for NEM regions (SA1, VIC1, QLD1, NSW1), GB, and WA as an external check",
+   "horizon": "day-ahead (48 half-hour steps from midnight)",
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "Setup from the code: one-year test periods (2019, 2022, 2025, 2026) after one-year training periods, midnight origins, a 24-hour horizon at 30-minute steps, and a context of 2048 steps.",
+   "metric": null,
+   "value": null,
+   "dataset": "half-hourly demand for NEM regions and GB",
+   "horizon": "24 h (48 x 30 min)",
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 2
+  },
+  {
+   "text": "Chronos-2 is run zero-shot with no weather, with ERA5 point weather, or with ERA5 history and day-ahead forecast weather for the horizon (forecast mode only for 2025 and 2026). No revision is pinned.",
+   "metric": null,
+   "value": null,
+   "dataset": null,
+   "horizon": "24 h",
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 3
+  },
+  {
+   "text": "Evaluation metric: MAE normalised by the 2018 mean demand, split into day and night bands. Models: Chronos-2, Chronos-Bolt, TimesFM-2.5, TiRex, LightGBM, PatchTST and GRU. There is no baseline ratio, no interval, and no results file.",
+   "metric": "nMAE (%) by day/night band",
+   "value": null,
+   "dataset": null,
+   "horizon": "24 h",
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 4
+  }
+ ],
+ "relevance": {
+  "target_match": 3,
+  "horizon_match": 2,
+  "covariates_match": 3,
+  "rationale": "Half-hourly regional electric load (NEM regions, GB), which counts as electric load at sub-hourly resolution (3). Day-ahead, 24 h from midnight, not a week (2). Weather (temperature, irradiance, cloud) is a known-future input in two regimes, ERA5 reanalysis and archived day-ahead forecasts, which mirrors our oracle and forecast regimes (3)."
+ },
+ "checks": {
+  "pre_registered": "no",
+  "training_overlap_risk": "low",
+  "independent_replication": "unknown",
+  "notes": "Central model: the scan's claim and the file list name Chronos-2 first, and it has its own script, so runnable_class, licence and training_overlap_risk refer to amazon/chronos-2. pre_registered: no plan, protocol or registration is in either record or found by search; the two records were both posted on 2026-11-28 as v1 and v2. training_overlap_risk is about our run: the amazon/chronos-2 weights were committed on 2025-10-30 (95a9710e), before our first scored week (2025-11-10), so low. Within the study, the test years 2019, 2022 and 2025 come before that date; only part of 2026 comes after it. independent_replication: two searches found no paper, repository, results or rerun, so unknown. evidence_strength: moderate under spec judging, because the package is public and reproducible (code plus data) and its headline is descriptive. It has no pre-registration, no replication, no stated result, and no baseline given the same inputs. Label PARTIAL rather than ACCEPT_RUN: the evidence is thin. The record has no description, no results file and no paper, so there is no claimed number or direction to transfer-test. A run on our benchmark would only repeat existing leaderboard rows and the receipt would be untestable. Unverified: the region and horizon come from reading common.py through a fetch summary, not from a stated description. I did not download the data or rerun the scripts. 'Operational' in the scan claim is not an operator forecast: operational.py compares weather inputs. Whether v1 and v2 code differ was not checked (same names, different record). The Chronos-2 revision the author used is unknown. Rule 9: the code is CC BY 4.0, but none of it is reused."
+ },
+ "evidence_strength": "moderate",
+ "license": "Apache-2.0",
+ "license_ok_for_commercial": true,
+ "runnable_class": "direct_adapter",
+ "label": "PARTIAL",
+ "label_reason": "On target: half-hourly regional load, day-ahead, with Chronos-2 and LightGBM run under ERA5 and archived day-ahead forecast weather, which mirrors our two regimes. The Zenodo record is a public code and data package. It has no description, no results file and no paper, and no search found reported numbers or a replication. With no claim to transfer-test, the label is capped at PARTIAL even though Chronos-2 is runnable on our benchmark. Re-judge if the author publishes results.",
+ "implementation_hint": "If results appear: Chronos-2 with temperature via models/chronos2.py, weights amazon/chronos-2 (weights commit 95a9710e2596287d08352589f42634fa5abdf0a7, 2025-10-30; the study pins no revision). Read the receipt from the existing chronos2_temperature rows in both regimes against lag_regression_temperature, and against lightgbm_temperature as a secondary row. Other models in the package: Chronos-Bolt, TimesFM-2.5 and TiRex run through models_ff/run_ff.py; PatchTST and GRU are the study's own. Their setup is 24 h at 30 min with irradiance, cloud and temperature at several points; ours is 168 h hourly with temperature only, so the receipt must state the horizon and input mismatch.",
+ "receipt": null,
+ "provenance": {
+  "run_id": "20261211T030618_judge_claude_rpvdrift-rooftop-pv-load_b207",
+  "session_id": "bd971c53-3353-4f26-aa7c-0ebc4613802b",
+  "cli_version": "2.1.323 (Claude Code)"
+ }
+}

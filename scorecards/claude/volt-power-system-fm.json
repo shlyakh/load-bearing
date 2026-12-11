@@ -1,0 +1,112 @@
+{
+ "candidate_id": "volt-power-system-fm",
+ "title": "VOLT: A Foundation Model for Universal Time-Series Forecasting of Power Systems",
+ "spec_version": "spec-v1",
+ "discovered_via": {
+  "url": "https://arxiv.org/abs/2612.10678",
+  "provider": "claude",
+  "retrieved_at": "2026-12-11T03:06:00Z"
+ },
+ "candidate_type": "paper",
+ "primary_sources": [
+  {
+   "url": "https://arxiv.org/abs/2612.10678",
+   "kind": "arxiv",
+   "paraphrase": "arXiv v1, 7 Dec 2026 (Ge, Zhou, Guo). VOLT is a covariate-informed foundation model for zero-shot load, PV and wind forecasting that uses future meteorological covariates. It reports RMSE reductions against the second-best foundation model of 32.6% (load), 13.4% (PV) and 7.53% (wind). The page links no code, weights or open licence.",
+   "evidence_id": "d7e344d8e326"
+  },
+  {
+   "url": "https://arxiv.org/html/2612.10678v1",
+   "kind": "arxiv",
+   "paraphrase": "Full text v1. Table III gives zero-shot load RMSE aggregated over five EIA load series (EPE, FLA, MISO, NYIS, TPWR): VOLT 0.0207 vs Chronos-2 0.0307. One-week rolling day-ahead test; dates, origins and length not stated. Covariates: unnamed meteorological. 97M-parameter MoE, pretrained on 432 files at 15 min. No release statement.",
+   "evidence_id": "14d66fed5cee"
+  }
+ ],
+ "claims": [
+  {
+   "text": "In zero-shot load forecasting, VOLT has an RMSE of 0.0207 against 0.0307 for Chronos-2, the second-best foundation model: a 32.6% reduction.",
+   "metric": "relative RMSE reduction (%), aggregated over five EIA load series, apparently max-normalised units",
+   "value": 32.6,
+   "dataset": "EIA load series EPE, FLA, MISO, NYIS, TPWR (zero-shot; authors say these regions were excluded from pretraining)",
+   "horizon": "day-ahead (96 steps at 15-min in pretraining), one-week rolling test",
+   "baseline": "Chronos-2 zero-shot (RMSE 0.0307)",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "VOLT zero-shot load RMSE is 0.0207.",
+   "metric": "RMSE (aggregate over five EIA load series, apparently max-normalised)",
+   "value": 0.0207,
+   "dataset": "EIA load series EPE, FLA, MISO, NYIS, TPWR",
+   "horizon": "day-ahead, one-week rolling test",
+   "baseline": "Chronos-2 0.0307; Toto-2.0 0.0359; Moirai 2.0 0.0364; TimesFM-2.5 0.0458",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "VOLT zero-shot load MAE is 0.0137 against 0.0213 for Chronos-2.",
+   "metric": "MAE (aggregate over five EIA load series, apparently max-normalised)",
+   "value": 0.0137,
+   "dataset": "EIA load series EPE, FLA, MISO, NYIS, TPWR",
+   "horizon": "day-ahead, one-week rolling test",
+   "baseline": "Chronos-2 zero-shot (MAE 0.0213)",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "VOLT reduces RMSE against the second-best foundation model by 13.4% for PV and 7.53% for wind power.",
+   "metric": "relative RMSE reduction (%), PV",
+   "value": 13.4,
+   "dataset": "PV and wind series in the paper's zero-shot set",
+   "horizon": "day-ahead",
+   "baseline": "Chronos-2 zero-shot",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "VOLT has 97M parameters and needs fewer parameters, less inference memory and fewer FLOPs than existing covariate-aware foundation models (409 MB, 6.0e9 FLOPs at batch 1 with 20 covariates).",
+   "metric": "parameters (millions)",
+   "value": 97,
+   "dataset": null,
+   "horizon": null,
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 1,
+   "ci90": null
+  }
+ ],
+ "relevance": {
+  "target_match": 3,
+  "horizon_match": 2,
+  "covariates_match": 3,
+  "rationale": "The target is electric load, tested on five US EIA balancing-area series (same data family as our EIA-930 target, other regions), but the test resolution is not stated and pretraining is at 15 minutes (target 3). The tested horizon is day-ahead in a one-week rolling test, not 168 hours (horizon 2). Future meteorological covariates are a central, known-future input (covariates 3). The headline comparison is against Chronos-2, the model in our primary comparison, so the claim bears directly on it if it transfers."
+ },
+ "checks": {
+  "pre_registered": "no",
+  "training_overlap_risk": "unknown",
+  "independent_replication": "unknown",
+  "notes": "pre_registered: no. The arXiv v1 is the only record, and the paper describes no plan published before the results. training_overlap_risk: unknown. No weights are published, so there is no weights-file commit date, and the paper gives no pretraining data dates. The authors say test files and data from the same or overlapping regions were excluded from pretraining. They describe no check, and the corpus includes other EIA series, so this was not verified. independent_replication: unknown. The paper is four days old, and two searches (open web; github.com and huggingface.co) found no third-party run, code or weights. evidence_strength: weak. The numbers come without code, weights or evaluation scripts. The zero-shot test length, dates and origin count are not stated, so the 90-day minimum cannot be confirmed. The 73-day test applies only to the supervised full-shot and few-shot comparison, which is itself under 90. No intervals, seeds or per-dataset results are reported, and the metrics are aggregated in an unstated way, apparently in max-normalised units. baseline_same_inputs: unknown. Chronos-2 accepts covariates, but the paper does not say whether Chronos-2 and the other baselines received the same meteorological covariates as VOLT. Also unknown: whether future weather in the test was observed/reanalysis or NWP forecasts, which separates our oracle and forecast regimes, and which covariates were used. runnable_class: not_runnable. No public weights or code, so we cannot run it on our benchmark. The architecture (3 layers, MoE with 12 experts, patch 32) is described, but reproducing it would mean pretraining a model, which is outside the adapter scope. accept_run_for_a_study does not apply: the headline comparison needs VOLT itself. Not verified: every number above (read from the paper, nothing run); whether the 73.0 ms inference time was measured on the A100 or the Xeon CPU; the consumer-GPU claim."
+ },
+ "evidence_strength": "weak",
+ "license": null,
+ "license_ok_for_commercial": null,
+ "runnable_class": "not_runnable",
+ "label": "PARTIAL",
+ "label_reason": "Relevant and sourced: a covariate-informed foundation model for load whose arXiv paper reports zero-shot load RMSE 32.6% below Chronos-2 (0.0207 vs 0.0307) on five EIA series, using future weather, day-ahead. The evidence is weak: no weights, code or evaluation scripts are published, the zero-shot test length and the weather source (observed or forecast) are not stated, and it is unclear whether Chronos-2 got the same covariates, so it cannot be run or checked on our benchmark now.",
+ "implementation_hint": "Not runnable: no weights or code found (arXiv 2612.10678 v1, 2026-12-07). Re-check in a later weekly run for a GitHub or Hugging Face release by the authors (Ge, Zhou, Guo). If weights appear, it would need its own direct_adapter in models/ (variable-length MoE model with C meteorological covariates), pinned at a recorded revision, with rows beside chronos2_temperature in both regimes. Note that it was tested day-ahead at 15-min resolution, which is a horizon mismatch for our 168 h hourly benchmark.",
+ "receipt": null,
+ "provenance": {
+  "run_id": "20261211T030420_judge_claude_volt-power-system-fm_856d",
+  "session_id": "3e4d689a-5026-4d11-9558-f82e690b29c2",
+  "cli_version": "2.1.323 (Claude Code)"
+ }
+}

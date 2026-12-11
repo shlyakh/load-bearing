@@ -1,0 +1,184 @@
+{
+ "candidate_id": "germany-load-lightgbm-chronos2",
+ "title": "Day-ahead load forecasts for Germany: LightGBM and Chronos-2 ensemble",
+ "spec_version": "spec-v1",
+ "discovered_via": {
+  "url": "https://github.com/hfthefeitong-dev/germany-load-forecast",
+  "provider": "claude",
+  "retrieved_at": "2026-12-11T03:04:17Z"
+ },
+ "candidate_type": "practitioner_backtest",
+ "primary_sources": [
+  {
+   "url": "https://github.com/hfthefeitong-dev/germany-load-forecast",
+   "kind": "github",
+   "paraphrase": "README, no licence. Hourly German load from SMARD, day-ahead, using load up to D-2 and 48-hour-ahead population-weighted weather forecasts. LightGBM (retrained monthly), zero-shot Chronos-2 with the same covariates, and their average, compared with the TSO's official forecast (raw and bias-corrected) over 21 test months and a live period. The author lists caveats.",
+   "evidence_id": "2067bb172b80"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/hfthefeitong-dev/germany-load-forecast/main/project/reports/RESULTS.md",
+   "kind": "github",
+   "paraphrase": "Results file: MAPE and MAE in MW per model for the main window (2025-10-01 to 2026-09-24, 359 days) and the backtest (2025-01-01 to 2025-09-30, 273 days), including Chronos-2 with and without covariates. The context length (8,192 h) was chosen on validation data from Jul to Sep 2025.",
+   "evidence_id": "e935dd7761d7"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/hfthefeitong-dev/germany-load-forecast/main/project/live/PREREGISTRATION.md",
+   "kind": "github",
+   "paraphrase": "Pre-registration, committed 2026-09-25 according to the commit's own metadata. H1 (primary): the ensemble has lower MAPE than the official and the bias-corrected official forecast. H2 to H4 are secondary. Diebold-Mariano test on daily losses, Newey-West variance with 7 lags, alpha 0.05. At least 60 on-time days, evaluation no earlier than 2026-12-01, late days never backfilled.",
+   "evidence_id": "5cb721fac1d3"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/hfthefeitong-dev/germany-load-forecast/main/project/live/settings.json",
+   "kind": "github",
+   "paraphrase": "Frozen live settings dated 2026-09-25, chosen on Jul to Sep 2025: LightGBM round counts, Chronos-2 context of 8,192 h, LoRA settings for H3, conformal windows, bias-correction window and the 12:00 deadline. No model id or Chronos-2 revision.",
+   "evidence_id": "d67a67d13cb6"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/hfthefeitong-dev/germany-load-forecast/main/project/reports/LIVE_EVALUATION.md",
+   "kind": "github",
+   "paraphrase": "Live evaluation run on 2026-12-10: 64 on-time days (Oct 2 to Dec 9 2026, 1,537 h), 5 late days excluded. Reports MAPE, DM statistics, p-values and days-better counts for H1 to H4. No intervals and no live scores for Chronos-2 or LightGBM alone. A Bonferroni check was added after the results.",
+   "evidence_id": "df861461e45a"
+  },
+  {
+   "url": "https://api.github.com/repos/hfthefeitong-dev/germany-load-forecast/events?per_page=100",
+   "kind": "github",
+   "paraphrase": "GitHub's push events for the repository (public since 2026-11-08): 22 pushes from Nov 10 to Dec 9, all between 10:14 and 10:54 UTC, before the 11:00 UTC deadline. The before/head chain shows gaps in the event list, not late pushes.",
+   "evidence_id": "b7f984c67932"
+  },
+  {
+   "url": "https://huggingface.co/api/models/amazon/chronos-2/tree/main?expand=true",
+   "kind": "hf_card",
+   "paraphrase": "File listing of amazon/chronos-2, the foundation model in the ensemble: model.safetensors and config.json were last changed in commit 95a9710e on 2025-10-30.",
+   "evidence_id": "5d0eecf69138"
+  },
+  {
+   "url": "https://huggingface.co/api/models/amazon/chronos-2",
+   "kind": "hf_card",
+   "paraphrase": "Model record of amazon/chronos-2: licence apache-2.0, not gated, head revision 29ec3766 (2026-06-05).",
+   "evidence_id": "d33d62d68de3"
+  }
+ ],
+ "claims": [
+  {
+   "text": "Headline as worded in the repository: the LightGBM and Chronos-2 ensemble has about 30% lower error than the official TSO forecast over 21 test months. The README itself says the gain depends on the reference: about 30% against the raw published forecast, 8 to 22% against a bias-corrected one.",
+   "metric": "MAPE reduction vs official forecast (fraction)",
+   "value": 0.3,
+   "dataset": "German hourly load (SMARD), Jan 2025 to Sep 2026",
+   "horizon": "day-ahead (load to D-2, issued before 12:00 on D-1)",
+   "baseline": "official TSO day-ahead forecast",
+   "baseline_same_inputs": "no",
+   "test_window_days": 632,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "Main window: ensemble MAPE 2.70% against 3.84% for the official forecast and 3.43% for the bias-corrected official forecast (README: 22% lower than the bias-corrected forecast, p < 0.001).",
+   "metric": "MAPE (%)",
+   "value": 2.7,
+   "dataset": "German hourly load (SMARD), 2025-10-01 to 2026-09-24",
+   "horizon": "day-ahead (load to D-2)",
+   "baseline": "official TSO forecast 3.84%; bias-corrected 3.43%",
+   "baseline_same_inputs": "no",
+   "test_window_days": 359,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "Backtest window: ensemble MAPE 2.55% against 3.83% for the official forecast and 2.87% for the bias-corrected one. Against the bias-corrected forecast the gain is 8% and not significant (p 0.15).",
+   "metric": "MAPE (%)",
+   "value": 2.55,
+   "dataset": "German hourly load (SMARD), 2025-01-01 to 2025-09-30",
+   "horizon": "day-ahead (load to D-2)",
+   "baseline": "official TSO forecast 3.83%; bias-corrected 2.87%",
+   "baseline_same_inputs": "no",
+   "test_window_days": 273,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "Main window: zero-shot Chronos-2 with the weather and calendar covariates scores MAPE 3.01% (MAE 1,590 MW), LightGBM with the same inputs 2.99% (1,592 MW), and Chronos-2 on load alone 3.57% (1,878 MW).",
+   "metric": "MAPE (%)",
+   "value": 3.01,
+   "dataset": "German hourly load (SMARD), 2025-10-01 to 2026-09-24",
+   "horizon": "day-ahead (load to D-2)",
+   "baseline": "LightGBM with the same covariates (2.99%)",
+   "baseline_same_inputs": "yes",
+   "test_window_days": 359,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "Backtest window: Chronos-2 with covariates scores MAPE 2.46% (MAE 1,270 MW), ahead of both LightGBM (3.26%, 1,734 MW) and the ensemble (2.55%). This window lies before the Chronos-2 weights date (2025-10-30).",
+   "metric": "MAPE (%)",
+   "value": 2.46,
+   "dataset": "German hourly load (SMARD), 2025-01-01 to 2025-09-30",
+   "horizon": "day-ahead (load to D-2)",
+   "baseline": "LightGBM with the same covariates (3.26%)",
+   "baseline_same_inputs": "yes",
+   "test_window_days": 273,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "Pre-registered H1, live: ensemble MAPE 2.32% against 3.93% for the official forecast (-40.9%, better on 54 of 64 days, DM -4.62, p < 0.001).",
+   "metric": "MAPE (%)",
+   "value": 2.32,
+   "dataset": "German hourly load (SMARD), 64 on-time days from 2026-10-02 to 2026-12-09",
+   "horizon": "day-ahead (load to D-2, published before 12:00 on D-1)",
+   "baseline": "official TSO forecast (3.93%)",
+   "baseline_same_inputs": "no",
+   "test_window_days": 64,
+   "citation_idx": 4,
+   "ci90": null
+  },
+  {
+   "text": "Pre-registered H1, live: ensemble MAPE 2.32% against 3.00% for the bias-corrected official forecast (-22.5%, better on 43 of 64 days, DM -3.57, p < 0.001).",
+   "metric": "MAPE reduction vs bias-corrected official forecast (fraction)",
+   "value": 0.225,
+   "dataset": "German hourly load (SMARD), 64 on-time days from 2026-10-02 to 2026-12-09",
+   "horizon": "day-ahead (load to D-2, published before 12:00 on D-1)",
+   "baseline": "official TSO forecast with 14-day bias correction by hour (3.00%)",
+   "baseline_same_inputs": "no",
+   "test_window_days": 64,
+   "citation_idx": 4,
+   "ci90": null
+  },
+  {
+   "text": "Pre-registered H3, live: fine-tuning Chronos-2 with LoRA lowers the ensemble's MAPE from 2.32% to 2.22%, which is not significant (p 0.128). The hypothesis does not hold.",
+   "metric": "MAPE (%)",
+   "value": 2.22,
+   "dataset": "German hourly load (SMARD), 64 on-time days from 2026-10-02 to 2026-12-09",
+   "horizon": "day-ahead (load to D-2)",
+   "baseline": "ensemble with zero-shot Chronos-2 (2.32%)",
+   "baseline_same_inputs": "yes",
+   "test_window_days": 64,
+   "citation_idx": 4,
+   "ci90": null
+  }
+ ],
+ "relevance": {
+  "target_match": 3,
+  "horizon_match": 2,
+  "covariates_match": 3,
+  "rationale": "Hourly national electric load (3). Day-ahead with load known to D-2, so about 24 to 48 h ahead, not a week (2). Archived 48-hour-ahead weather forecasts (temperature, radiation, cloud) are known-future inputs, given identically to Chronos-2 and LightGBM. This matches our forecast regime with more variables than temperature; there is no oracle arm (3)."
+ },
+ "checks": {
+  "pre_registered": "yes",
+  "training_overlap_risk": "low",
+  "independent_replication": "unknown",
+  "notes": "pre_registered: the live evaluation (H1 to H4) has a written plan and frozen settings. The README headline (about 30% over 21 months) comes from backtests chosen on validation data, which were not pre-registered. The plan's 2026-09-25 date is only the commit's own metadata. The repository was created on 2026-11-08 and the README says its history was derived from a private repository with changed hashes, so GitHub can only confirm the plan was public on Nov 8. That was before the earliest allowed evaluation date (Dec 1) and the actual run (Dec 10), but after about half of the live period. Push events confirm on-time publication only from 2026-11-10: 22 pushes between 10:14 and 10:54 UTC. Breaks in the before/head chain are gaps in the event list, not late pushes; for example the Nov 19 push starts from Nov 18's forecast commit. Forecasts from Oct 2 to Nov 8 rest on author-set commit dates and manifest hashes. training_overlap_risk is about our run: the amazon/chronos-2 weights were committed on 2025-10-30 (95a9710e), before our first scored week (2025-11-10). In the study itself, the backtest (Jan to Sep 2025) predates the weights. That is the window where Chronos-2 alone was best (2.46%), so the author's own backtest may overlap with the training data. Their main and live windows come after it. independent_replication: one search found no rerun. arXiv 2608.05018 (a 41-day live challenge on German grid load, different authors) puts Chronos-2 among the strong models without numbers in the abstract and does not use this repository, so it is not counted. Central model: the headline is the equal-weight ensemble, which is not one entry in runnable_models. Chronos-2 is its foundation-model half and is runnable, so runnable_class and licence refer to amazon/chronos-2 (Apache-2.0). The LightGBM half is the study's own model; our lightgbm_temperature row uses different features. evidence_strength is moderate. The pre-registered live test covers 64 days, below the 90-day minimum. The 273- and 359-day backtests are public but not pre-registered. The reference (the TSO forecast) does not share the models' inputs; the ensemble's halves share inputs with each other. Not replicated. No interval is given for any number, so ci90 is null everywhere. Unverified: the Chronos-2 revision the study used (none stated); whether the official forecast in the SMARD archive was revised after D-1; whether actuals were revised later; publication times before 2026-11-08; results files were read through fetch summaries and not recomputed. The repository has no licence, so none of its code is reused (rule 9)."
+ },
+ "evidence_strength": "moderate",
+ "license": "Apache-2.0",
+ "license_ok_for_commercial": true,
+ "runnable_class": "direct_adapter",
+ "label": "ACCEPT_RUN",
+ "label_reason": "On-target study (hourly national load, archived weather forecasts as known-future inputs, 21 backtest months plus a pre-registered 64-day live test) with a public repository and results files. Its foundation-model half, Chronos-2 with covariates, is already runnable on our benchmark with all scored weeks after its weights date. The evidence is moderate: the 30% headline is against the raw TSO forecast and shrinks to 8 to 22% against a bias-corrected one, and the live test is short. Only the model side can be re-measured, because our benchmark has no operator forecast.",
+ "implementation_hint": "Chronos-2 zero-shot with temperature via models/chronos2.py, weights amazon/chronos-2 (weights commit 95a9710e2596287d08352589f42634fa5abdf0a7, 2025-10-30; the study gives no revision). Read the receipt from the existing chronos2_temperature row against lag_regression_temperature, forecast regime, per zone. The headline ensemble is an equal-weight average of Chronos-2 and LightGBM. As a secondary row it can be built by averaging the per-window forecasts of chronos2_temperature and lightgbm_temperature, with no new weights. Our LightGBM uses temperature only and is not the study's model, so label it accordingly. Claimed: ensemble MAPE 2.70% against 3.84% official (3.43% bias-corrected) on Oct 2025 to Sep 2026; live 2.32% against 3.93% (3.00% bias-corrected); Chronos-2 alone 3.01%. Their setup is day-ahead from D-2 with temperature, radiation and cloud; ours is 168 h with temperature only and the regression as reference, so the receipt must state both the horizon and the reference mismatch.",
+ "receipt": null,
+ "provenance": {
+  "run_id": "20261211T030108_judge_claude_germany-load-lightgbm-chronos2_a254",
+  "session_id": "e7439e8a-b17b-4471-83d1-6cb6e1a21283",
+  "cli_version": "2.1.323 (Claude Code)"
+ }
+}
