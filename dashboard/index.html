@@ -896,7 +896,7 @@ a { color: var(--model); }
     { tab: "story", at: "#week", ms: 6000, text: "Every Monday, each method forecasts the next 168 hours in four PJM zones, from the same history and the same temperature forecast.", act: () => click("#wk-zone button:nth-child(2)", 3000) },
     { tab: "receipt", at: "#receipt", ms: 7500, text: "A study found a tie in Great Britain: " + tourNum.claim + ". Against our first baseline we measured " + tourNum.prim + " on DOM. Against the field's standard benchmark it is " + tourNum.std + ": close to a tie again." },
     { tab: "newzones", at: "#v2-primary", ms: 8000, text: "The fresh test: two zones no model had been run on, with the rules fixed in advance. Chronos-2 against the standard benchmark: " + tourNum.v2("AEP") + " on AEP and " + tourNum.v2("AE") + " on AE. No clear lead." },
-    { tab: "leaderboard", at: "#board", ms: 6500, text: "Every model against the same baseline, DOM and JC side by side. The grey diamonds, Timestral and TimesFM 3.0, were published after most test weeks, so they may have seen them." },
+    { tab: "leaderboard", at: "#board", ms: 6500, text: "Every model against the same baseline, DOM and JC side by side. The grey diamonds (Chronos-3, TimeH2O, Timestral, TimesFM 3.0 and others) were published after most or all test weeks, so they may have seen them." },
     { tab: "weather", at: "#wx-ratio", ms: 7500, text: "With better weather forecasts the regressions catch up. Against the field's standard benchmark the model is level under every source (" + tourNum.min + " to " + tourNum.max + "); on DOM it goes from " + tourNum.gfs + " with GFS weather to " + tourNum.era5 + " with perfect weather." },
     { tab: "candidates", at: "#cands", ms: 6000, text: "Two scans, one with Claude's search and one with You.com, find new claims that cite a primary source. Here they are combined.", act: () => type("#cand-q", "PJM", 2600) },
     { tab: "providers", at: "#pu-scan-panel", ms: 7000, text: (pu => pu && pu.youcom.scan && pu.claude.scan ? "Same scan, two search engines: You.com kept " + pu.youcom.scan.kept + " claims, Claude's search " + pu.claude.scan.kept + ". " + pu.both + " were found by both, " + pu.youcom.scan.only + " only by You.com." : "The same scan and the same judge, run with You.com and with Claude's own search.")(D.provider_usage) },
@@ -1411,7 +1411,7 @@ a { color: var(--model); }
     { title: "Pretrained, with temperature", kind: "fm", models: ["chronos2_temperature_gap48", "timesfm25_temperature"] },
     { title: "Classical, with temperature", kind: "classical", models: ["lag_regression_temperature", "lightgbm_temperature", "vanilla_benchmark_trend", "vanilla_benchmark"] },
     { title: "No temperature input", kind: "noweather", models: ["chronos2", "timesfm25", "lag_regression", "seasonal_naive"], rule: true },
-    { title: "Not out-of-sample", kind: "flagged", models: ["timesfm3_temperature", "timestral_temperature"], rule: true }
+    { title: "Not out-of-sample", kind: "flagged", models: ["chronos3_base_temperature", "chronos3_small_temperature", "timeh2o_temperature", "timestral_temperature", "timesfm3_temperature", "chronos3_base", "chronos3_small", "granite_patchtst_fm_r2", "tabby"], rule: true }
   ];
   const famOf = {}; FAM.forEach(f => f.models.forEach(m => famOf[m] = f));
   const LOOK = {
