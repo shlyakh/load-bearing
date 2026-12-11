@@ -351,7 +351,13 @@ def candidate_row(root: Path, cid: str) -> dict | None:
 
 
 def ingest(
-    reg: Registry, rows: list[dict], when: str, source: str, cap: int, new_first: bool = False
+    reg: Registry,
+    rows: list[dict],
+    when: str,
+    source: str,
+    cap: int,
+    new_first: bool = False,
+    first: tuple[str, ...] = (),
 ) -> dict:
     """Classify one merged scan and choose what to judge. Returns the queue rows and
     the counts; marks the queue in the registry."""
@@ -388,6 +394,15 @@ def ingest(
     # Deferred works go first, unless this run puts its own finds first (`--new-first`).
     old = [(e, None) for e in carried]
     order = fresh + old if new_first else old + fresh
+    if first:  # named works go first (`--first`), in the order given
+        rank = {c: i for i, c in enumerate(first)}
+
+        def place(pair: tuple[dict, dict | None]) -> int:
+            e = pair[0]
+            ids = {e["key"], e["canonical_candidate_id"]}
+            return min((rank[c] for c in ids if c in rank), default=len(rank))
+
+        order.sort(key=place)  # stable: the rest keep their order
     queue = []
     for n, (e, row) in enumerate(order):
         since = (e["queue"] or {}).get("since") or when

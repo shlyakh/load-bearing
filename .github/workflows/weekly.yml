@@ -56,6 +56,9 @@ on:
         description: Judge this run's new finds before works deferred by earlier runs
         type: boolean
         default: false
+      first:
+        description: Candidate ids or registry keys to judge before everything else, space separated
+        default: ""
       skip_scan:
         description: Judge from the latest scans already on main, without scanning again (a later chunk of the same week)
         type: boolean
@@ -150,6 +153,7 @@ jobs:
           SCAN_MODEL: ${{ inputs.scan_model }}
           JUDGE_MODEL: ${{ inputs.judge_model }}
           NEW_FIRST: ${{ inputs.new_first && '--new-first' || '' }}
+          FIRST: ${{ inputs.first }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           YDC_API_KEY: ${{ secrets.YDC_API_KEY }}
           CAP: ${{ inputs.cap || '4' }}
@@ -162,6 +166,7 @@ jobs:
           uv run --project core python tools/weekly.py --cap "$CAP" --providers $PROVIDERS
           --model "$MODEL" --scan-model "$SCAN_MODEL" --judge-model "$JUDGE_MODEL"
           --week-budget "$WEEK_BUDGET" $SKIP_SCAN $SCHEDULED $NEW_FIRST
+          --first $FIRST
       - name: Guard, only output paths were changed
         if: ${{ always() && !inputs.queue_only }}
         run: python3 tools/guard_paths.py

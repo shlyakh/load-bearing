@@ -149,3 +149,11 @@ def test_new_first_queues_this_runs_finds_before_deferred_works(tmp_path):
     queued = week2["report"]["queued"]
     assert not any(q["carried_over"] for q in week2["queue"][:2])
     assert queued[2] in deferred
+
+
+def test_first_puts_named_works_at_the_front(tmp_path):
+    (tmp_path / "scorecards" / "claude").mkdir(parents=True)
+    reg = rg.Registry({}, tmp_path)
+    rg.ingest(reg, rows(5), "2027-01-04", "w1", cap=1)
+    res = rg.ingest(reg, rows(5), "2027-01-11", "w2", cap=2, first=("work-4", "work-3"))
+    assert [q["candidate_id"] for q in res["queue"]] == ["work-4", "work-3"]

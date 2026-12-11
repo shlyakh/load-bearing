@@ -382,6 +382,13 @@ def main() -> None:
         action="store_true",
         help="judge this run's new finds before the works deferred by earlier runs",
     )
+    ap.add_argument(
+        "--first",
+        nargs="*",
+        default=[],
+        metavar="ID",
+        help="candidate ids or registry keys to judge before everything else",
+    )
     ap.add_argument("--skip-scan", action="store_true", help="use each provider's latest scan")
     ap.add_argument(
         "--scan-every",
@@ -491,7 +498,13 @@ def main() -> None:
     reg = rg.Registry(root=ROOT)
     merged_file = ROOT / "candidates" / "merged" / f"scan_{a.date}{tag}.jsonl"
     res = rg.ingest(
-        reg, merged, a.date, str(merged_file.relative_to(ROOT)), a.cap, new_first=a.new_first
+        reg,
+        merged,
+        a.date,
+        str(merged_file.relative_to(ROOT)),
+        a.cap,
+        new_first=a.new_first,
+        first=tuple(a.first),
     )
     rep["registry"], rep["queue"] = res["report"], res["queue"]
     if a.dry_run:
