@@ -11,6 +11,14 @@ DOM,2025-10-27 04:00:00+00:00,chronos2_temperature_gap48,forecast
 DOM,2025-10-27 04:00:00+00:00,chronos2_temperature_gap48,oracle
 JC,2025-10-27 04:00:00+00:00,chronos2_temperature_gap48,forecast
 JC,2025-10-27 04:00:00+00:00,chronos2_temperature_gap48,oracle
+DOM,2025-10-27 04:00:00+00:00,chronos3_base,forecast
+DOM,2025-10-27 04:00:00+00:00,chronos3_base,oracle
+JC,2025-10-27 04:00:00+00:00,chronos3_base,forecast
+JC,2025-10-27 04:00:00+00:00,chronos3_base,oracle
+DOM,2025-10-27 04:00:00+00:00,chronos3_base_temperature,forecast
+DOM,2025-10-27 04:00:00+00:00,chronos3_base_temperature,oracle
+JC,2025-10-27 04:00:00+00:00,chronos3_base_temperature,forecast
+JC,2025-10-27 04:00:00+00:00,chronos3_base_temperature,oracle
 DOM,2025-10-27 04:00:00+00:00,chronos3_small,forecast
 DOM,2025-10-27 04:00:00+00:00,chronos3_small,oracle
 JC,2025-10-27 04:00:00+00:00,chronos3_small,forecast
