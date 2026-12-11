@@ -1,0 +1,110 @@
+{
+ "run_id": "20261210T233803_judge_claude_germany-load-lightgbm-chronos2_323c",
+ "skill": "judge",
+ "provider": "claude",
+ "args": [
+  "germany-load-lightgbm-chronos2"
+ ],
+ "note": "Weekly run. The candidate row is in candidates/merged/queue_2026-12-10.jsonl. Write the scorecard to scorecards/claude/germany-load-lightgbm-chronos2.json.",
+ "model_requested": "claude-fable-5-2",
+ "provider_tools_allowed": [
+  "WebSearch",
+  "WebFetch"
+ ],
+ "provider_tools_denied": [],
+ "mcp_server": null,
+ "mcp_servers": [],
+ "search_tools_present": [
+  "WebFetch",
+  "WebSearch"
+ ],
+ "git_commit": "f3f45ae-dirty",
+ "cli_version": "2.1.323 (Claude Code)",
+ "started_at": "2026-12-10T23:38:03+00:00",
+ "wall_seconds": 173.8,
+ "exit_code": 1,
+ "timed_out": false,
+ "session_id": "730a8fe4-d1cb-445b-a107-95e5b7e5da0f",
+ "is_error": true,
+ "api_error_status": 429,
+ "error_text": "You've hit your 5-hour limit \u00b7 resets 2am (UTC)",
+ "num_turns": 29,
+ "total_cost_usd": 1.7097162000000001,
+ "usage": {
+  "input_tokens": 20,
+  "cache_creation_input_tokens": 58302,
+  "cache_read_input_tokens": 517325,
+  "output_tokens": 15599,
+  "output_tokens_details": {
+   "thinking_tokens": 2771
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 58302,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 4819,
+    "cache_read_input_tokens": 70869,
+    "cache_creation_input_tokens": 3577,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3577
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-fable-5-2": {
+   "inputTokens": 20,
+   "outputTokens": 15599,
+   "cacheReadInputTokens": 517325,
+   "cacheCreationInputTokens": 58302,
+   "webSearchRequests": 0,
+   "costUSD": 1.660417,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2771,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 58302,
+   "canonicalModel": "claude-fable-5-2",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-haiku-5-5": {
+   "inputTokens": 162992,
+   "outputTokens": 26000,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 2,
+   "costUSD": 0.04929920000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 13435,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Bash": 7,
+  "ToolSearch": 1,
+  "WebFetch": 11,
+  "WebSearch": 2,
+  "Read": 2,
+  "Grep": 5
+ },
+ "failure": "the CLI exited with status 1"
+}
