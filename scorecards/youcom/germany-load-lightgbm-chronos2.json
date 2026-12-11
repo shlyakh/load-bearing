@@ -1,0 +1,214 @@
+{
+  "candidate_id": "germany-load-lightgbm-chronos2",
+  "title": "Day-ahead load forecasts for Germany: LightGBM and Chronos-2 ensemble",
+  "spec_version": "spec-v1",
+  "discovered_via": {
+    "url": "https://github.com/hfthefeitong-dev/germany-load-forecast",
+    "provider": "claude",
+    "retrieved_at": "2026-12-11T03:03:19Z"
+  },
+  "candidate_type": "practitioner_backtest",
+  "primary_sources": [
+    {
+      "url": "https://github.com/hfthefeitong-dev/germany-load-forecast",
+      "kind": "github",
+      "paraphrase": "Repository README, public since 8 Nov 2026. Hourly German grid load (SMARD), day-ahead, load only to end of D-2, 48 h-ahead weather forecasts. Plain average of LightGBM and zero-shot Chronos-2 is about 30% below the official TSO forecast over two test periods (21 months), 22% and 8% (n.s.) below a bias-corrected official forecast. Code and lockfile public.",
+      "evidence_id": "2067bb172b80"
+    },
+    {
+      "url": "https://github.com/hfthefeitong-dev/germany-load-forecast/blob/main/project/reports/RESULTS.md",
+      "kind": "github",
+      "paraphrase": "Generated results tables (last commit 24 Sep 2026): MAPE, MAE, RMSE and bias per model for the main window (1 Oct 2025 to 24 Sep 2026, 8609 h) and the backtest (Jan to Sep 2025, 6550 h), by situation and month, with Diebold-Mariano tests on daily MAE. Includes univariate and covariate Chronos-2 separately.",
+      "evidence_id": "4e1c0e04c27a"
+    },
+    {
+      "url": "https://github.com/hfthefeitong-dev/germany-load-forecast/blob/main/project/live/PREREGISTRATION.md",
+      "kind": "github",
+      "paraphrase": "Live-test plan dated and committed 25 Sep 2026, before the first live forecast: four hypotheses (H1 primary: ensemble beats official and bias-corrected official on MAPE), exclusion of late days, evaluation after at least 60 on-time days and not before 1 Dec 2026, DM test with Newey-West variance.",
+      "evidence_id": "68d3fa69226d"
+    },
+    {
+      "url": "https://github.com/hfthefeitong-dev/germany-load-forecast/blob/main/project/reports/LIVE_EVALUATION.md",
+      "kind": "github",
+      "paraphrase": "The pre-registered live evaluation, run 10 Dec 2026 over 64 on-time days (2 Oct to 9 Dec 2026). H1 holds against both benchmarks, morning load helps, fine-tuning does not significantly, quantile forecasts beat their benchmark. Autumn and early winter only.",
+      "evidence_id": "b0d2533c46c1"
+    },
+    {
+      "url": "https://huggingface.co/amazon/chronos-2",
+      "kind": "hf_card",
+      "paraphrase": "Model card of the foundation-model component: 120M parameters, zero-shot, native known-future covariates, context up to 8192, runs on CPU. Hub licence tag apache-2.0.",
+      "evidence_id": "f090fb358b2c"
+    },
+    {
+      "url": "https://huggingface.co/api/models/amazon/chronos-2/commits/main",
+      "kind": "hf_card",
+      "paraphrase": "Commit history of the weights repository: weights and config added on 30 Oct 2025 (95a9710); later commits up to 29ec376 on 5 Jun 2026 are README, tag or deployment-guide edits by their titles.",
+      "evidence_id": "d67e199eeeac"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Main test period: the LightGBM + Chronos-2 ensemble has MAPE 2.70% against 3.84% for the official TSO forecast as published (about 30% lower), better in all 12 months; DM test on 359 days significant.",
+      "metric": "MAPE",
+      "value": 2.7,
+      "dataset": "Germany national grid load, SMARD, hourly",
+      "horizon": "day-ahead (24 hourly values for day D, load known to end of D-2)",
+      "baseline": "official TSO day-ahead load forecast as published, MAPE 3.84",
+      "baseline_same_inputs": "unknown",
+      "test_window_days": 359,
+      "citation_idx": 1,
+      "ci90": null
+    },
+    {
+      "text": "Backtest period: the ensemble has MAPE 2.55% against 3.83% for the official forecast, better in all 9 months; DM test on 273 days significant.",
+      "metric": "MAPE",
+      "value": 2.55,
+      "dataset": "Germany national grid load, SMARD, hourly",
+      "horizon": "day-ahead (load known to end of D-2)",
+      "baseline": "official TSO day-ahead load forecast as published, MAPE 3.83",
+      "baseline_same_inputs": "unknown",
+      "test_window_days": 273,
+      "citation_idx": 1,
+      "ci90": null
+    },
+    {
+      "text": "Against the official forecast after a per-hour bias correction (tuned on validation), the main-period ensemble is 22% lower (corrected vs corrected, p < 0.001); the bias-corrected official forecast scores MAPE 3.43%.",
+      "metric": "MAPE",
+      "value": 2.7,
+      "dataset": "Germany national grid load, SMARD, hourly",
+      "horizon": "day-ahead",
+      "baseline": "official forecast + bias correction, MAPE 3.43",
+      "baseline_same_inputs": "unknown",
+      "test_window_days": 359,
+      "citation_idx": 0,
+      "ci90": null
+    },
+    {
+      "text": "In the backtest the margin over the bias-corrected official forecast shrinks to 8% and is not significant (p = 0.15); the bias-corrected official forecast scores MAPE 2.87%.",
+      "metric": "MAPE",
+      "value": 2.55,
+      "dataset": "Germany national grid load, SMARD, hourly",
+      "horizon": "day-ahead",
+      "baseline": "official forecast + bias correction, MAPE 2.87",
+      "baseline_same_inputs": "unknown",
+      "test_window_days": 273,
+      "citation_idx": 0,
+      "ci90": null
+    },
+    {
+      "text": "Zero-shot Chronos-2 with the same 48 h-ahead weather covariates ties LightGBM in the main period (MAPE 3.01% vs 2.99%, DM p = 0.98).",
+      "metric": "MAPE",
+      "value": 3.01,
+      "dataset": "Germany national grid load, SMARD, hourly",
+      "horizon": "day-ahead (load known to end of D-2)",
+      "baseline": "LightGBM with lags, calendar and weather-forecast features, MAPE 2.99",
+      "baseline_same_inputs": "partly",
+      "test_window_days": 359,
+      "citation_idx": 1,
+      "ci90": null
+    },
+    {
+      "text": "In the backtest, zero-shot Chronos-2 with covariates beats LightGBM (MAPE 2.46% vs 3.26%, DM p = 0.006) and is slightly better than the ensemble (2.55%); LightGBM had 11 months of training data.",
+      "metric": "MAPE",
+      "value": 2.46,
+      "dataset": "Germany national grid load, SMARD, hourly",
+      "horizon": "day-ahead (load known to end of D-2)",
+      "baseline": "LightGBM with lags, calendar and weather-forecast features, MAPE 3.26",
+      "baseline_same_inputs": "partly",
+      "test_window_days": 273,
+      "citation_idx": 1,
+      "ci90": null
+    },
+    {
+      "text": "Adding the weather-forecast covariates lowers Chronos-2's main-period MAPE from 3.57% (univariate) to 3.01%.",
+      "metric": "MAPE",
+      "value": 3.01,
+      "dataset": "Germany national grid load, SMARD, hourly",
+      "horizon": "day-ahead",
+      "baseline": "the same Chronos-2 univariate, MAPE 3.57",
+      "baseline_same_inputs": "no",
+      "test_window_days": 359,
+      "citation_idx": 1,
+      "ci90": null
+    },
+    {
+      "text": "Zero-shot Chronos-2 is much worse than LightGBM and the official forecast on public holidays in the main period (MAPE 6.03% vs 3.18% and 4.61%).",
+      "metric": "MAPE",
+      "value": 6.03,
+      "dataset": "Germany national grid load, SMARD, public-holiday hours (264 h)",
+      "horizon": "day-ahead",
+      "baseline": "official forecast, MAPE 4.61",
+      "baseline_same_inputs": "unknown",
+      "test_window_days": null,
+      "citation_idx": 1,
+      "ci90": null
+    },
+    {
+      "text": "Pre-registered live test (H1, primary): ensemble MAPE 2.32% against 3.93% for the official forecast (40.9% lower, DM p < 0.001), on 64 on-time days from 2 Oct to 9 Dec 2026.",
+      "metric": "MAPE",
+      "value": 2.32,
+      "dataset": "Germany national grid load, SMARD, hourly, live",
+      "horizon": "day-ahead, issued before 12:00 on D-1, load known to end of D-2",
+      "baseline": "official TSO day-ahead load forecast, MAPE 3.93",
+      "baseline_same_inputs": "unknown",
+      "test_window_days": 64,
+      "citation_idx": 3,
+      "ci90": null
+    },
+    {
+      "text": "Pre-registered live test (H1, second benchmark): ensemble MAPE 2.32% against 3.00% for the bias-corrected official forecast (22.5% lower, DM p < 0.001).",
+      "metric": "MAPE",
+      "value": 2.32,
+      "dataset": "Germany national grid load, SMARD, hourly, live",
+      "horizon": "day-ahead, issued before 12:00 on D-1",
+      "baseline": "official forecast + bias correction, MAPE 3.00",
+      "baseline_same_inputs": "unknown",
+      "test_window_days": 64,
+      "citation_idx": 3,
+      "ci90": null
+    },
+    {
+      "text": "Pre-registered live test (H3): fine-tuning Chronos-2 (LoRA) moves the ensemble's MAPE from 2.32% to 2.22%, not significant (p = 0.128).",
+      "metric": "MAPE",
+      "value": 2.22,
+      "dataset": "Germany national grid load, SMARD, hourly, live",
+      "horizon": "day-ahead",
+      "baseline": "ensemble with zero-shot Chronos-2, MAPE 2.32",
+      "baseline_same_inputs": "yes",
+      "test_window_days": 64,
+      "citation_idx": 3,
+      "ci90": null
+    },
+    {
+      "text": "The live hypotheses, benchmarks, metrics, exclusion rule and evaluation date were fixed on 25 Sep 2026, before the first live forecast.",
+      "metric": null,
+      "value": null,
+      "citation_idx": 2
+    }
+  ],
+  "relevance": {
+    "target_match": 3,
+    "horizon_match": 2,
+    "covariates_match": 3,
+    "rationale": "Hourly electric load in MW (German national grid load, roughly 40 to 80 GW, against our two PJM zones). Day-ahead: 24 hourly values for day D from load known to the end of D-2, so leads of about 24 to 48 hours, against our 168 h issued on Mondays. Weather (temperature, radiation, cloud) enters as a known-future input from archived 48 h-ahead forecasts, which corresponds to our forecast regime; Chronos-2 and LightGBM get the same weather. The headline baseline is the operators' own forecast, which we do not have; our baseline is the temperature-only regression."
+  },
+  "checks": {
+    "pre_registered": "yes",
+    "training_overlap_risk": "low",
+    "independent_replication": "unknown",
+    "notes": "Central model: the equal-weight average of LightGBM and zero-shot Chronos-2 with weather covariates, the model of the headline claim. Its components, LightGBM and Chronos-2 alone, are the others. pre_registered: yes for the live test only. PREREGISTRATION.md and settings.json are dated and committed 25 Sep 2026, before the first live day; the public repository is re-derived from a private one, so the hashes differ, and the push log of the private repository was not seen. The 21-month backtest headline is not pre-registered, though every choice was fixed on a separate validation period. The live test is 64 days of autumn, under the spec's 90-day minimum. training_overlap_risk is about our run. The only pretrained component is Chronos-2, whose weights file was committed on 2025-10-30 (Hugging Face commit list, fetched), before our first scored week (2025-11-10). That makes the risk low, and models/pins.json pins 29ec376 with the same weights date. LightGBM is fitted per cutoff. independent_replication: unknown. One research call found no rerun of this ensemble. It named four other German-load repositories (batinkesc, john-zither, lucalaiolo, eirshad; snippets only, not fetched) that also beat the official German forecast by roughly 20 to 50% with other models and periods. That corroborates that the official forecast is beatable, not this result. One of them (john-zither) reports an earlier validation gain that vanished on live days. evidence_strength: moderate. The work is public with code, lockfile, leakage tests and long test windows, plus a pre-registered live test. It is not strong: the long windows were not pre-registered, the live window is under 90 days, and the official forecast's inputs are unknown (baseline_same_inputs unknown; the author argues the models use less recent load). The margin also depends on the benchmark: 30% raw, 22% and a non-significant 8% after bias correction. No intervals are given for MAPE, so ci90 is null throughout. The research answer said the live evaluation did not exist because it requested the wrong path (404). The file exists under project/reports/ and was fetched. Licence: Chronos-2 weights are Apache-2.0 (Hub tag). The repository showed no licence file at its root in the fetched listing, so its code may not be reused; we would write our own adapter in any case. Commits are co-authored by a Claude account. Not verified: EXPERIMENTS.md, FINETUNE.md, PROBABILISTIC.md, the leakage tests and the daily forecast manifests (not opened); GitHub's push-time activity log; the numbers against results.json; whether the official forecast archived on SMARD is the 10:00 D-1 version. The README says the Chronos-2 runs need a CUDA GPU; our adapter runs it on CPU. Budget used: 1 research task (standard), 0 searches, 8 pages fetched."
+  },
+  "evidence_strength": "moderate",
+  "license": "Apache-2.0",
+  "license_ok_for_commercial": true,
+  "runnable_class": "direct_adapter",
+  "label": "ACCEPT_STAGE3",
+  "label_reason": "Relevant and well sourced: hourly load, forecast weather as a known-future input, 21 months of backtests with public code, and a pre-registered 64-day live test that confirms the result. Its headline comparison, against the German TSOs' own day-ahead forecast, cannot be re-measured with a model in runnable_models: we hold no operator forecast for JC and DOM, and the ensemble is not a single runnable model, so testing the headline needs a new data source and a new protocol version.",
+  "implementation_hint": "Central model: equal-weight average of LightGBM and zero-shot amazon/chronos-2, both with weather covariates. Its parts already exist: chronos2_temperature (models/chronos2.py, direct_adapter, pinned 29ec376, weights dated 2025-10-30), chronos2_temperature_gap48 (load only to 48 h before the target, nearest to the study's D-2 rule) and lightgbm_temperature. The nearest transfer test is a secondary ensemble row: the mean of the chronos2_temperature and lightgbm_temperature per-window forecasts against the temperature-only regression, forecast regime, per zone. It needs no new model run, but it is a new row and must be labelled secondary, after the tag. The study's own secondary finding, zero-shot Chronos-2 with weather tying LightGBM with weather, can be read now from the ratio of those two existing rows. The headline (beating the operator forecast) would need an archived PJM day-ahead load forecast for JC and DOM as a new hashed raw source, plus a daily 24 h protocol version with a DEVIATIONS.md line. Differences to state: national aggregate against two zones; day-ahead against 168 h; temperature, radiation and cloud against temperature only; LightGBM with holiday-share and bridge-day features; Chronos-2 context 8192 h.",
+  "receipt": null,
+  "provenance": {
+    "run_id": "20261211T030108_judge_youcom_germany-load-lightgbm-chronos2_1757",
+    "session_id": "54571f10-1eda-4f74-b9a4-bb058a95e689",
+    "cli_version": "2.1.323 (Claude Code)"
+  }
+}

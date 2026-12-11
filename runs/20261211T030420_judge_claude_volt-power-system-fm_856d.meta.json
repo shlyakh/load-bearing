@@ -1,0 +1,114 @@
+{
+ "run_id": "20261211T030420_judge_claude_volt-power-system-fm_856d",
+ "skill": "judge",
+ "provider": "claude",
+ "args": [
+  "volt-power-system-fm"
+ ],
+ "note": "Weekly run. The candidate row is in candidates/merged/queue_2026-12-11.jsonl. Write the scorecard to scorecards/claude/volt-power-system-fm.json.",
+ "model_requested": "claude-opus-5-5",
+ "provider_tools_allowed": [
+  "WebSearch",
+  "WebFetch"
+ ],
+ "provider_tools_denied": [],
+ "mcp_server": null,
+ "mcp_servers": [],
+ "search_tools_present": [
+  "WebFetch",
+  "WebSearch"
+ ],
+ "git_commit": "7f45593-dirty",
+ "cli_version": "2.1.323 (Claude Code)",
+ "started_at": "2026-12-11T03:04:20+00:00",
+ "wall_seconds": 118.5,
+ "exit_code": 0,
+ "timed_out": false,
+ "session_id": "3e4d689a-5026-4d11-9558-f82e690b29c2",
+ "is_error": false,
+ "api_error_status": null,
+ "error_text": null,
+ "num_turns": 18,
+ "total_cost_usd": 0.6355325,
+ "usage": {
+  "input_tokens": 26,
+  "cache_creation_input_tokens": 39261,
+  "cache_read_input_tokens": 442410,
+  "output_tokens": 9880,
+  "output_tokens_details": {
+   "thinking_tokens": 727
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 39261,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 975,
+    "cache_read_input_tokens": 53398,
+    "cache_creation_input_tokens": 649,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 649
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 26,
+   "outputTokens": 9880,
+   "cacheReadInputTokens": 442410,
+   "cacheCreationInputTokens": 39261,
+   "webSearchRequests": 0,
+   "costUSD": 0.6002739999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 727,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 39261,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-haiku-5-5": {
+   "inputTokens": 103295,
+   "outputTokens": 9858,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 2,
+   "costUSD": 0.0352585,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 6222,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Bash": 8,
+  "ToolSearch": 1,
+  "WebFetch": 3,
+  "WebSearch": 2,
+  "Read": 1,
+  "Write": 1,
+  "Edit": 1
+ },
+ "failure": null,
+ "scorecards_stamped": [
+  "scorecards/claude/volt-power-system-fm.json"
+ ]
+}

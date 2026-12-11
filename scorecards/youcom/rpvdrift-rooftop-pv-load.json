@@ -1,0 +1,112 @@
+{
+  "candidate_id": "rpvdrift-rooftop-pv-load",
+  "title": "RPVDrift: data and code for day-ahead load forecasting under rooftop PV growth",
+  "spec_version": "spec-v1",
+  "discovered_via": {
+    "url": "https://zenodo.org/records/24631435",
+    "provider": "claude",
+    "retrieved_at": "2026-12-11T03:09:11Z"
+  },
+  "candidate_type": "practitioner_backtest",
+  "primary_sources": [
+    {
+      "url": "https://zenodo.org/records/24631840",
+      "kind": "zenodo",
+      "paraphrase": "Zenodo record v2 (28 Nov 2026, one author, CC BY 4.0): half-hourly demand, monthly rooftop PV capacity, ERA5 point weather, archived Open-Meteo day-ahead point forecasts, PV estimates, and Python scripts for Chronos-2, LightGBM, zero-shot and neural models and evaluation. No description, results tables or linked paper.",
+      "evidence_id": "49274ef93b07"
+    },
+    {
+      "url": "https://zenodo.org/records/24631435",
+      "kind": "zenodo",
+      "paraphrase": "Version v1 of the same record, same day and same data files; five scripts differ in v2. Also no description, results or paper.",
+      "evidence_id": "ec9d4ab6bdaa"
+    },
+    {
+      "url": "https://zenodo.org/records/24631840/files/common.py?download=1",
+      "kind": "zenodo",
+      "paraphrase": "Shared setup: NEM regions SA1, VIC1, QLD1, NSW1 plus GB (WA external); 48 half-hour steps (24 h) from midnight origins; test years 2019, 2022, 2025, 2026; MAE normalised by 2018 mean demand, split into daytime and night bands; day-ahead weather from Open-Meteo previous-day runs.",
+      "evidence_id": "a43678ceab96"
+    },
+    {
+      "url": "https://zenodo.org/records/24631840/files/chronos2_forecast.py?download=1",
+      "kind": "zenodo",
+      "paraphrase": "Chronos-2 run on CPU without a pinned revision, with no weather, one point, or several points (GHI, cloud, temperature, GHI x PV capacity). Future covariates are ERA5 actuals except in the day-ahead-forecast mode, which uses archived forecasts and covers 2025 and 2026 only.",
+      "evidence_id": "f1eab63ff692"
+    },
+    {
+      "url": "https://zenodo.org/records/24631840/files/lightgbm_forecast.py?download=1",
+      "kind": "zenodo",
+      "paraphrase": "LightGBM with calendar, 1/2/7-day lags, previous-day mean, PV capacity and ERA5 weather, trained on the preceding year. It has no archived-forecast weather mode.",
+      "evidence_id": "4e2682bf74eb"
+    },
+    {
+      "url": "https://zenodo.org/records/24631840/files/foundation_zeroshot.py?download=1",
+      "kind": "zenodo",
+      "paraphrase": "Univariate zero-shot Chronos-Bolt small, TimesFM 2.5 200M and TiRex on demand history only, 24 h ahead, same test years.",
+      "evidence_id": "b82f1d17e2f0"
+    },
+    {
+      "url": "https://huggingface.co/api/models/amazon/chronos-2",
+      "kind": "hf_card",
+      "paraphrase": "Hub metadata of the central model: licence apache-2.0, about 120M parameters, created 30 Oct 2025, head revision 29ec376.",
+      "evidence_id": "d33d62d68de3"
+    },
+    {
+      "url": "https://huggingface.co/api/models/amazon/chronos-2/commits/main",
+      "kind": "hf_card",
+      "paraphrase": "Commit list: weights and config added in 95a9710 on 30 Oct 2025; later commits are README, tag and deployment-guide edits by their titles.",
+      "evidence_id": "d67e199eeeac"
+    }
+  ],
+  "claims": [
+    {
+      "text": "The package compares Chronos-2 (with and without weather covariates), LightGBM and univariate zero-shot models (Chronos-Bolt, TimesFM 2.5, TiRex) on day-ahead half-hourly demand in four Australian NEM regions and GB, over the test years 2019, 2022, 2025 and 2026. It reports no results: no numbers appear in the record, only code that would produce them.",
+      "metric": "nMAE (MAE / 2018 mean demand), daytime and night bands",
+      "value": null,
+      "dataset": "NEM SA1, VIC1, QLD1, NSW1 and GB half-hourly demand",
+      "horizon": "day-ahead, 48 half-hours from midnight",
+      "baseline": "LightGBM with lags, calendar, PV capacity and ERA5 weather",
+      "baseline_same_inputs": "partly",
+      "test_window_days": 365,
+      "citation_idx": 2,
+      "ci90": null
+    },
+    {
+      "text": "Archived day-ahead weather forecasts are used only by Chronos-2, and only for 2025 and 2026. All LightGBM runs and the other Chronos-2 weather runs use ERA5 actuals as future weather. So the forecast-weather regime has no LightGBM counterpart.",
+      "metric": null,
+      "value": null,
+      "dataset": null,
+      "horizon": "day-ahead",
+      "baseline": null,
+      "baseline_same_inputs": "no",
+      "test_window_days": null,
+      "citation_idx": 3,
+      "ci90": null
+    }
+  ],
+  "relevance": {
+    "target_match": 3,
+    "horizon_match": 2,
+    "covariates_match": 3,
+    "rationale": "Target: regional electric demand in MW, half-hourly rather than hourly, in Australian NEM regions and GB with heavy rooftop PV, against our PJM JC and DOM. Horizon: 24 h from midnight, against our 168 h from Monday 00:00. Inputs: weather (GHI, cloud, temperature at several points, plus GHI times rooftop capacity) as a known-future input, with ERA5 actuals and, for Chronos-2 in 2025-26 only, archived day-ahead forecasts. That mirrors our oracle and forecast regimes, but the solar inputs go beyond our temperature-only set. No headline comparison is stated, so the match is in design only."
+  },
+  "checks": {
+    "pre_registered": "no",
+    "training_overlap_risk": "low",
+    "independent_replication": "unknown",
+    "notes": "Central model: Chronos-2. It is named first in the record and is the only model run with both weather regimes. LightGBM, Chronos-Bolt small, TimesFM 2.5 and TiRex are the others; the record lists neural_forecast.py, which was not opened. pre_registered: no. The record has no plan or dated hypotheses, and v1 and v2 appeared the same day with changed evaluation code. training_overlap_risk is about our run: the Chronos-2 weights file was committed on 2025-10-30 (95a9710, Hub commit list), before our first scored week (2025-11-10). The RPVDrift scripts load amazon/chronos-2 without a revision. That matters for their own 2025-26 test years (the weights predate the 2026 test year but sit inside 2025), not for ours. independent_replication: unknown. One research call (standard) and one search found no paper, preprint, repository or rerun; the research answer names only contextual work, not checked further (arXiv 2602.05390 on Chronos-2 with weather in Australia ACT; an AEMO-data GitHub study). evidence_strength: weak. The test windows are full years (at least 90 days), and data and code are public, but the record states no result at all: no numbers, tables or paper. The one cross-regime comparison is not like-for-like (LightGBM never sees forecast weather). The candidate row's 'operational baseline' is not a forecasting model in the fetched code: operational.py computes interval widths, tail errors and avoided-error energy against PV penetration. It reads a penetration table that is not in the record. Licence: Chronos-2 weights apache-2.0 (Hub tag); the record itself is CC BY 4.0, so its data could be reused with attribution. We would not need to, since we run our own adapter. Not verified: mechanism.py, swing_rule.py, rule_tests.py, neural_forecast.py and external_wa.py (not opened); the data files (not downloaded); whether 'previous_day1' Open-Meteo values match an issue time before midnight; whether a paper is under review. Budget used: 1 research task (standard), 1 search, 10 pages fetched."
+  },
+  "evidence_strength": "weak",
+  "license": "Apache-2.0",
+  "license_ok_for_commercial": true,
+  "runnable_class": "direct_adapter",
+  "label": "PARTIAL",
+  "label_reason": "On target and well sourced as a design: a public Zenodo package runs Chronos-2 and LightGBM on half-hourly demand with reanalysis and archived day-ahead weather, close to our two regimes. But it reports no result to transfer, and the archived-forecast comparison has no LightGBM counterpart, so there is no headline claim to re-measure. Chronos-2 itself is already on our leaderboard.",
+  "implementation_hint": "Nothing new to run: the central model, amazon/chronos-2, already has models/chronos2.py (direct_adapter, temperature) at the pinned revision. If the author publishes results, the testable claim would be Chronos-2 with forecast weather vs. a lag regression with the same weather, which our primary comparison already measures. A solar/PV covariate is outside spec (temperature only). The others: TimesFM 2.5 via models_ff/run_ff.py (ff_univariate); Chronos-Bolt and TiRex via FoundationForecast wrappers (univariate).",
+  "receipt": null,
+  "provenance": {
+    "run_id": "20261211T030726_judge_youcom_rpvdrift-rooftop-pv-load_5702",
+    "session_id": "55838305-bbf1-4a80-bf8f-954b04b460d9",
+    "cli_version": "2.1.323 (Claude Code)"
+  }
+}
