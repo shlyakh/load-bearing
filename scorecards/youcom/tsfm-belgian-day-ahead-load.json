@@ -200,7 +200,53 @@
  "label": "ACCEPT_RUN",
  "label_reason": "Relevant (system electric load, day-ahead, forecast temperature as a known-future input) with a public repository as primary source, and its headline model, zero-shot Chronos-2 with temperature, is in runnable_models and is the model of our own primary comparison, so the result can be re-measured now. What transfers is limited: the study's reference is the operator's forecast and the claim is parity within the interval, while ours is a week-ahead ratio against the temperature-only regression; the evidence is moderate (a full year, reproducible, but settings chosen on the test year and no replication).",
  "implementation_hint": "Central model amazon/chronos-2 (direct_adapter, models/chronos2.py, temperature: true; the study pins revision 29ec3766 with weights dated 2025-10-30, so all 52 scored weeks start after the weights). This is the chronos2_temperature entry of the primary comparison in protocol.yaml, so the receipt should be read from that leaderboard row against the temperature-only regression, per zone, in the forecast regime (the study used forecast temperature), with oracle reported separately; check that the row exists at the current protocol version before any new run. Differences to state: 168 h from Monday 00:00 against next-day from 18:00; two PJM zones, hourly, against national Belgian load at 15 minutes; temperature only against temperature plus day of week, hour and a holiday flag; our context length against 60 days chosen on the test year; and no operator forecast as reference on our side, so the study's parity-with-the-operator statement itself cannot be re-measured, only whether Chronos-2 with temperature beats a simple temperature baseline. The study's covariate effect (about -0.2 pp) would need a Chronos-2 load-only row from the same checkpoint for comparison; if one is not on the leaderboard it is a secondary row under a new protocol version with a DEVIATIONS.md line, gate origins first. Its holiday finding suggests reporting holiday weeks apart, with their count. Other models in the study: mistralai/Timestral-209M is ff_native_exog (models_ff/run_ff.py) but its weights fall inside our scored window (3 of 52 weeks after 15 Oct 2026 by the date the source gives), so any row carries that label; t0-gamma and the smaller Timestral sizes are FoundationForecast wrappers not run today.",
- "receipt": null,
+ "receipt": {
+  "claimed": "Zero-shot Chronos-2 with calendar and temperature is level with Elia's day-ahead forecast on Belgian load (WAPE 2.96% vs 3.04%)",
+  "measured": [
+   {
+    "zone": "DOM",
+    "regime": "forecast",
+    "error_ratio": 0.73,
+    "ci90": [
+     0.665,
+     0.805
+    ]
+   },
+   {
+    "zone": "JC",
+    "regime": "forecast",
+    "error_ratio": 0.817,
+    "ci90": [
+     0.686,
+     0.96
+    ]
+   },
+   {
+    "zone": "DOM",
+    "regime": "oracle",
+    "error_ratio": 0.663,
+    "ci90": [
+     0.579,
+     0.759
+    ]
+   },
+   {
+    "zone": "JC",
+    "regime": "oracle",
+    "error_ratio": 0.698,
+    "ci90": [
+     0.589,
+     0.824
+    ]
+   }
+  ],
+  "horizon_mismatch": "Study: Belgian load, day-ahead, 60 days of context, calendar covariates, baseline is the operator's forecast. Ours: PJM DOM and JC, 168 h, 2,048 h context, temperature only, baseline the temperature-only regression",
+  "n_windows": 48,
+  "n_windows_after_weights": 48,
+  "verdict": "partially",
+  "model": "chronos2_temperature",
+  "protocol_version": "protocol-v1"
+ },
  "provenance": {
   "run_id": "20261203T224549_judge_youcom_tsfm-belgian-day-ahead-load_dcd5",
   "session_id": "ce6650f0-8c38-4865-8126-cec70603793c",

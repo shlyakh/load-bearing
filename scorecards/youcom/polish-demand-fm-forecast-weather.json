@@ -1,208 +1,254 @@
 {
-  "candidate_id": "polish-demand-fm-forecast-weather",
-  "title": "Foundation models for Polish power demand and Baltic offshore wind",
-  "spec_version": "spec-v1",
-  "discovered_via": {
-    "url": "https://github.com/kacperwarp/foundation-models-energy-forecasting",
-    "provider": "claude",
-    "retrieved_at": "2026-12-10T23:38:15Z"
+ "candidate_id": "polish-demand-fm-forecast-weather",
+ "title": "Foundation models for Polish power demand and Baltic offshore wind",
+ "spec_version": "spec-v1",
+ "discovered_via": {
+  "url": "https://github.com/kacperwarp/foundation-models-energy-forecasting",
+  "provider": "claude",
+  "retrieved_at": "2026-12-10T23:38:15Z"
+ },
+ "candidate_type": "practitioner_backtest",
+ "primary_sources": [
+  {
+   "url": "https://github.com/kacperwarp/foundation-models-energy-forecasting",
+   "kind": "github",
+   "paraphrase": "Thesis repository README, marked work in progress. Polish national demand, hourly, 24 h ahead from midnight, 84 test days: Timestral with a day-off flag and day-old weather forecasts has MAE 333 MW, Chronos-2 with the same 342, the operator PSE 360. Started at PSE's earlier issue time the models reach about 410 MW and PSE stays best. Also history-length, long-horizon and offshore wind results.",
+   "evidence_id": "c6cc7b7548e5"
   },
-  "candidate_type": "practitioner_backtest",
-  "primary_sources": [
-    {
-      "url": "https://github.com/kacperwarp/foundation-models-energy-forecasting",
-      "kind": "github",
-      "paraphrase": "Thesis repository README, marked work in progress. Polish national demand, hourly, 24 h ahead from midnight, 84 test days: Timestral with a day-off flag and day-old weather forecasts has MAE 333 MW, Chronos-2 with the same 342, the operator PSE 360. Started at PSE's earlier issue time the models reach about 410 MW and PSE stays best. Also history-length, long-horizon and offshore wind results.",
-      "evidence_id": "c6cc7b7548e5"
-    },
-    {
-      "url": "https://github.com/kacperwarp/foundation-models-energy-forecasting/commits/main",
-      "kind": "github",
-      "paraphrase": "Commit history: a single commit on 9 Dec 2026 (02d41cc) that adds code, notebooks, data scripts and results together. No plan or protocol was committed before the results; no tags, releases or forks.",
-      "evidence_id": "516c962b8cd2"
-    },
-    {
-      "url": "https://github.com/kacperwarp/foundation-models-energy-forecasting/blob/main/src/models/fm_models.py",
-      "kind": "github",
-      "paraphrase": "Model wrapper code: Timestral is the 209M weights on CPU through the timestral package at library defaults, with future-known variables passed as known covariates over context plus horizon; Chronos-2 and TimesFM 3.0 get the same dictionary of past and future covariates. No weights revision is passed for any model.",
-      "evidence_id": "0706ccb7084b"
-    },
-    {
-      "url": "https://github.com/kacperwarp/foundation-models-energy-forecasting/blob/main/requirements-models.txt",
-      "kind": "github",
-      "paraphrase": "Pinned model environment: chronos-forecasting 2.3.2, timesfm 3.0.2, uni2ts 2.0.0, torch 2.4.1 and the timestral package at GitHub commit a534bdb. Package versions are exact; weights revisions are not recorded.",
-      "evidence_id": "4aeedb3491c2"
-    },
-    {
-      "url": "https://github.com/kacperwarp/foundation-models-energy-forecasting/blob/main/data/SOURCES.md",
-      "kind": "github",
-      "paraphrase": "Data sources: demand and PSE's day-ahead forecast from the PSE reports API, weather from Open-Meteo, each through a fetch script. Only the Danish wind file is stored; demand, weather and cached forecasts are not, so the demand table can be rebuilt only by downloading again and rerunning the notebooks.",
-      "evidence_id": "06cb25a91135"
-    },
-    {
-      "url": "https://github.com/kacperwarp/foundation-models-energy-forecasting/blob/main/src/data/fetch_weather.py",
-      "kind": "github",
-      "paraphrase": "Weather script: reanalysis plus archived ECMWF IFS 0.25 runs from Open-Meteo's Previous Runs API at leads of 1 and 2 days, for 6 cities and 5 variables (temperature, cloud cover, radiation, wind speed, precipitation) and their mean over cities. Each hour carries the run made 24 or 48 h before it.",
-      "evidence_id": "daa7cfe43e3c"
-    },
-    {
-      "url": "https://huggingface.co/api/models/mistralai/Timestral-209M/commits/main",
-      "kind": "hf_card",
-      "paraphrase": "Commit list of the central model's weights repository: one squashed commit carrying the weights on 2026-10-15 at 15:22:40 UTC (7394bc1) and a README update eleven minutes later (9874d25, the head). No per-file dates.",
-      "evidence_id": "751d6ef806aa"
-    },
-    {
-      "url": "https://huggingface.co/mistralai/Timestral-209M/blob/main/LICENSE",
-      "kind": "hf_card",
-      "paraphrase": "Licence of the weights: an MIT-style grant with attribution that gives no rights to a user whose company or employer had more than 20 million dollars of global consolidated revenue in the preceding month, derivatives included.",
-      "evidence_id": "f058abe00b04"
-    }
-  ],
-  "claims": [
-    {
-      "text": "Day-ahead, issued at midnight: Timestral 209M with a day-off flag and weather forecasts issued 24 h earlier has the lowest MAE in the table, 333 MW, against 360 MW for the operator PSE's own forecast (a ratio of 0.925). PSE's forecast is said to be issued about 15 h earlier, so the two do not have the same information.",
-      "metric": "MAE (MW)",
-      "value": 333,
-      "dataset": "Polish national demand (KSE), hourly, PSE API, 25 Aug to 17 Nov 2026",
-      "horizon": "24 hours, issued at midnight",
-      "baseline": "PSE operator day-ahead forecast, 360 MW",
-      "baseline_same_inputs": "no",
-      "test_window_days": 84,
-      "citation_idx": 0,
-      "ci90": null
-    },
-    {
-      "text": "Same run, as MAPE: Timestral with calendar and weather forecast 1.78% against 1.97% for PSE.",
-      "metric": "MAPE (%)",
-      "value": 1.78,
-      "dataset": "Polish national demand (KSE), hourly, PSE API, 25 Aug to 17 Nov 2026",
-      "horizon": "24 hours, issued at midnight",
-      "baseline": "PSE operator day-ahead forecast, 1.97%",
-      "baseline_same_inputs": "no",
-      "test_window_days": 84,
-      "citation_idx": 0,
-      "ci90": null
-    },
-    {
-      "text": "Same run: Chronos-2 with the same calendar and weather forecast has MAE 342 MW (MAPE 1.83%), also below PSE and 9 MW behind Timestral. No interval or test is given for the 9 MW difference.",
-      "metric": "MAE (MW)",
-      "value": 342,
-      "dataset": "Polish national demand (KSE), hourly, PSE API, 25 Aug to 17 Nov 2026",
-      "horizon": "24 hours, issued at midnight",
-      "baseline": "Timestral with the same covariates, 333 MW",
-      "baseline_same_inputs": "yes",
-      "test_window_days": 84,
-      "citation_idx": 0,
-      "ci90": null
-    },
-    {
-      "text": "Issued at PSE's time (about 09:00 the day before) the foundation models' MAE rises to about 410 MW and PSE's forecast (360 MW) stays best: without fine-tuning the models do not beat the operator on equal information. The README gives one rounded figure and does not say which models or covariates it covers.",
-      "metric": "MAE (MW)",
-      "value": 410,
-      "dataset": "Polish national demand (KSE), hourly, PSE API, 25 Aug to 17 Nov 2026",
-      "horizon": "day D, issued about 09:00 on D-1 (39 hours to the end of the day)",
-      "baseline": "PSE operator day-ahead forecast, 360 MW",
-      "baseline_same_inputs": "partly",
-      "test_window_days": 84,
-      "citation_idx": 0,
-      "ci90": null
-    },
-    {
-      "text": "Covariates give the largest gain: Timestral on history only has MAE 389 MW (MAPE 2.06%), so the calendar flag and weather forecast take 56 MW off; across models the gain is 36 to 76 MW.",
-      "metric": "MAE (MW)",
-      "value": 389,
-      "dataset": "Polish national demand (KSE), hourly, PSE API, 25 Aug to 17 Nov 2026",
-      "horizon": "24 hours, issued at midnight",
-      "baseline": "the same model with calendar and weather forecast, 333 MW",
-      "baseline_same_inputs": "partly",
-      "test_window_days": 84,
-      "citation_idx": 0,
-      "ci90": null
-    },
-    {
-      "text": "On history only, Chronos-2, TimesFM 3.0 and MOIRAI-2 (418 to 423 MW) are level with the classical MSTL plus ETS model at 425 MW; TTM r3 is at 438 MW.",
-      "metric": "MAE (MW)",
-      "value": 425,
-      "dataset": "Polish national demand (KSE), hourly, PSE API, 25 Aug to 17 Nov 2026",
-      "horizon": "24 hours, issued at midnight",
-      "baseline": "Chronos-2, TimesFM 3.0 and MOIRAI-2 on history only, 418 to 423 MW",
-      "baseline_same_inputs": "yes",
-      "test_window_days": 84,
-      "citation_idx": 0,
-      "ci90": null
-    },
-    {
-      "text": "The weekly seasonal naive (same hour a week earlier) has MAE 636 MW (MAPE 3.40%), so Timestral with covariates is at 0.52 of it and PSE at 0.57.",
-      "metric": "MAE (MW)",
-      "value": 636,
-      "dataset": "Polish national demand (KSE), hourly, PSE API, 25 Aug to 17 Nov 2026",
-      "horizon": "24 hours, issued at midnight",
-      "baseline": "Timestral with calendar and weather forecast, 333 MW",
-      "baseline_same_inputs": "no",
-      "test_window_days": 84,
-      "citation_idx": 0,
-      "ci90": null
-    },
-    {
-      "text": "Trained baseline: LightGBM with the same inputs (lags, calendar, weather forecast) needs about a year of training data to catch up with Chronos-2 with covariates, while the foundation models reach their best accuracy with 4 to 8 weeks of history. The README gives no MAE for LightGBM on demand.",
-      "metric": null,
-      "value": null,
-      "dataset": "Polish national demand (KSE), hourly, PSE API",
-      "horizon": "24 hours, issued at midnight",
-      "baseline": "LightGBM with the same inputs, by amount of history",
-      "baseline_same_inputs": "yes",
-      "test_window_days": null,
-      "citation_idx": 0,
-      "ci90": null
-    },
-    {
-      "text": "Longer horizon, a different target: for daily mean demand 7, 30 and 90 days ahead, Timestral with the calendar and a temperature climate normal is best, at MAPE 3.1 to 3.8%. Daily means, a climate normal in place of a weather forecast, and no window length stated.",
-      "metric": "MAPE (%)",
-      "value": null,
-      "dataset": "Polish national demand (KSE), daily mean",
-      "horizon": "7, 30 and 90 days",
-      "baseline": null,
-      "baseline_same_inputs": "unknown",
-      "test_window_days": null,
-      "citation_idx": 0,
-      "ci90": null
-    },
-    {
-      "text": "Wind extension, off our target: for the Kriegers Flak offshore farm 24 h ahead over 96 days, Timestral with the wind forecast has nMAE 9.8% of capacity against 11.9% for LightGBM trained on 12 months (8.3% against 10.5% at Rodsand 2). The author calls it preliminary: one autumn, two farms.",
-      "metric": "nMAE (% of installed capacity)",
-      "value": 9.8,
-      "dataset": "Kriegers Flak offshore wind farm, hourly, ENTSO-E, September to December 2026",
-      "horizon": "24 hours, issued at midnight",
-      "baseline": "LightGBM trained on 12 months with the same wind forecast, 11.9%",
-      "baseline_same_inputs": "yes",
-      "test_window_days": 96,
-      "citation_idx": 0,
-      "ci90": null
-    }
-  ],
-  "relevance": {
-    "target_match": 3,
-    "horizon_match": 2,
-    "covariates_match": 3,
-    "rationale": "The main task is hourly electric load: one national series (Poland) where ours is two PJM zones, so target is 3; the wind extension is off target and is not scored. The demand forecasts are day-ahead, 24 hours from midnight, so horizon is 2; the only longer result is daily mean demand at 7, 30 and 90 days with a climate normal, which is neither hourly nor our week of hours. Weather enters as a known-future input and is the archived forecast issued a day earlier, never observations, given identically to every model that takes covariates, so covariates is 3 and the design corresponds to our forecast regime (there is no oracle run). The set is wider than ours: five weather variables over six cities plus a day-off flag, where our regimes give temperature only. Its comparison is against the system operator's forecast and a LightGBM with the same inputs, not against a small temperature regression."
+  {
+   "url": "https://github.com/kacperwarp/foundation-models-energy-forecasting/commits/main",
+   "kind": "github",
+   "paraphrase": "Commit history: a single commit on 9 Dec 2026 (02d41cc) that adds code, notebooks, data scripts and results together. No plan or protocol was committed before the results; no tags, releases or forks.",
+   "evidence_id": "516c962b8cd2"
   },
-  "checks": {
-    "pre_registered": "no",
-    "training_overlap_risk": "high",
-    "independent_replication": "unknown",
-    "notes": "Central model: Timestral 209M with calendar and weather forecast, the model in the headline claim (lowest MAE); runnable_class, licence and overlap risk refer to it. The wrapper code loads mistralai/Timestral-209M (ledger 0706ccb7084b). pre_registered: no. The repository has one commit, 9 Dec 2026, with code and results together and no earlier plan (ledger 516c962b8cd2); the README calls the thesis work in progress. Context length was chosen on a validation period before the test, which is sound practice but is not a registration. training_overlap_risk is about our run and follows the date rule: the weights commit is 2026-10-15 15:22:40 UTC (one squashed commit, no per-file dates; it matches models/pins.json), and 3 of our 52 scored Mondays start after it (19 Oct, 26 Oct, 2 Nov 2026), fewer than half, so high. Separately, about the study's own test: its window (25 Aug to 17 Nov 2026) starts 51 days before Timestral's weights were published, so for about 60% of the test days the data predates the release and a training overlap cannot be excluded; Chronos-2's weights (October 2025 in our pins) predate the whole window, so its 342 MW is the cleaner of the two numbers. The study records no weights revisions. independent_replication: unknown. One research task and one search found no rerun, fork write-up or critique, and no other comparison of these models with PSE's forecast (ledger f7a86c0215f7, f5fc018ca294); the repository was one day old. evidence_strength: weak, by the spec's rule. The test window is 84 days, under the 90-day minimum; the demand data, cached forecasts and results are not in the repository, so the table can be rebuilt only by downloading from the PSE and Open-Meteo APIs and rerunning notebooks (code and pinned packages are public, which would otherwise make it moderate); one series, no intervals or tests on any difference, not pre-registered, not replicated. baseline_same_inputs: 'no' against PSE, whose inputs are unknown and whose issue time is about 15 h earlier in the headline table; 'partly' for the 09:00 D-1 comparison, where issue time is matched but PSE's inputs remain unknown; 'yes' between Timestral and Chronos-2, which get the same covariates; 'partly' for a model against itself without covariates. The headline is the author's own two-sided statement: 333 against 360 MW holds only with the later issue time, and the README itself says PSE stays best at equal issue time. That second half is one rounded figure (about 410 MW) with no per-model breakdown. Lookahead in the study: for a midnight issue, a value from the run made 24 h before each target hour was issued at or before the origin, so the headline run is consistent with no lookahead as described. For the 09:00 D-1 issue the 1-day lead would include runs made after the issue time for most target hours; the script also fetches a 2-day lead, but which one that run used is not known. Not verified: notebook 02, which holds the demand table (the fetch returned an unrendered page, ledger f067686a71e2), so every number is from the README; notebooks 03 and 05; that the code reproduces the numbers (nothing was run); PSE's 09:00 D-1 publication time (the research task could not confirm it from PSE pages; the README is the only source); whether the forecast field in PSE's API is the version that was available before delivery or a later one (raised by a third-party page the research task cited, not checked; PSE endpoint map is snippet only, ledger 95c34c862f4b); which Timestral revision, since the study pins the package commit a534bdb but not the weights; why no TimesFM 3.0 row with covariates appears in the demand table although the model is listed as taking them (the 36 MW end of the covariate gain may be its row); the README's publication date beyond the single commit date. The research answer's statement that the Timestral card confirms known-future covariates and a 1,024-step horizon was not checked here (card not fetched) and is not used. The repository shows no licence file, so its code is read for facts only and nothing is copied (CLAUDE.md rule 9). Registry: gh:kacperwarp/foundation-models-energy-forecasting; the earlier pl-forecast-bench (zenodo:23819140) is a different work on the same system and was not used as evidence. Budget used: one research task at the standard tier, one search, nine pages fetched in four calls, one of them a failed fetch."
+  {
+   "url": "https://github.com/kacperwarp/foundation-models-energy-forecasting/blob/main/src/models/fm_models.py",
+   "kind": "github",
+   "paraphrase": "Model wrapper code: Timestral is the 209M weights on CPU through the timestral package at library defaults, with future-known variables passed as known covariates over context plus horizon; Chronos-2 and TimesFM 3.0 get the same dictionary of past and future covariates. No weights revision is passed for any model.",
+   "evidence_id": "0706ccb7084b"
   },
-  "evidence_strength": "weak",
-  "license": "Modified MIT (weights; no rights for companies above $20M monthly revenue); the study's own repository states no licence",
-  "license_ok_for_commercial": null,
-  "runnable_class": "ff_native_exog",
-  "label": "ACCEPT_RUN",
-  "label_reason": "On target (hourly grid load, archived weather forecasts given identically to every model as known-future inputs, which is our forecast regime) with the author's repository as primary source, and its central model, Timestral 209M with weather, is in runnable_models, as is Chronos-2, so the part of the headline that does not need an operator forecast can be re-measured against the temperature-only regression now. The evidence is weak by the spec's rule (84 test days, one series, no intervals, demand data and results not stored, one commit a day old, not replicated), the study is day-ahead where we are week-ahead, and its comparison with PSE has no counterpart in our protocol, so a run tests whether the ordering and the covariate gain transfer, not the PSE result.",
-  "implementation_hint": "Central model mistralai/Timestral-209M with temperature through models_ff/run_ff.py (ff_native_exog), against the temperature-only regression, per zone; models/pins.json has it at revision 9874d25 with weights dated 2026-10-15 15:22:40 UTC, so only 3 of 52 scored weeks start after the weights and the row must say so. If the Timestral rows are already on the leaderboard, read the receipt from them rather than running again. The forecast regime is the like-for-like one, since the study used only archived forecasts and has no oracle run; report oracle separately as always. Second model of the headline: amazon/chronos-2 with temperature through models/chronos2.py (direct_adapter), which is the protocol's primary comparison and already scored; the study's ordering (Timestral ahead of Chronos-2 by about 3% of MAE, both with covariates) can be read from the two existing rows, labelled secondary. The covariate gain (Timestral with weather at 0.86 of its history-only error) can be read from the Timestral rows with and without temperature if the univariate row exists. What does not carry over: the study is day-ahead from midnight on one national series, ours is 168 h ahead on two zones; it gives a day-off flag and five weather variables over six cities at a fixed 24 h lead, ours gives temperature only, lead-matched over the week; do not add calendar or extra weather inputs without a new protocol version and a DEVIATIONS.md line (rule 3 would require them for every model). The comparison with the operator's forecast cannot be re-measured: the protocol has no PJM operator forecast, and adding one would raise the same issue-time question the study found decisive. The issue-time finding is the part worth carrying into the receipt text: the candidate's advantage exists only against a forecast made 15 h earlier. Other models in the study, secondary: google/timesfm-3.0-pytorch with temperature through FoundationForecast (ff_native_exog per the spec's wrapper list); MOIRAI-2 and TTM r3 univariate. The study ran Timestral at library defaults on CPU with 2,048 h of context, package commit a534bdb. Its repository has no licence: write our own code, copy nothing. Flag the row for the weights licence's revenue threshold.",
-  "receipt": null,
-  "provenance": {
-    "run_id": "20261210T233601_judge_youcom_polish-demand-fm-forecast-weather_a91e",
-    "session_id": "0153c80e-e995-4495-9c9d-da8cac8dfc70",
-    "cli_version": "2.1.323 (Claude Code)"
+  {
+   "url": "https://github.com/kacperwarp/foundation-models-energy-forecasting/blob/main/requirements-models.txt",
+   "kind": "github",
+   "paraphrase": "Pinned model environment: chronos-forecasting 2.3.2, timesfm 3.0.2, uni2ts 2.0.0, torch 2.4.1 and the timestral package at GitHub commit a534bdb. Package versions are exact; weights revisions are not recorded.",
+   "evidence_id": "4aeedb3491c2"
+  },
+  {
+   "url": "https://github.com/kacperwarp/foundation-models-energy-forecasting/blob/main/data/SOURCES.md",
+   "kind": "github",
+   "paraphrase": "Data sources: demand and PSE's day-ahead forecast from the PSE reports API, weather from Open-Meteo, each through a fetch script. Only the Danish wind file is stored; demand, weather and cached forecasts are not, so the demand table can be rebuilt only by downloading again and rerunning the notebooks.",
+   "evidence_id": "06cb25a91135"
+  },
+  {
+   "url": "https://github.com/kacperwarp/foundation-models-energy-forecasting/blob/main/src/data/fetch_weather.py",
+   "kind": "github",
+   "paraphrase": "Weather script: reanalysis plus archived ECMWF IFS 0.25 runs from Open-Meteo's Previous Runs API at leads of 1 and 2 days, for 6 cities and 5 variables (temperature, cloud cover, radiation, wind speed, precipitation) and their mean over cities. Each hour carries the run made 24 or 48 h before it.",
+   "evidence_id": "daa7cfe43e3c"
+  },
+  {
+   "url": "https://huggingface.co/api/models/mistralai/Timestral-209M/commits/main",
+   "kind": "hf_card",
+   "paraphrase": "Commit list of the central model's weights repository: one squashed commit carrying the weights on 2026-10-15 at 15:22:40 UTC (7394bc1) and a README update eleven minutes later (9874d25, the head). No per-file dates.",
+   "evidence_id": "751d6ef806aa"
+  },
+  {
+   "url": "https://huggingface.co/mistralai/Timestral-209M/blob/main/LICENSE",
+   "kind": "hf_card",
+   "paraphrase": "Licence of the weights: an MIT-style grant with attribution that gives no rights to a user whose company or employer had more than 20 million dollars of global consolidated revenue in the preceding month, derivatives included.",
+   "evidence_id": "f058abe00b04"
   }
+ ],
+ "claims": [
+  {
+   "text": "Day-ahead, issued at midnight: Timestral 209M with a day-off flag and weather forecasts issued 24 h earlier has the lowest MAE in the table, 333 MW, against 360 MW for the operator PSE's own forecast (a ratio of 0.925). PSE's forecast is said to be issued about 15 h earlier, so the two do not have the same information.",
+   "metric": "MAE (MW)",
+   "value": 333,
+   "dataset": "Polish national demand (KSE), hourly, PSE API, 25 Aug to 17 Nov 2026",
+   "horizon": "24 hours, issued at midnight",
+   "baseline": "PSE operator day-ahead forecast, 360 MW",
+   "baseline_same_inputs": "no",
+   "test_window_days": 84,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "Same run, as MAPE: Timestral with calendar and weather forecast 1.78% against 1.97% for PSE.",
+   "metric": "MAPE (%)",
+   "value": 1.78,
+   "dataset": "Polish national demand (KSE), hourly, PSE API, 25 Aug to 17 Nov 2026",
+   "horizon": "24 hours, issued at midnight",
+   "baseline": "PSE operator day-ahead forecast, 1.97%",
+   "baseline_same_inputs": "no",
+   "test_window_days": 84,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "Same run: Chronos-2 with the same calendar and weather forecast has MAE 342 MW (MAPE 1.83%), also below PSE and 9 MW behind Timestral. No interval or test is given for the 9 MW difference.",
+   "metric": "MAE (MW)",
+   "value": 342,
+   "dataset": "Polish national demand (KSE), hourly, PSE API, 25 Aug to 17 Nov 2026",
+   "horizon": "24 hours, issued at midnight",
+   "baseline": "Timestral with the same covariates, 333 MW",
+   "baseline_same_inputs": "yes",
+   "test_window_days": 84,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "Issued at PSE's time (about 09:00 the day before) the foundation models' MAE rises to about 410 MW and PSE's forecast (360 MW) stays best: without fine-tuning the models do not beat the operator on equal information. The README gives one rounded figure and does not say which models or covariates it covers.",
+   "metric": "MAE (MW)",
+   "value": 410,
+   "dataset": "Polish national demand (KSE), hourly, PSE API, 25 Aug to 17 Nov 2026",
+   "horizon": "day D, issued about 09:00 on D-1 (39 hours to the end of the day)",
+   "baseline": "PSE operator day-ahead forecast, 360 MW",
+   "baseline_same_inputs": "partly",
+   "test_window_days": 84,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "Covariates give the largest gain: Timestral on history only has MAE 389 MW (MAPE 2.06%), so the calendar flag and weather forecast take 56 MW off; across models the gain is 36 to 76 MW.",
+   "metric": "MAE (MW)",
+   "value": 389,
+   "dataset": "Polish national demand (KSE), hourly, PSE API, 25 Aug to 17 Nov 2026",
+   "horizon": "24 hours, issued at midnight",
+   "baseline": "the same model with calendar and weather forecast, 333 MW",
+   "baseline_same_inputs": "partly",
+   "test_window_days": 84,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "On history only, Chronos-2, TimesFM 3.0 and MOIRAI-2 (418 to 423 MW) are level with the classical MSTL plus ETS model at 425 MW; TTM r3 is at 438 MW.",
+   "metric": "MAE (MW)",
+   "value": 425,
+   "dataset": "Polish national demand (KSE), hourly, PSE API, 25 Aug to 17 Nov 2026",
+   "horizon": "24 hours, issued at midnight",
+   "baseline": "Chronos-2, TimesFM 3.0 and MOIRAI-2 on history only, 418 to 423 MW",
+   "baseline_same_inputs": "yes",
+   "test_window_days": 84,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "The weekly seasonal naive (same hour a week earlier) has MAE 636 MW (MAPE 3.40%), so Timestral with covariates is at 0.52 of it and PSE at 0.57.",
+   "metric": "MAE (MW)",
+   "value": 636,
+   "dataset": "Polish national demand (KSE), hourly, PSE API, 25 Aug to 17 Nov 2026",
+   "horizon": "24 hours, issued at midnight",
+   "baseline": "Timestral with calendar and weather forecast, 333 MW",
+   "baseline_same_inputs": "no",
+   "test_window_days": 84,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "Trained baseline: LightGBM with the same inputs (lags, calendar, weather forecast) needs about a year of training data to catch up with Chronos-2 with covariates, while the foundation models reach their best accuracy with 4 to 8 weeks of history. The README gives no MAE for LightGBM on demand.",
+   "metric": null,
+   "value": null,
+   "dataset": "Polish national demand (KSE), hourly, PSE API",
+   "horizon": "24 hours, issued at midnight",
+   "baseline": "LightGBM with the same inputs, by amount of history",
+   "baseline_same_inputs": "yes",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "Longer horizon, a different target: for daily mean demand 7, 30 and 90 days ahead, Timestral with the calendar and a temperature climate normal is best, at MAPE 3.1 to 3.8%. Daily means, a climate normal in place of a weather forecast, and no window length stated.",
+   "metric": "MAPE (%)",
+   "value": null,
+   "dataset": "Polish national demand (KSE), daily mean",
+   "horizon": "7, 30 and 90 days",
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "Wind extension, off our target: for the Kriegers Flak offshore farm 24 h ahead over 96 days, Timestral with the wind forecast has nMAE 9.8% of capacity against 11.9% for LightGBM trained on 12 months (8.3% against 10.5% at Rodsand 2). The author calls it preliminary: one autumn, two farms.",
+   "metric": "nMAE (% of installed capacity)",
+   "value": 9.8,
+   "dataset": "Kriegers Flak offshore wind farm, hourly, ENTSO-E, September to December 2026",
+   "horizon": "24 hours, issued at midnight",
+   "baseline": "LightGBM trained on 12 months with the same wind forecast, 11.9%",
+   "baseline_same_inputs": "yes",
+   "test_window_days": 96,
+   "citation_idx": 0,
+   "ci90": null
+  }
+ ],
+ "relevance": {
+  "target_match": 3,
+  "horizon_match": 2,
+  "covariates_match": 3,
+  "rationale": "The main task is hourly electric load: one national series (Poland) where ours is two PJM zones, so target is 3; the wind extension is off target and is not scored. The demand forecasts are day-ahead, 24 hours from midnight, so horizon is 2; the only longer result is daily mean demand at 7, 30 and 90 days with a climate normal, which is neither hourly nor our week of hours. Weather enters as a known-future input and is the archived forecast issued a day earlier, never observations, given identically to every model that takes covariates, so covariates is 3 and the design corresponds to our forecast regime (there is no oracle run). The set is wider than ours: five weather variables over six cities plus a day-off flag, where our regimes give temperature only. Its comparison is against the system operator's forecast and a LightGBM with the same inputs, not against a small temperature regression."
+ },
+ "checks": {
+  "pre_registered": "no",
+  "training_overlap_risk": "high",
+  "independent_replication": "unknown",
+  "notes": "Central model: Timestral 209M with calendar and weather forecast, the model in the headline claim (lowest MAE); runnable_class, licence and overlap risk refer to it. The wrapper code loads mistralai/Timestral-209M (ledger 0706ccb7084b). pre_registered: no. The repository has one commit, 9 Dec 2026, with code and results together and no earlier plan (ledger 516c962b8cd2); the README calls the thesis work in progress. Context length was chosen on a validation period before the test, which is sound practice but is not a registration. training_overlap_risk is about our run and follows the date rule: the weights commit is 2026-10-15 15:22:40 UTC (one squashed commit, no per-file dates; it matches models/pins.json), and 3 of our 52 scored Mondays start after it (19 Oct, 26 Oct, 2 Nov 2026), fewer than half, so high. Separately, about the study's own test: its window (25 Aug to 17 Nov 2026) starts 51 days before Timestral's weights were published, so for about 60% of the test days the data predates the release and a training overlap cannot be excluded; Chronos-2's weights (October 2025 in our pins) predate the whole window, so its 342 MW is the cleaner of the two numbers. The study records no weights revisions. independent_replication: unknown. One research task and one search found no rerun, fork write-up or critique, and no other comparison of these models with PSE's forecast (ledger f7a86c0215f7, f5fc018ca294); the repository was one day old. evidence_strength: weak, by the spec's rule. The test window is 84 days, under the 90-day minimum; the demand data, cached forecasts and results are not in the repository, so the table can be rebuilt only by downloading from the PSE and Open-Meteo APIs and rerunning notebooks (code and pinned packages are public, which would otherwise make it moderate); one series, no intervals or tests on any difference, not pre-registered, not replicated. baseline_same_inputs: 'no' against PSE, whose inputs are unknown and whose issue time is about 15 h earlier in the headline table; 'partly' for the 09:00 D-1 comparison, where issue time is matched but PSE's inputs remain unknown; 'yes' between Timestral and Chronos-2, which get the same covariates; 'partly' for a model against itself without covariates. The headline is the author's own two-sided statement: 333 against 360 MW holds only with the later issue time, and the README itself says PSE stays best at equal issue time. That second half is one rounded figure (about 410 MW) with no per-model breakdown. Lookahead in the study: for a midnight issue, a value from the run made 24 h before each target hour was issued at or before the origin, so the headline run is consistent with no lookahead as described. For the 09:00 D-1 issue the 1-day lead would include runs made after the issue time for most target hours; the script also fetches a 2-day lead, but which one that run used is not known. Not verified: notebook 02, which holds the demand table (the fetch returned an unrendered page, ledger f067686a71e2), so every number is from the README; notebooks 03 and 05; that the code reproduces the numbers (nothing was run); PSE's 09:00 D-1 publication time (the research task could not confirm it from PSE pages; the README is the only source); whether the forecast field in PSE's API is the version that was available before delivery or a later one (raised by a third-party page the research task cited, not checked; PSE endpoint map is snippet only, ledger 95c34c862f4b); which Timestral revision, since the study pins the package commit a534bdb but not the weights; why no TimesFM 3.0 row with covariates appears in the demand table although the model is listed as taking them (the 36 MW end of the covariate gain may be its row); the README's publication date beyond the single commit date. The research answer's statement that the Timestral card confirms known-future covariates and a 1,024-step horizon was not checked here (card not fetched) and is not used. The repository shows no licence file, so its code is read for facts only and nothing is copied (CLAUDE.md rule 9). Registry: gh:kacperwarp/foundation-models-energy-forecasting; the earlier pl-forecast-bench (zenodo:23819140) is a different work on the same system and was not used as evidence. Budget used: one research task at the standard tier, one search, nine pages fetched in four calls, one of them a failed fetch."
+ },
+ "evidence_strength": "weak",
+ "license": "Modified MIT (weights; no rights for companies above $20M monthly revenue); the study's own repository states no licence",
+ "license_ok_for_commercial": null,
+ "runnable_class": "ff_native_exog",
+ "label": "ACCEPT_RUN",
+ "label_reason": "On target (hourly grid load, archived weather forecasts given identically to every model as known-future inputs, which is our forecast regime) with the author's repository as primary source, and its central model, Timestral 209M with weather, is in runnable_models, as is Chronos-2, so the part of the headline that does not need an operator forecast can be re-measured against the temperature-only regression now. The evidence is weak by the spec's rule (84 test days, one series, no intervals, demand data and results not stored, one commit a day old, not replicated), the study is day-ahead where we are week-ahead, and its comparison with PSE has no counterpart in our protocol, so a run tests whether the ordering and the covariate gain transfer, not the PSE result.",
+ "implementation_hint": "Central model mistralai/Timestral-209M with temperature through models_ff/run_ff.py (ff_native_exog), against the temperature-only regression, per zone; models/pins.json has it at revision 9874d25 with weights dated 2026-10-15 15:22:40 UTC, so only 3 of 52 scored weeks start after the weights and the row must say so. If the Timestral rows are already on the leaderboard, read the receipt from them rather than running again. The forecast regime is the like-for-like one, since the study used only archived forecasts and has no oracle run; report oracle separately as always. Second model of the headline: amazon/chronos-2 with temperature through models/chronos2.py (direct_adapter), which is the protocol's primary comparison and already scored; the study's ordering (Timestral ahead of Chronos-2 by about 3% of MAE, both with covariates) can be read from the two existing rows, labelled secondary. The covariate gain (Timestral with weather at 0.86 of its history-only error) can be read from the Timestral rows with and without temperature if the univariate row exists. What does not carry over: the study is day-ahead from midnight on one national series, ours is 168 h ahead on two zones; it gives a day-off flag and five weather variables over six cities at a fixed 24 h lead, ours gives temperature only, lead-matched over the week; do not add calendar or extra weather inputs without a new protocol version and a DEVIATIONS.md line (rule 3 would require them for every model). The comparison with the operator's forecast cannot be re-measured: the protocol has no PJM operator forecast, and adding one would raise the same issue-time question the study found decisive. The issue-time finding is the part worth carrying into the receipt text: the candidate's advantage exists only against a forecast made 15 h earlier. Other models in the study, secondary: google/timesfm-3.0-pytorch with temperature through FoundationForecast (ff_native_exog per the spec's wrapper list); MOIRAI-2 and TTM r3 univariate. The study ran Timestral at library defaults on CPU with 2,048 h of context, package commit a534bdb. Its repository has no licence: write our own code, copy nothing. Flag the row for the weights licence's revenue threshold.",
+ "receipt": {
+  "claimed": "Timestral 209M with a day-off flag and day-old ECMWF forecasts beats the operator PSE's forecast on hourly Polish demand (MAE 333 vs 360 MW)",
+  "measured": [
+   {
+    "zone": "DOM",
+    "regime": "forecast",
+    "error_ratio": 0.656,
+    "ci90": [
+     0.608,
+     0.709
+    ]
+   },
+   {
+    "zone": "JC",
+    "regime": "forecast",
+    "error_ratio": 0.698,
+    "ci90": [
+     0.599,
+     0.802
+    ]
+   },
+   {
+    "zone": "DOM",
+    "regime": "oracle",
+    "error_ratio": 0.486,
+    "ci90": [
+     0.442,
+     0.537
+    ]
+   },
+   {
+    "zone": "JC",
+    "regime": "oracle",
+    "error_ratio": 0.543,
+    "ci90": [
+     0.468,
+     0.631
+    ]
+   }
+  ],
+  "horizon_mismatch": "Study: Polish national demand, day-ahead, operator forecast as baseline, day-off flag. Ours: PJM DOM and JC, 168 h, temperature only, temperature-only regression baseline. Weights dated 2026-10-15: 3 of 52 scored weeks after them",
+  "n_windows": 48,
+  "n_windows_after_weights": 1,
+  "verdict": "untestable",
+  "model": "timestral_temperature",
+  "protocol_version": "protocol-v1"
+ },
+ "provenance": {
+  "run_id": "20261210T233601_judge_youcom_polish-demand-fm-forecast-weather_a91e",
+  "session_id": "0153c80e-e995-4495-9c9d-da8cac8dfc70",
+  "cli_version": "2.1.323 (Claude Code)"
+ }
 }

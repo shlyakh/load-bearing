@@ -169,7 +169,53 @@
  "label": "ACCEPT_RUN",
  "label_reason": "A runnable model release with public weights, code, model cards and a technical report, whose GIFT-Eval scores were reproduced by two outside parties and which spec.yaml already lists as a FoundationForecast wrapper. It is univariate, so it cannot use temperature and would be a secondary row labelled univariate; the weights are non-commercial and only 5 of 52 scored weeks start after the weights date, so the run must carry those labels.",
  "implementation_hint": "Run models_ff/run_ff.py with paris-noah/Tabby (ff_univariate: load history only, no temperature; spec.yaml lists Tabby among the other FoundationForecast wrappers). Needed first: a SPECS entry built with the library's Tabby wrapper, and a pin in models/pins.json at a recorded revision (head read here: 6c60343; the model file was last replaced in 3e56595 on 2026-09-28 19:38 UTC) with the weights file's own date; expect n_windows_after_weights = 5 of 52. Check that the pinned library commit has the wrapper (it was merged in pull request 76, commit cb63ddc, in late October 2026) and that it loads from a local snapshot path, since the model needs the remote code files in that snapshot. At 168 hours the 128-step minimum span does not bind, and the 8,192 window leaves 8,024 history points, above our 2,048 hours. The authors evaluate in bf16 on a GPU; on CPU use float32 and time one gate window before anything else, since runtime on a laptop is unknown. paris-noah/Tabby-Pretrain is the zero-shot backbone (no GIFT-Eval-trained prompt) and would be a cleaner second row if the wrapper accepts it. The licence allows non-commercial use only, so flag the row. Gate origins first, on CPU.",
- "receipt": null,
+ "receipt": {
+  "claimed": "Competitive zero-shot accuracy on GIFT-Eval and TIME, ahead of Sundial, TimesFM 2.5 and Chronos-Bolt",
+  "measured": [
+   {
+    "zone": "DOM",
+    "regime": "forecast",
+    "error_ratio": 1.235,
+    "ci90": [
+     1.101,
+     1.387
+    ]
+   },
+   {
+    "zone": "JC",
+    "regime": "forecast",
+    "error_ratio": 1.127,
+    "ci90": [
+     0.977,
+     1.285
+    ]
+   },
+   {
+    "zone": "DOM",
+    "regime": "oracle",
+    "error_ratio": 1.587,
+    "ci90": [
+     1.411,
+     1.775
+    ]
+   },
+   {
+    "zone": "JC",
+    "regime": "oracle",
+    "error_ratio": 1.258,
+    "ci90": [
+     1.083,
+     1.445
+    ]
+   }
+  ],
+  "horizon_mismatch": "GIFT-Eval and TIME span many domains, scored against seasonal naive. Ours is PJM DOM and JC hourly load, 168 h ahead; this row sees load history only (univariate), while the baseline, the temperature-only regression, gets temperature. Weights dated 2026-09-28",
+  "n_windows": 48,
+  "n_windows_after_weights": 3,
+  "verdict": "untestable",
+  "model": "tabby",
+  "protocol_version": "protocol-v1"
+ },
  "provenance": {
   "run_id": "20261119T233110_judge_youcom_tabby_2dde",
   "session_id": "71a0d4c2-39fb-47fb-a53d-10f6e549745a",

@@ -1,262 +1,308 @@
 {
-  "candidate_id": "winder-timestral-gb-demand",
-  "title": "Timestral tested: how much data AI demand forecasting needs (retail and GB grid demand)",
-  "spec_version": "spec-v1",
-  "discovered_via": {
-    "url": "https://winder.ai/timestral-ai-demand-forecasting/",
-    "provider": "youcom",
-    "retrieved_at": "2026-12-10T23:35:37Z"
+ "candidate_id": "winder-timestral-gb-demand",
+ "title": "Timestral tested: how much data AI demand forecasting needs (retail and GB grid demand)",
+ "spec_version": "spec-v1",
+ "discovered_via": {
+  "url": "https://winder.ai/timestral-ai-demand-forecasting/",
+  "provider": "youcom",
+  "retrieved_at": "2026-12-10T23:35:37Z"
+ },
+ "candidate_type": "practitioner_backtest",
+ "primary_sources": [
+  {
+   "url": "https://winder.ai/timestral-ai-demand-forecasting/",
+   "kind": "blog",
+   "paraphrase": "Author's article. Given only June to August 2025 of GB demand plus measured temperature, the pretrained models and LightGBM forecast summer levels through October and November, while a threshold-temperature demand model with structure from 2024 had under a third of their error. Also a day-ahead table (Timestral 209M 0.36 of the weekly naive) and a history-length sweep. Code said to be MIT.",
+   "evidence_id": "bb87c35ea185"
   },
-  "candidate_type": "practitioner_backtest",
-  "primary_sources": [
-    {
-      "url": "https://winder.ai/timestral-ai-demand-forecasting/",
-      "kind": "blog",
-      "paraphrase": "Author's article. Given only June to August 2025 of GB demand plus measured temperature, the pretrained models and LightGBM forecast summer levels through October and November, while a threshold-temperature demand model with structure from 2024 had under a third of their error. Also a day-ahead table (Timestral 209M 0.36 of the weekly naive) and a history-length sweep. Code said to be MIT.",
-      "evidence_id": "bb87c35ea185"
-    },
-    {
-      "url": "https://github.com/winderai/demand-forecasting-benchmark",
-      "kind": "github",
-      "paraphrase": "Companion repository, run on 20 Oct 2026 on a laptop CPU: pinned environment, rerun recipe, data manifest with hashes, stored forecasts and a results file the tables are built from. Its README carries the full tables behind the article: the out-of-range run, its day-ahead variant with 95% intervals, the 28-day 2025 table with and without temperature, five post-release days and the floor sweep.",
-      "evidence_id": "5d543f14dfb4"
-    },
-    {
-      "url": "https://github.com/winderai/demand-forecasting-benchmark/blob/main/src/forecastbench/theory.py",
-      "kind": "github",
-      "paraphrase": "Source of the theory model: least squares on daily harmonics crossed with annual terms, split by weekday and weekend, plus one heating term below a threshold chosen from a grid by in-sample fit on 2024. The prior variant refits only level and scale from the forecast's context and takes its quantiles from 2024 residuals.",
-      "evidence_id": "a38b7a83d763"
-    },
-    {
-      "url": "https://github.com/winderai/demand-forecasting-benchmark/commits/main",
-      "kind": "github",
-      "paraphrase": "Commit history of the repository: 12 commits, all on 20 Oct 2026, head 3aa6897; the theory model and out-of-range experiments were committed after the first full results. No plan or protocol was committed ahead of the results, and nothing has changed since.",
-      "evidence_id": "958b4dbe26c3"
-    },
-    {
-      "url": "https://huggingface.co/mistralai/Timestral-209M",
-      "kind": "hf_card",
-      "paraphrase": "Model card of the central model's weights: 209M parameters, context to 32,768 steps, 1,024 steps per forward pass with longer horizons decoded block by block on its own median, 21 quantiles, past-only and known-future covariates, CPU inference. Its benchmark table is the publisher's own and has nothing on electricity load. Weights under a Modified MIT licence.",
-      "evidence_id": "966584a0f435"
-    },
-    {
-      "url": "https://huggingface.co/api/models/mistralai/Timestral-209M/commits/main",
-      "kind": "hf_card",
-      "paraphrase": "Commit list of the weights repository: one squashed commit carrying the weights on 2026-10-15 at 15:22:40 UTC (7394bc1) and a README update eleven minutes later (9874d25, the head). No per-file dates.",
-      "evidence_id": "751d6ef806aa"
-    },
-    {
-      "url": "https://huggingface.co/mistralai/Timestral-209M/blob/main/LICENSE",
-      "kind": "hf_card",
-      "paraphrase": "Licence of the weights: an MIT-style grant with attribution that gives no rights to a user whose company or employer had more than 20 million dollars of global consolidated revenue in the preceding month, derivatives included.",
-      "evidence_id": "f058abe00b04"
-    }
-  ],
-  "claims": [
-    {
-      "text": "Out of range, single run: with only 1 June to 31 August 2025 as history and measured temperature for the months ahead, the theory model with structure from 2024 scores a relative MASE of 0.283 over 1 October to 30 November 2025, against repeating the last week of August. One window, no interval.",
-      "metric": "relative MASE vs seasonal naive (last week of August repeated)",
-      "value": 0.283,
-      "dataset": "GB national demand (NESO ND), half-hourly, scored 1 Oct to 30 Nov 2025",
-      "horizon": "one forecast of 91 days; scored on days 31 to 91",
-      "baseline": "seasonal naive; the pretrained models and LightGBM on the same summer context score 0.89 to 1.46",
-      "baseline_same_inputs": "partly",
-      "test_window_days": 61,
-      "citation_idx": 1,
-      "ci90": null
-    },
-    {
-      "text": "Same run: Timestral 209M with temperature scores 0.963 (0.915 without it), so the theory model's error is about 0.29 of Timestral's with temperature. Temperature did not help the central model here.",
-      "metric": "relative MASE vs seasonal naive (last week of August repeated)",
-      "value": 0.963,
-      "dataset": "GB national demand (NESO ND), half-hourly, scored 1 Oct to 30 Nov 2025",
-      "horizon": "one forecast of 91 days; scored on days 31 to 91",
-      "baseline": "theory model with 2024 structure, 0.283",
-      "baseline_same_inputs": "partly",
-      "test_window_days": 61,
-      "citation_idx": 1,
-      "ci90": null
-    },
-    {
-      "text": "Same run: LightGBM with calendar features and temperature but no lags scores 0.899, the best of the fitted and pretrained models, so the theory model's error is 0.31 of it: the article's 'less than a third'.",
-      "metric": "relative MASE vs seasonal naive (last week of August repeated)",
-      "value": 0.899,
-      "dataset": "GB national demand (NESO ND), half-hourly, scored 1 Oct to 30 Nov 2025",
-      "horizon": "one forecast of 91 days; scored on days 31 to 91",
-      "baseline": "theory model with 2024 structure, 0.283",
-      "baseline_same_inputs": "partly",
-      "test_window_days": 61,
-      "citation_idx": 1,
-      "ci90": null
-    },
-    {
-      "text": "Same run: Chronos-2 with temperature scores 0.905 (0.911 without).",
-      "metric": "relative MASE vs seasonal naive (last week of August repeated)",
-      "value": 0.905,
-      "dataset": "GB national demand (NESO ND), half-hourly, scored 1 Oct to 30 Nov 2025",
-      "horizon": "one forecast of 91 days; scored on days 31 to 91",
-      "baseline": "theory model with 2024 structure, 0.283",
-      "baseline_same_inputs": "partly",
-      "test_window_days": 61,
-      "citation_idx": 1,
-      "ci90": null
-    },
-    {
-      "text": "Out of range, day-ahead variant: with the same summer context frozen and 61 day-ahead forecasts for October and November 2025, the theory model with 2024 structure scores 0.290 (95% interval 0.26 to 0.32, days resampled).",
-      "metric": "geometric-mean relative MASE vs seasonal naive",
-      "value": 0.29,
-      "dataset": "GB national demand (NESO ND), half-hourly, 61 forecast days, 1 Oct to 30 Nov 2025",
-      "horizon": "48 half-hours, issued from a context that ends 31 to 91 days earlier",
-      "baseline": "seasonal naive from the frozen summer context",
-      "baseline_same_inputs": "partly",
-      "test_window_days": 61,
-      "citation_idx": 1,
-      "ci90": null
-    },
-    {
-      "text": "Same variant: Timestral 209M with temperature scores 1.033 (95% interval 0.98 to 1.08); without temperature 0.974 (0.92 to 1.02). Chronos-2 with temperature 1.068 (1.00 to 1.14).",
-      "metric": "geometric-mean relative MASE vs seasonal naive",
-      "value": 1.033,
-      "dataset": "GB national demand (NESO ND), half-hourly, 61 forecast days, 1 Oct to 30 Nov 2025",
-      "horizon": "48 half-hours, issued from a context that ends 31 to 91 days earlier",
-      "baseline": "theory model with 2024 structure, 0.290",
-      "baseline_same_inputs": "partly",
-      "test_window_days": 61,
-      "citation_idx": 1,
-      "ci90": null
-    },
-    {
-      "text": "Day-ahead with ample history (85 days of context), 28 days spread over 2025: Timestral 209M scores 0.357 without temperature (95% interval 0.29 to 0.44), the article's 0.36, and 0.353 (0.28 to 0.44) with it.",
-      "metric": "geometric-mean relative MASE vs seasonal naive (same half-hour last week)",
-      "value": 0.357,
-      "dataset": "GB national demand (NESO ND), half-hourly, 28 days in Jan, Apr-May, Jul and Oct 2025",
-      "horizon": "48 half-hours (day-ahead)",
-      "baseline": "seasonal naive, same half-hour last week",
-      "baseline_same_inputs": "yes",
-      "test_window_days": 28,
-      "citation_idx": 1,
-      "ci90": null
-    },
-    {
-      "text": "Same 28 days: LightGBM fitted on the 365 days before each cut-off scores 0.492 without temperature (the article's 0.49) and 0.445 (95% interval 0.36 to 0.56) with it, behind Timestral 209M with temperature at 0.353.",
-      "metric": "geometric-mean relative MASE vs seasonal naive (same half-hour last week)",
-      "value": 0.445,
-      "dataset": "GB national demand (NESO ND), half-hourly, 28 days in Jan, Apr-May, Jul and Oct 2025",
-      "horizon": "48 half-hours (day-ahead)",
-      "baseline": "Timestral 209M with temperature, 0.353",
-      "baseline_same_inputs": "partly",
-      "test_window_days": 28,
-      "citation_idx": 1,
-      "ci90": null
-    },
-    {
-      "text": "Same 28 days: temperature made Chronos-2 worse, 0.373 without it (the article's 0.37) and 0.411 (95% interval 0.33 to 0.52) with it.",
-      "metric": "geometric-mean relative MASE vs seasonal naive (same half-hour last week)",
-      "value": 0.411,
-      "dataset": "GB national demand (NESO ND), half-hourly, 28 days in Jan, Apr-May, Jul and Oct 2025",
-      "horizon": "48 half-hours (day-ahead)",
-      "baseline": "the same model without temperature, 0.373",
-      "baseline_same_inputs": "partly",
-      "test_window_days": 28,
-      "citation_idx": 1,
-      "ci90": null
-    },
-    {
-      "text": "With seven days of history, Timestral 209M with temperature has 0.754 of the error of the theory model with 2024 structure (95% interval 0.60 to 0.94); at two and three days of history the intervals span 1.",
-      "metric": "geometric mean of MASE ratios, Timestral over theory model",
-      "value": 0.754,
-      "dataset": "GB national demand (NESO ND), half-hourly, the same 28 days of 2025",
-      "horizon": "48 half-hours (day-ahead)",
-      "baseline": "theory model with structure from 2024 and temperature",
-      "baseline_same_inputs": "partly",
-      "test_window_days": 28,
-      "citation_idx": 1,
-      "ci90": null
-    },
-    {
-      "text": "With one day of half-hourly history Timestral 209M scores 1.524 against the weekly naive, 2.7 times the error of repeating the same half-hour yesterday; with two days it scores 0.514.",
-      "metric": "geometric-mean relative MASE vs seasonal naive (same half-hour last week)",
-      "value": 1.524,
-      "dataset": "GB national demand (NESO ND), half-hourly, the same 28 days of 2025",
-      "horizon": "48 half-hours (day-ahead)",
-      "baseline": "same half-hour yesterday, 0.561",
-      "baseline_same_inputs": "yes",
-      "test_window_days": 28,
-      "citation_idx": 1,
-      "ci90": null
-    },
-    {
-      "text": "On the five days after Timestral's release (15 to 19 October 2026), Timestral 209M with temperature scores 0.779 (95% interval 0.52 to 1.18); every model's interval spans 1, so none is separated from seasonal naive.",
-      "metric": "geometric-mean relative MASE vs seasonal naive (same half-hour last week)",
-      "value": 0.779,
-      "dataset": "GB national demand (NESO ND), half-hourly, 15 to 19 Oct 2026",
-      "horizon": "48 half-hours (day-ahead)",
-      "baseline": "seasonal naive, same half-hour last week",
-      "baseline_same_inputs": "no",
-      "test_window_days": 5,
-      "citation_idx": 1,
-      "ci90": null
-    },
-    {
-      "text": "The theory model's heating response, estimated once on 2024: demand rises about 627 MW for each degree the daily mean temperature is below 14.5 C.",
-      "metric": "heating slope (MW per degree C below threshold)",
-      "value": 627,
-      "dataset": "GB national demand and BMRS daily mean temperature, calendar 2024",
-      "horizon": null,
-      "baseline": null,
-      "baseline_same_inputs": "unknown",
-      "test_window_days": null,
-      "citation_idx": 0,
-      "ci90": null
-    },
-    {
-      "text": "Retail part, off our target: on 300 products forecast 8 weeks ahead, Timestral 209M's mean MASE is 0.696 of seasonal naive's (95% interval 0.64 to 0.75) and 0.967 of LightGBM's; the pretrained models tie with each other.",
-      "metric": "ratio of mean MASE to seasonal naive",
-      "value": 0.696,
-      "dataset": "Online Retail II, weekly units, 300 products, 1,332 windows in 2011",
-      "horizon": "8 weeks",
-      "baseline": "seasonal naive (same week last year)",
-      "baseline_same_inputs": "yes",
-      "test_window_days": null,
-      "citation_idx": 1,
-      "ci90": null
-    },
-    {
-      "text": "Outside test, not a primary source and not a rerun of this study: on day-ahead hourly load in Norway's five zones, another author finds Timestral's response to temperature grows with the history it is given and that it under-forecasts cold newer than its window; with 16 weeks of history temperature cuts its error by 39%.",
-      "metric": "MAE reduction from temperature (%)",
-      "value": 39,
-      "dataset": "Norwegian hourly load, zones NO1 to NO5, several winters",
-      "horizon": "24 hours",
-      "baseline": "the same model without temperature",
-      "baseline_same_inputs": "partly",
-      "test_window_days": null,
-      "citation_idx": null,
-      "ci90": null
-    }
-  ],
-  "relevance": {
-    "target_match": 3,
-    "horizon_match": 2,
-    "covariates_match": 3,
-    "rationale": "The grid half of the study is electric load: GB national demand, half-hourly and one national series where ours is hourly and zonal, so target is 3 for that half (the retail half is off target and is not scored). Its load forecasts are day-ahead, 48 half-hours, so horizon is 2; the headline run is a single 91-day forecast scored on days 31 to 91, which is further from a week than day-ahead is, and nothing is measured at 168 hours. Temperature is given to every model that takes it as a known-future input, so covariates is 3; it is the measured daily GB mean repeated over the day, which corresponds to our oracle regime only. The contrast it draws, pretrained models with temperature against a small temperature-response model fitted on earlier data, is the same kind as our primary comparison."
+  {
+   "url": "https://github.com/winderai/demand-forecasting-benchmark",
+   "kind": "github",
+   "paraphrase": "Companion repository, run on 20 Oct 2026 on a laptop CPU: pinned environment, rerun recipe, data manifest with hashes, stored forecasts and a results file the tables are built from. Its README carries the full tables behind the article: the out-of-range run, its day-ahead variant with 95% intervals, the 28-day 2025 table with and without temperature, five post-release days and the floor sweep.",
+   "evidence_id": "5d543f14dfb4"
   },
-  "checks": {
-    "pre_registered": "no",
-    "training_overlap_risk": "high",
-    "independent_replication": "unknown",
-    "notes": "Central model: Timestral 209M, the model in the article's title and headline; runnable_class, licence and overlap risk refer to it. pre_registered: no. All 12 commits are dated 20 Oct 2026 and no plan was committed ahead of results; the README says the floor sweep, the theory model and the out-of-range test were added after the first run found no crossover, and that the 2024 structure was tuned once and not re-tuned after results. training_overlap_risk is about our run and follows the date rule: the weights commit is 2026-10-15 15:22:40 UTC (one squashed commit, no per-file dates; it matches models/pins.json), and 3 of our 52 scored Mondays start after it (19 Oct, 26 Oct, 2 Nov 2026), fewer than half, so high. Separately, about the study's own test: its 2025 GB data predates every model's release and the README says such data may be in the pretraining corpora; the only post-release window is 5 days and separates nothing. independent_replication: unknown. One research task and two searches found no rerun, fork write-up or critique of this test (ledger d77479bdcfb3, e4e170a85cd0). One outside study on Norwegian load (ledger a072d080dca0) points the same way on the mechanism, a temperature response that depends on the history given and under-forecasts of cold not seen in the window, but it is a different country, design and question, so it is listed as a claim with citation_idx null and does not make this yes. evidence_strength: weak, by the spec's window rule. Code, data manifest, stored forecasts and results are public and the tables can be rebuilt, which would otherwise make it moderate; but every load result rests on fewer than 90 test days (28 days for the day-ahead table, 61 for the out-of-range test, 5 post-release), on one series, and the headline single run is one window with no interval. It is also not pre-registered and not replicated. baseline_same_inputs: 'partly' wherever the theory model is compared with the other models, because all got the same summer context and the same temperature but only the theory model carries 79 coefficients fitted on calendar 2024, which is the point of the experiment and also why it is not a like-for-like input set; 'partly' for LightGBM in the 28-day table because it was fitted on 365 days where the pretrained models saw 85; 'partly' for a model against itself without temperature. Intervals in the source are 95%, from resampling days the README itself calls correlated and optimistic, so they are quoted in the claim text and ci90 is left empty. Article against repository: the article's day-ahead table (0.36, 0.37, 0.49) matches the README rows without temperature, although the article's text presents temperature as given throughout; with temperature the README has Timestral 209M 0.353, Chronos-2 0.411 and LightGBM 0.445. 'Less than a third' holds against the best other model in the single run (0.283 over 0.899 is 0.31) and in the day-ahead variant. The article says its theory model's 80% band was too narrow; the README gives coverage 0.46. The weekly naive is a weak baseline on these days: the README notes that against the yesterday-naive Timestral at 7 days is about 0.78, not 0.44. In the single 91-day run the pretrained models feed on their own medians beyond 1,024 steps, which the day-ahead variant was added to remove. Not verified: results/summary.json and the stored forecasts (not opened; numbers are from the README tables); that the code reproduces them (nothing was run); the article's publication date (21 Nov 2026 is the search index's page date, the fetched page shows none, and the README names the article by an earlier title, so the article was revised after the 20 Oct run); NESO and BMRS data pages (the research task named NESO, snippet only); the EnergyBench paper the research task named (snippet only, not used). The research answer wrongly described the 28-day table as run with temperature and said TimesFM 3 got worse with temperature there; both were checked against the README and are not used. Registry note: the repository is also registered as a separate work (gh:winderai/demand-forecasting-benchmark, candidate winderai-demand-forecasting-benchmark, queued) although it is the code of this article. Budget used: one research task at the standard tier, two searches, eight pages fetched."
+  {
+   "url": "https://github.com/winderai/demand-forecasting-benchmark/blob/main/src/forecastbench/theory.py",
+   "kind": "github",
+   "paraphrase": "Source of the theory model: least squares on daily harmonics crossed with annual terms, split by weekday and weekend, plus one heating term below a threshold chosen from a grid by in-sample fit on 2024. The prior variant refits only level and scale from the forecast's context and takes its quantiles from 2024 residuals.",
+   "evidence_id": "a38b7a83d763"
   },
-  "evidence_strength": "weak",
-  "license": "Modified MIT (weights; no rights for companies above $20M monthly revenue); the study's own code is MIT",
-  "license_ok_for_commercial": null,
-  "runnable_class": "ff_native_exog",
-  "label": "ACCEPT_RUN",
-  "label_reason": "On target (grid load with temperature as a known-future input, pretrained models against a small temperature-response model fitted on earlier data) with the article and a public repository of code and results as primary sources, and its central model, Timestral 209M with temperature, is in runnable_models, so the comparison can be re-measured against the temperature-only regression now. The evidence is weak by the spec's rule (28 and 61 test days on one series, the headline a single window, nothing pre-registered or replicated), and our protocol cannot reproduce the condition the headline depends on, a history with no cold season, so a run tests transfer of the general contrast and not that setting.",
-  "implementation_hint": "Central model mistralai/Timestral-209M with temperature through models_ff/run_ff.py (ff_native_exog), against the temperature-only regression, per zone and regime; models/pins.json has it at revision 9874d25 with weights dated 2026-10-15 15:22:40 UTC, so only 3 of 52 scored weeks start after the weights and the row must say so. If the Timestral rows are already on the leaderboard, read the receipt from them rather than running again. The oracle regime is the like-for-like one, since the study used measured temperature; the forecast regime is the one our primary comparison uses. What does not carry over: the study is half-hourly, day-ahead and national with a daily mean temperature, ours is hourly, 168 h ahead and zonal with hourly temperature; and its headline depends on a context with no cold days, while our 2,048-hour context (about 85 days) reaches back roughly one season from every origin. The nearest check inside the frozen protocol is to read the existing per-window forecasts for the autumn and spring origins, where the target week is colder or warmer than anything in the context, and report the ratio there beside the full-window ratio, labelled secondary and with the window count; do not change the context length or add a summer-only run without a new protocol version and a DEVIATIONS.md line. Its theory model (daily harmonics by day type with annual drift plus a heating slope below a threshold, fitted on a prior year) is the counterpart of our lag regression with temperature, not something to port: write our own if wanted, under a new protocol version. Secondary rows for the study's other models: amazon/chronos-2 through models/chronos2.py (direct_adapter, the protocol's primary comparison) and google/timesfm-2.5-200m-pytorch univariate through models_ff/run_ff.py; TimesFM 3.0 and t0 run through FoundationForecast with temperature per the spec's wrapper list. The study ran Timestral at library defaults (symmetric averaging and clipping on) at code commit a534bdb. Flag the row for the weights licence's revenue threshold.",
-  "receipt": null,
-  "provenance": {
-    "run_id": "20261210T233034_judge_youcom_winder-timestral-gb-demand_55a6",
-    "session_id": "6751c805-3a1e-4b00-8283-f07074c38d8a",
-    "cli_version": "2.1.323 (Claude Code)"
+  {
+   "url": "https://github.com/winderai/demand-forecasting-benchmark/commits/main",
+   "kind": "github",
+   "paraphrase": "Commit history of the repository: 12 commits, all on 20 Oct 2026, head 3aa6897; the theory model and out-of-range experiments were committed after the first full results. No plan or protocol was committed ahead of the results, and nothing has changed since.",
+   "evidence_id": "958b4dbe26c3"
+  },
+  {
+   "url": "https://huggingface.co/mistralai/Timestral-209M",
+   "kind": "hf_card",
+   "paraphrase": "Model card of the central model's weights: 209M parameters, context to 32,768 steps, 1,024 steps per forward pass with longer horizons decoded block by block on its own median, 21 quantiles, past-only and known-future covariates, CPU inference. Its benchmark table is the publisher's own and has nothing on electricity load. Weights under a Modified MIT licence.",
+   "evidence_id": "966584a0f435"
+  },
+  {
+   "url": "https://huggingface.co/api/models/mistralai/Timestral-209M/commits/main",
+   "kind": "hf_card",
+   "paraphrase": "Commit list of the weights repository: one squashed commit carrying the weights on 2026-10-15 at 15:22:40 UTC (7394bc1) and a README update eleven minutes later (9874d25, the head). No per-file dates.",
+   "evidence_id": "751d6ef806aa"
+  },
+  {
+   "url": "https://huggingface.co/mistralai/Timestral-209M/blob/main/LICENSE",
+   "kind": "hf_card",
+   "paraphrase": "Licence of the weights: an MIT-style grant with attribution that gives no rights to a user whose company or employer had more than 20 million dollars of global consolidated revenue in the preceding month, derivatives included.",
+   "evidence_id": "f058abe00b04"
   }
+ ],
+ "claims": [
+  {
+   "text": "Out of range, single run: with only 1 June to 31 August 2025 as history and measured temperature for the months ahead, the theory model with structure from 2024 scores a relative MASE of 0.283 over 1 October to 30 November 2025, against repeating the last week of August. One window, no interval.",
+   "metric": "relative MASE vs seasonal naive (last week of August repeated)",
+   "value": 0.283,
+   "dataset": "GB national demand (NESO ND), half-hourly, scored 1 Oct to 30 Nov 2025",
+   "horizon": "one forecast of 91 days; scored on days 31 to 91",
+   "baseline": "seasonal naive; the pretrained models and LightGBM on the same summer context score 0.89 to 1.46",
+   "baseline_same_inputs": "partly",
+   "test_window_days": 61,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "Same run: Timestral 209M with temperature scores 0.963 (0.915 without it), so the theory model's error is about 0.29 of Timestral's with temperature. Temperature did not help the central model here.",
+   "metric": "relative MASE vs seasonal naive (last week of August repeated)",
+   "value": 0.963,
+   "dataset": "GB national demand (NESO ND), half-hourly, scored 1 Oct to 30 Nov 2025",
+   "horizon": "one forecast of 91 days; scored on days 31 to 91",
+   "baseline": "theory model with 2024 structure, 0.283",
+   "baseline_same_inputs": "partly",
+   "test_window_days": 61,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "Same run: LightGBM with calendar features and temperature but no lags scores 0.899, the best of the fitted and pretrained models, so the theory model's error is 0.31 of it: the article's 'less than a third'.",
+   "metric": "relative MASE vs seasonal naive (last week of August repeated)",
+   "value": 0.899,
+   "dataset": "GB national demand (NESO ND), half-hourly, scored 1 Oct to 30 Nov 2025",
+   "horizon": "one forecast of 91 days; scored on days 31 to 91",
+   "baseline": "theory model with 2024 structure, 0.283",
+   "baseline_same_inputs": "partly",
+   "test_window_days": 61,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "Same run: Chronos-2 with temperature scores 0.905 (0.911 without).",
+   "metric": "relative MASE vs seasonal naive (last week of August repeated)",
+   "value": 0.905,
+   "dataset": "GB national demand (NESO ND), half-hourly, scored 1 Oct to 30 Nov 2025",
+   "horizon": "one forecast of 91 days; scored on days 31 to 91",
+   "baseline": "theory model with 2024 structure, 0.283",
+   "baseline_same_inputs": "partly",
+   "test_window_days": 61,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "Out of range, day-ahead variant: with the same summer context frozen and 61 day-ahead forecasts for October and November 2025, the theory model with 2024 structure scores 0.290 (95% interval 0.26 to 0.32, days resampled).",
+   "metric": "geometric-mean relative MASE vs seasonal naive",
+   "value": 0.29,
+   "dataset": "GB national demand (NESO ND), half-hourly, 61 forecast days, 1 Oct to 30 Nov 2025",
+   "horizon": "48 half-hours, issued from a context that ends 31 to 91 days earlier",
+   "baseline": "seasonal naive from the frozen summer context",
+   "baseline_same_inputs": "partly",
+   "test_window_days": 61,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "Same variant: Timestral 209M with temperature scores 1.033 (95% interval 0.98 to 1.08); without temperature 0.974 (0.92 to 1.02). Chronos-2 with temperature 1.068 (1.00 to 1.14).",
+   "metric": "geometric-mean relative MASE vs seasonal naive",
+   "value": 1.033,
+   "dataset": "GB national demand (NESO ND), half-hourly, 61 forecast days, 1 Oct to 30 Nov 2025",
+   "horizon": "48 half-hours, issued from a context that ends 31 to 91 days earlier",
+   "baseline": "theory model with 2024 structure, 0.290",
+   "baseline_same_inputs": "partly",
+   "test_window_days": 61,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "Day-ahead with ample history (85 days of context), 28 days spread over 2025: Timestral 209M scores 0.357 without temperature (95% interval 0.29 to 0.44), the article's 0.36, and 0.353 (0.28 to 0.44) with it.",
+   "metric": "geometric-mean relative MASE vs seasonal naive (same half-hour last week)",
+   "value": 0.357,
+   "dataset": "GB national demand (NESO ND), half-hourly, 28 days in Jan, Apr-May, Jul and Oct 2025",
+   "horizon": "48 half-hours (day-ahead)",
+   "baseline": "seasonal naive, same half-hour last week",
+   "baseline_same_inputs": "yes",
+   "test_window_days": 28,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "Same 28 days: LightGBM fitted on the 365 days before each cut-off scores 0.492 without temperature (the article's 0.49) and 0.445 (95% interval 0.36 to 0.56) with it, behind Timestral 209M with temperature at 0.353.",
+   "metric": "geometric-mean relative MASE vs seasonal naive (same half-hour last week)",
+   "value": 0.445,
+   "dataset": "GB national demand (NESO ND), half-hourly, 28 days in Jan, Apr-May, Jul and Oct 2025",
+   "horizon": "48 half-hours (day-ahead)",
+   "baseline": "Timestral 209M with temperature, 0.353",
+   "baseline_same_inputs": "partly",
+   "test_window_days": 28,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "Same 28 days: temperature made Chronos-2 worse, 0.373 without it (the article's 0.37) and 0.411 (95% interval 0.33 to 0.52) with it.",
+   "metric": "geometric-mean relative MASE vs seasonal naive (same half-hour last week)",
+   "value": 0.411,
+   "dataset": "GB national demand (NESO ND), half-hourly, 28 days in Jan, Apr-May, Jul and Oct 2025",
+   "horizon": "48 half-hours (day-ahead)",
+   "baseline": "the same model without temperature, 0.373",
+   "baseline_same_inputs": "partly",
+   "test_window_days": 28,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "With seven days of history, Timestral 209M with temperature has 0.754 of the error of the theory model with 2024 structure (95% interval 0.60 to 0.94); at two and three days of history the intervals span 1.",
+   "metric": "geometric mean of MASE ratios, Timestral over theory model",
+   "value": 0.754,
+   "dataset": "GB national demand (NESO ND), half-hourly, the same 28 days of 2025",
+   "horizon": "48 half-hours (day-ahead)",
+   "baseline": "theory model with structure from 2024 and temperature",
+   "baseline_same_inputs": "partly",
+   "test_window_days": 28,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "With one day of half-hourly history Timestral 209M scores 1.524 against the weekly naive, 2.7 times the error of repeating the same half-hour yesterday; with two days it scores 0.514.",
+   "metric": "geometric-mean relative MASE vs seasonal naive (same half-hour last week)",
+   "value": 1.524,
+   "dataset": "GB national demand (NESO ND), half-hourly, the same 28 days of 2025",
+   "horizon": "48 half-hours (day-ahead)",
+   "baseline": "same half-hour yesterday, 0.561",
+   "baseline_same_inputs": "yes",
+   "test_window_days": 28,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "On the five days after Timestral's release (15 to 19 October 2026), Timestral 209M with temperature scores 0.779 (95% interval 0.52 to 1.18); every model's interval spans 1, so none is separated from seasonal naive.",
+   "metric": "geometric-mean relative MASE vs seasonal naive (same half-hour last week)",
+   "value": 0.779,
+   "dataset": "GB national demand (NESO ND), half-hourly, 15 to 19 Oct 2026",
+   "horizon": "48 half-hours (day-ahead)",
+   "baseline": "seasonal naive, same half-hour last week",
+   "baseline_same_inputs": "no",
+   "test_window_days": 5,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "The theory model's heating response, estimated once on 2024: demand rises about 627 MW for each degree the daily mean temperature is below 14.5 C.",
+   "metric": "heating slope (MW per degree C below threshold)",
+   "value": 627,
+   "dataset": "GB national demand and BMRS daily mean temperature, calendar 2024",
+   "horizon": null,
+   "baseline": null,
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "Retail part, off our target: on 300 products forecast 8 weeks ahead, Timestral 209M's mean MASE is 0.696 of seasonal naive's (95% interval 0.64 to 0.75) and 0.967 of LightGBM's; the pretrained models tie with each other.",
+   "metric": "ratio of mean MASE to seasonal naive",
+   "value": 0.696,
+   "dataset": "Online Retail II, weekly units, 300 products, 1,332 windows in 2011",
+   "horizon": "8 weeks",
+   "baseline": "seasonal naive (same week last year)",
+   "baseline_same_inputs": "yes",
+   "test_window_days": null,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "Outside test, not a primary source and not a rerun of this study: on day-ahead hourly load in Norway's five zones, another author finds Timestral's response to temperature grows with the history it is given and that it under-forecasts cold newer than its window; with 16 weeks of history temperature cuts its error by 39%.",
+   "metric": "MAE reduction from temperature (%)",
+   "value": 39,
+   "dataset": "Norwegian hourly load, zones NO1 to NO5, several winters",
+   "horizon": "24 hours",
+   "baseline": "the same model without temperature",
+   "baseline_same_inputs": "partly",
+   "test_window_days": null,
+   "citation_idx": null,
+   "ci90": null
+  }
+ ],
+ "relevance": {
+  "target_match": 3,
+  "horizon_match": 2,
+  "covariates_match": 3,
+  "rationale": "The grid half of the study is electric load: GB national demand, half-hourly and one national series where ours is hourly and zonal, so target is 3 for that half (the retail half is off target and is not scored). Its load forecasts are day-ahead, 48 half-hours, so horizon is 2; the headline run is a single 91-day forecast scored on days 31 to 91, which is further from a week than day-ahead is, and nothing is measured at 168 hours. Temperature is given to every model that takes it as a known-future input, so covariates is 3; it is the measured daily GB mean repeated over the day, which corresponds to our oracle regime only. The contrast it draws, pretrained models with temperature against a small temperature-response model fitted on earlier data, is the same kind as our primary comparison."
+ },
+ "checks": {
+  "pre_registered": "no",
+  "training_overlap_risk": "high",
+  "independent_replication": "unknown",
+  "notes": "Central model: Timestral 209M, the model in the article's title and headline; runnable_class, licence and overlap risk refer to it. pre_registered: no. All 12 commits are dated 20 Oct 2026 and no plan was committed ahead of results; the README says the floor sweep, the theory model and the out-of-range test were added after the first run found no crossover, and that the 2024 structure was tuned once and not re-tuned after results. training_overlap_risk is about our run and follows the date rule: the weights commit is 2026-10-15 15:22:40 UTC (one squashed commit, no per-file dates; it matches models/pins.json), and 3 of our 52 scored Mondays start after it (19 Oct, 26 Oct, 2 Nov 2026), fewer than half, so high. Separately, about the study's own test: its 2025 GB data predates every model's release and the README says such data may be in the pretraining corpora; the only post-release window is 5 days and separates nothing. independent_replication: unknown. One research task and two searches found no rerun, fork write-up or critique of this test (ledger d77479bdcfb3, e4e170a85cd0). One outside study on Norwegian load (ledger a072d080dca0) points the same way on the mechanism, a temperature response that depends on the history given and under-forecasts of cold not seen in the window, but it is a different country, design and question, so it is listed as a claim with citation_idx null and does not make this yes. evidence_strength: weak, by the spec's window rule. Code, data manifest, stored forecasts and results are public and the tables can be rebuilt, which would otherwise make it moderate; but every load result rests on fewer than 90 test days (28 days for the day-ahead table, 61 for the out-of-range test, 5 post-release), on one series, and the headline single run is one window with no interval. It is also not pre-registered and not replicated. baseline_same_inputs: 'partly' wherever the theory model is compared with the other models, because all got the same summer context and the same temperature but only the theory model carries 79 coefficients fitted on calendar 2024, which is the point of the experiment and also why it is not a like-for-like input set; 'partly' for LightGBM in the 28-day table because it was fitted on 365 days where the pretrained models saw 85; 'partly' for a model against itself without temperature. Intervals in the source are 95%, from resampling days the README itself calls correlated and optimistic, so they are quoted in the claim text and ci90 is left empty. Article against repository: the article's day-ahead table (0.36, 0.37, 0.49) matches the README rows without temperature, although the article's text presents temperature as given throughout; with temperature the README has Timestral 209M 0.353, Chronos-2 0.411 and LightGBM 0.445. 'Less than a third' holds against the best other model in the single run (0.283 over 0.899 is 0.31) and in the day-ahead variant. The article says its theory model's 80% band was too narrow; the README gives coverage 0.46. The weekly naive is a weak baseline on these days: the README notes that against the yesterday-naive Timestral at 7 days is about 0.78, not 0.44. In the single 91-day run the pretrained models feed on their own medians beyond 1,024 steps, which the day-ahead variant was added to remove. Not verified: results/summary.json and the stored forecasts (not opened; numbers are from the README tables); that the code reproduces them (nothing was run); the article's publication date (21 Nov 2026 is the search index's page date, the fetched page shows none, and the README names the article by an earlier title, so the article was revised after the 20 Oct run); NESO and BMRS data pages (the research task named NESO, snippet only); the EnergyBench paper the research task named (snippet only, not used). The research answer wrongly described the 28-day table as run with temperature and said TimesFM 3 got worse with temperature there; both were checked against the README and are not used. Registry note: the repository is also registered as a separate work (gh:winderai/demand-forecasting-benchmark, candidate winderai-demand-forecasting-benchmark, queued) although it is the code of this article. Budget used: one research task at the standard tier, two searches, eight pages fetched."
+ },
+ "evidence_strength": "weak",
+ "license": "Modified MIT (weights; no rights for companies above $20M monthly revenue); the study's own code is MIT",
+ "license_ok_for_commercial": null,
+ "runnable_class": "ff_native_exog",
+ "label": "ACCEPT_RUN",
+ "label_reason": "On target (grid load with temperature as a known-future input, pretrained models against a small temperature-response model fitted on earlier data) with the article and a public repository of code and results as primary sources, and its central model, Timestral 209M with temperature, is in runnable_models, so the comparison can be re-measured against the temperature-only regression now. The evidence is weak by the spec's rule (28 and 61 test days on one series, the headline a single window, nothing pre-registered or replicated), and our protocol cannot reproduce the condition the headline depends on, a history with no cold season, so a run tests transfer of the general contrast and not that setting.",
+ "implementation_hint": "Central model mistralai/Timestral-209M with temperature through models_ff/run_ff.py (ff_native_exog), against the temperature-only regression, per zone and regime; models/pins.json has it at revision 9874d25 with weights dated 2026-10-15 15:22:40 UTC, so only 3 of 52 scored weeks start after the weights and the row must say so. If the Timestral rows are already on the leaderboard, read the receipt from them rather than running again. The oracle regime is the like-for-like one, since the study used measured temperature; the forecast regime is the one our primary comparison uses. What does not carry over: the study is half-hourly, day-ahead and national with a daily mean temperature, ours is hourly, 168 h ahead and zonal with hourly temperature; and its headline depends on a context with no cold days, while our 2,048-hour context (about 85 days) reaches back roughly one season from every origin. The nearest check inside the frozen protocol is to read the existing per-window forecasts for the autumn and spring origins, where the target week is colder or warmer than anything in the context, and report the ratio there beside the full-window ratio, labelled secondary and with the window count; do not change the context length or add a summer-only run without a new protocol version and a DEVIATIONS.md line. Its theory model (daily harmonics by day type with annual drift plus a heating slope below a threshold, fitted on a prior year) is the counterpart of our lag regression with temperature, not something to port: write our own if wanted, under a new protocol version. Secondary rows for the study's other models: amazon/chronos-2 through models/chronos2.py (direct_adapter, the protocol's primary comparison) and google/timesfm-2.5-200m-pytorch univariate through models_ff/run_ff.py; TimesFM 3.0 and t0 run through FoundationForecast with temperature per the spec's wrapper list. The study ran Timestral at library defaults (symmetric averaging and clipping on) at code commit a534bdb. Flag the row for the weights licence's revenue threshold.",
+ "receipt": {
+  "claimed": "Timestral with temperature forecasts GB demand well from little history (study of how much data AI demand forecasting needs)",
+  "measured": [
+   {
+    "zone": "DOM",
+    "regime": "forecast",
+    "error_ratio": 0.656,
+    "ci90": [
+     0.608,
+     0.709
+    ]
+   },
+   {
+    "zone": "JC",
+    "regime": "forecast",
+    "error_ratio": 0.698,
+    "ci90": [
+     0.599,
+     0.802
+    ]
+   },
+   {
+    "zone": "DOM",
+    "regime": "oracle",
+    "error_ratio": 0.486,
+    "ci90": [
+     0.442,
+     0.537
+    ]
+   },
+   {
+    "zone": "JC",
+    "regime": "oracle",
+    "error_ratio": 0.543,
+    "ci90": [
+     0.468,
+     0.631
+    ]
+   }
+  ],
+  "horizon_mismatch": "Study: GB national demand, months ahead from three months of history, measured temperature. Ours: PJM DOM and JC, 168 h, 2,048 h context, temperature-only regression baseline. Weights dated 2026-10-15: 3 of 52 scored weeks after them",
+  "n_windows": 48,
+  "n_windows_after_weights": 1,
+  "verdict": "untestable",
+  "model": "timestral_temperature",
+  "protocol_version": "protocol-v1"
+ },
+ "provenance": {
+  "run_id": "20261210T233034_judge_youcom_winder-timestral-gb-demand_55a6",
+  "session_id": "6751c805-3a1e-4b00-8283-f07074c38d8a",
+  "cli_version": "2.1.323 (Claude Code)"
+ }
 }

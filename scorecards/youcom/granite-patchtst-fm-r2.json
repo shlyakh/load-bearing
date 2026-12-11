@@ -193,7 +193,53 @@
  "label": "ACCEPT_RUN",
  "label_reason": "A runnable model release with public, permissively licensed weights, code and benchmark result files, whose GIFT-Eval rank was partly replicated by the benchmark maintainer and recomputed by an outside party, and which spec.yaml already lists as a FoundationForecast wrapper (PatchTSTFM). It is univariate, so it cannot use temperature and would be a secondary row labelled univariate; the claim is a mixed-domain leaderboard rank with no electric load evidence, and only 10 of 52 scored weeks start after the weights date, so the run must carry that label.",
  "implementation_hint": "Run models_ff/run_ff.py with ibm-granite/granite-timeseries-patchtst-fm-r2 (ff_univariate: load history only, no temperature; spec.yaml lists PatchTSTFM among the other FoundationForecast wrappers). Needed first: a SPECS entry built with the library's PatchTSTFM wrapper, and a pin in models/pins.json at a recorded revision (head read here: b125275f9204d37cbb81fe47b9cf5e08a521e829; model.safetensors last changed in 3cee2c3 on 2026-08-28T16:48:54Z) with the weights file's own date; expect n_windows_after_weights = 10 of 52. Pass the local snapshot path as repo_id, since the wrappers take no revision. r2 needs granite-tsfm 0.3.9 or later; models_ff/uv.lock already has 0.3.12. Check that the pinned library commit (cd67b608) loads r2 before anything else. The model's native output is 64 steps (per the outside article), so a 168-hour forecast takes more than one pass; check how the wrapper rolls it out and that the 0.1/0.5/0.9 quantiles come back. Use our 2,048-hour context like the other rows (the library example sets 8,192). At 385M parameters and a 1.54 GB float32 file it is the largest model tried so far: time one gate window on CPU against the 60-minute limit before the full run. Flag the row: univariate, weights inside the scored window.",
- "receipt": null,
+ "receipt": {
+  "claimed": "Second on GIFT-Eval (CRPS and MASE) among replicable zero-shot models",
+  "measured": [
+   {
+    "zone": "DOM",
+    "regime": "forecast",
+    "error_ratio": 1.288,
+    "ci90": [
+     1.144,
+     1.462
+    ]
+   },
+   {
+    "zone": "JC",
+    "regime": "forecast",
+    "error_ratio": 1.047,
+    "ci90": [
+     0.917,
+     1.188
+    ]
+   },
+   {
+    "zone": "DOM",
+    "regime": "oracle",
+    "error_ratio": 1.655,
+    "ci90": [
+     1.466,
+     1.857
+    ]
+   },
+   {
+    "zone": "JC",
+    "regime": "oracle",
+    "error_ratio": 1.168,
+    "ci90": [
+     1.022,
+     1.329
+    ]
+   }
+  ],
+  "horizon_mismatch": "GIFT-Eval spans many domains and horizons, scored against seasonal naive. Ours is PJM DOM and JC hourly load, 168 h ahead; this row sees load history only (univariate), while the baseline, the temperature-only regression, gets temperature. Weights dated 2026-08-28",
+  "n_windows": 48,
+  "n_windows_after_weights": 8,
+  "verdict": "untestable",
+  "model": "granite_patchtst_fm_r2",
+  "protocol_version": "protocol-v1"
+ },
  "provenance": {
   "run_id": "20261204T051833_judge_youcom_granite-patchtst-fm-r2_87da",
   "session_id": "68cdab1a-e69e-49af-a1d2-7ca326d3a74a",

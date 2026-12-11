@@ -133,7 +133,53 @@
  "label": "ACCEPT_RUN",
  "label_reason": "A model release with open, permissively licensed weights, a model card, public code and a merged GIFT-Eval entry, and spec.yaml lists its FoundationForecast wrapper (PatchTSTFM) as runnable on load history only. It takes no temperature, has no electricity-load or week-ahead evidence of its own, and its weights date (2026-08-28) leaves 10 of 52 scored weeks after them, so the run is a secondary, univariate row that must carry that label.",
  "implementation_hint": "Run models_ff/run_ff.py with ibm-granite/granite-timeseries-patchtst-fm-r2 through the PatchTSTFM wrapper (ff_univariate, load history only; label the row univariate, secondary). It needs a model entry in run_ff.py and a pin in models/pins.json: revision b125275f9204d37cbb81fe47b9cf5e08a521e829 (weights file from commit 3cee2c3f64615e2d6decf6786784948f864c38fd, 2026-08-28). Report n_windows_after_weights = 10 of 52. Requires granite-tsfm 0.3.9 or later (the lock has 0.3.12). The library example uses context 8,192; our other FoundationForecast rows use 2,048 hours, so state the context used. Check on the gate origins first that the wrapper at the pinned commit loads r2 from a local snapshot and that a 385M-parameter model finishes on CPU within 60 minutes; if either fails, stop and report rather than changing the pin or the method silently.",
- "receipt": null,
+ "receipt": {
+  "claimed": "Second on GIFT-Eval (CRPS and MASE) among replicable zero-shot models",
+  "measured": [
+   {
+    "zone": "DOM",
+    "regime": "forecast",
+    "error_ratio": 1.288,
+    "ci90": [
+     1.144,
+     1.462
+    ]
+   },
+   {
+    "zone": "JC",
+    "regime": "forecast",
+    "error_ratio": 1.047,
+    "ci90": [
+     0.917,
+     1.188
+    ]
+   },
+   {
+    "zone": "DOM",
+    "regime": "oracle",
+    "error_ratio": 1.655,
+    "ci90": [
+     1.466,
+     1.857
+    ]
+   },
+   {
+    "zone": "JC",
+    "regime": "oracle",
+    "error_ratio": 1.168,
+    "ci90": [
+     1.022,
+     1.329
+    ]
+   }
+  ],
+  "horizon_mismatch": "GIFT-Eval spans many domains and horizons, scored against seasonal naive. Ours is PJM DOM and JC hourly load, 168 h ahead; this row sees load history only (univariate), while the baseline, the temperature-only regression, gets temperature. Weights dated 2026-08-28",
+  "n_windows": 48,
+  "n_windows_after_weights": 8,
+  "verdict": "untestable",
+  "model": "granite_patchtst_fm_r2",
+  "protocol_version": "protocol-v1"
+ },
  "provenance": {
   "run_id": "20261204T051833_judge_claude_granite-patchtst-fm-r2_1ea5",
   "session_id": "cdf89aa9-8825-4289-a25e-69a680872900",
