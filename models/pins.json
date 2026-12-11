@@ -17,6 +17,20 @@
    "model.safetensors": "2025-10-30T14:58:57+00:00"
   }
  },
+ "amazon/chronos-3-base": {
+  "revision": "82143e8cca0640097599f53020829e66423e1f20",
+  "weights_date": "2026-11-30T12:56:34+00:00",
+  "weights_files": {
+   "model.safetensors": "2026-11-30T12:56:34+00:00"
+  }
+ },
+ "amazon/chronos-3-small": {
+  "revision": "807c03969daac1d7048aa2af2b7dadcee11d4747",
+  "weights_date": "2026-11-30T14:00:50+00:00",
+  "weights_files": {
+   "model.safetensors": "2026-11-30T14:00:50+00:00"
+  }
+ },
  "google/timesfm-2.5-200m-pytorch": {
   "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
   "weights_date": "2025-10-01T22:16:35+00:00",

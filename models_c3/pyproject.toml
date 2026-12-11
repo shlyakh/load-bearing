@@ -1,0 +1,16 @@
+[project]
+name = "receipts-models-c3"
+version = "0.1.0"
+description = "Chronos-3 adapter for the receipts benchmark (own environment: chronos-forecasting 3 needs transformers 5)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "chronos-forecasting>=3.0,<4",
+    "pandas>=2.2.2",
+    "pyarrow>=20",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100

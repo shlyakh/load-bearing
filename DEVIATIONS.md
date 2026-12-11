@@ -82,3 +82,16 @@ new version file.
   row, the fallback for a calendar cell missing from the context, the sine and cosine
   periods. Scored on the windows protocol-v2 kept; output only in `results/v21/`. Every
   earlier protocol file and result is unchanged.
+- **2026-12-11, Chronos-3 added as flagged secondary rows** (`chronos3_small_temperature`,
+  `chronos3_small`; then the same for `base`), Yuri's decision after both providers judged
+  `chronos-3` ACCEPT_RUN. Not a new protocol version: added the way
+  `timesfm3_temperature` was. Own environment `models_c3/` (chronos-forecasting 3.0.0 needs
+  transformers 5); adapter `models_c3/chronos3.py` with the Chronos-2 adapter's settings,
+  fixed before any scored run: 2,048 hours of context, temperature as past and
+  known-future covariate, no cross-learning, median and 0.1/0.9 quantiles, library
+  defaults otherwise, no text input (the text path needs a Bedrock translator), CPU.
+  Weights `amazon/chronos-3-small` at 807c039 and `amazon/chronos-3-base` at 82143e8,
+  files dated 2026-11-30, Apache-2.0. Gate origins first (complete and plausible,
+  existing gate rows unchanged), then the scored origins once. Every scored week precedes
+  the weights, so the rows are flagged as not out-of-sample and cannot change the primary
+  outcome.
