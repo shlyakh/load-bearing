@@ -95,3 +95,12 @@ new version file.
   existing gate rows unchanged), then the scored origins once. Every scored week precedes
   the weights, so the rows are flagged as not out-of-sample and cannot change the primary
   outcome.
+- **2026-12-11, Granite PatchTST-FM-r2 and Tabby added as flagged secondary univariate
+  rows** (`granite_patchtst_fm_r2`, `tabby`), Yuri's decision after both providers judged
+  each ACCEPT_RUN (ff_univariate). Added through `models_ff/run_ff.py` the way
+  `timesfm25` was: load history only, 2,048 hours of context, library defaults. Weights
+  `ibm-granite/granite-timeseries-patchtst-fm-r2` at b125275 (file dated 2026-08-28) and
+  `paris-noah/Tabby` at 6c60343 (2026-09-28). Gate origins first (complete and
+  plausible, existing gate rows unchanged), then the scored origins once. Most scored
+  weeks precede the weights. TimeH2O (`timeh2o-v1`) was not run: its repository is gated
+  and access has not been granted.

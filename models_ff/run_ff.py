@@ -24,7 +24,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from foundationforecast import FoundationForecast
-from foundationforecast.models import TimesFM, Timestral
+from foundationforecast.models import PatchTSTFM, Tabby, TimesFM, Timestral
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTEXT_HOURS = 2048
@@ -52,6 +52,19 @@ SPECS = {
         "repo_id": "google/timesfm-3.0-pytorch",
         "build": lambda path: TimesFM(repo_id=path, context_length=CONTEXT_HOURS, alias="m"),
         "temperature": True,
+    },
+    # Added 2026-12-11 (Yuri), secondary, univariate (load history only, as both judges
+    # classed them ff_univariate). Library defaults otherwise. Weights dated 2026-08-28
+    # (Granite) and 2026-09-28 (Tabby): most scored weeks precede them.
+    "granite_patchtst_fm_r2": {
+        "repo_id": "ibm-granite/granite-timeseries-patchtst-fm-r2",
+        "build": lambda path: PatchTSTFM(repo_id=path, context_length=CONTEXT_HOURS, alias="m"),
+        "temperature": False,
+    },
+    "tabby": {
+        "repo_id": "paris-noah/Tabby",
+        "build": lambda path: Tabby(repo_id=path, context_length=CONTEXT_HOURS, alias="m"),
+        "temperature": False,
     },
 }
 
