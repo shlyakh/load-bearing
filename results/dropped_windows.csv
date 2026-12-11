@@ -135,6 +135,14 @@ JC,2026-03-02 05:00:00+00:00,tabby,forecast
 JC,2026-10-26 04:00:00+00:00,tabby,forecast
 JC,2026-03-02 05:00:00+00:00,tabby,oracle
 JC,2026-10-26 04:00:00+00:00,tabby,oracle
+DOM,2026-03-02 05:00:00+00:00,timeh2o_temperature,forecast
+DOM,2026-10-26 04:00:00+00:00,timeh2o_temperature,forecast
+DOM,2026-03-02 05:00:00+00:00,timeh2o_temperature,oracle
+DOM,2026-10-26 04:00:00+00:00,timeh2o_temperature,oracle
+JC,2026-03-02 05:00:00+00:00,timeh2o_temperature,forecast
+JC,2026-10-26 04:00:00+00:00,timeh2o_temperature,forecast
+JC,2026-03-02 05:00:00+00:00,timeh2o_temperature,oracle
+JC,2026-10-26 04:00:00+00:00,timeh2o_temperature,oracle
 DOM,2026-03-02 05:00:00+00:00,timesfm25,forecast
 DOM,2026-10-26 04:00:00+00:00,timesfm25,forecast
 DOM,2026-03-02 05:00:00+00:00,timesfm25,oracle
