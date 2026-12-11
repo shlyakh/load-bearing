@@ -67,6 +67,10 @@ DOM,2025-10-27 04:00:00+00:00,tabby,forecast
 DOM,2025-10-27 04:00:00+00:00,tabby,oracle
 JC,2025-10-27 04:00:00+00:00,tabby,forecast
 JC,2025-10-27 04:00:00+00:00,tabby,oracle
+DOM,2025-10-27 04:00:00+00:00,timeh2o_temperature,forecast
+DOM,2025-10-27 04:00:00+00:00,timeh2o_temperature,oracle
+JC,2025-10-27 04:00:00+00:00,timeh2o_temperature,forecast
+JC,2025-10-27 04:00:00+00:00,timeh2o_temperature,oracle
 DOM,2025-10-27 04:00:00+00:00,timesfm25,forecast
 DOM,2025-10-27 04:00:00+00:00,timesfm25,oracle
 JC,2025-10-27 04:00:00+00:00,timesfm25,forecast

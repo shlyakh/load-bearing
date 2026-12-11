@@ -104,3 +104,13 @@ new version file.
   plausible, existing gate rows unchanged), then the scored origins once. Most scored
   weeks precede the weights. TimeH2O (`timeh2o-v1`) was not run: its repository is gated
   and access has not been granted.
+- **2026-12-11, TimeH2O with temperature added as a flagged secondary row**
+  (`timeh2o_temperature`), Yuri's decision after both providers judged `timeh2o-v1`
+  ACCEPT_RUN (ff_native_exog) and Yuri accepted the gated repository's conditions.
+  Through `models_ff/run_ff.py`: temperature as a known-future covariate, 2,048 hours of
+  context, library defaults. Weights `h2oai/timeh2o-v1` at 1310be7 (file dated
+  2026-10-22), evaluated 2026-12-11. H2O Model Non-Commercial Licence v1.0: evaluation and
+  publication of results allowed (model, version, date and method stated); no production
+  use and no redistribution of the weights. Gate origins first (complete and plausible,
+  existing gate rows unchanged), then the scored origins once. Most scored weeks precede
+  the weights.

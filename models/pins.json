@@ -45,6 +45,13 @@
    "model.safetensors": "2026-08-24T22:41:42+00:00"
   }
  },
+ "h2oai/timeh2o-v1": {
+  "revision": "1310be782553943a4c520d2810a98ce8f56b2709",
+  "weights_date": "2026-10-22T15:48:56+00:00",
+  "weights_files": {
+   "model.safetensors": "2026-10-22T15:48:56+00:00"
+  }
+ },
  "ibm-granite/granite-timeseries-patchtst-fm-r2": {
   "revision": "b125275f9204d37cbb81fe47b9cf5e08a521e829",
   "weights_date": "2026-08-28T16:48:54+00:00",

@@ -24,7 +24,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from foundationforecast import FoundationForecast
-from foundationforecast.models import PatchTSTFM, Tabby, TimesFM, Timestral
+from foundationforecast.models import PatchTSTFM, Tabby, TimeH2O, TimesFM, Timestral
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTEXT_HOURS = 2048
@@ -65,6 +65,14 @@ SPECS = {
         "repo_id": "paris-noah/Tabby",
         "build": lambda path: Tabby(repo_id=path, context_length=CONTEXT_HOURS, alias="m"),
         "temperature": False,
+    },    # Added 2026-12-11 (Yuri), secondary, flagged: weights dated 2026-10-22, so most scored
+    # weeks precede them. Temperature as a known-future covariate (ff_native_exog, the
+    # judges' class). Library defaults otherwise. H2O non-commercial licence: evaluation
+    # and publication of results allowed; no production use, no redistribution.
+    "timeh2o_temperature": {
+        "repo_id": "h2oai/timeh2o-v1",
+        "build": lambda path: TimeH2O(repo_id=path, context_length=CONTEXT_HOURS, alias="m"),
+        "temperature": True,
     },
 }
 
