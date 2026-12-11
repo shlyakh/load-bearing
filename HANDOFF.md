@@ -1,5 +1,73 @@
 # Handoff: where things stand
 
+## RESUME HERE: new models and scout, Fri Dec 11, 2026
+
+**State.** `main` is clean and pushed; pull requests #9, #10 and #11 are merged and none
+is open; nothing is running. `RUN_NIGHT` is `off`: there is no scheduled run, and each
+weekly run is started by hand. The dashboard (https://shlyakh.github.io/load-bearing/)
+shows everything below.
+
+**What changed this week.**
+
+- **LinkedIn via linkedin-scout** (decision 54, replacing 21 and 25; `CLAUDE.md` rule 10).
+  `tools/feeds.py` reads scout's export as source `linkedin_scout`. Committed rows hold
+  the post URL, a short title, the date and primary links; post text and author stay in
+  git-ignored `data/feeds/`. A post scout found may be cited by `/judge`
+  (`tools/ledger.py` accepts only those LinkedIn URLs). In CI the export is checked out
+  with the read-only deploy key `SCOUT_DEPLOY_KEY`; locally it is read from
+  `../../scout/linkedin-scout/exports/load_bearing/candidates.v1.jsonl` (`SCOUT_EXPORT`
+  overrides). Scout refreshes its export on its own Mon/Thu schedule.
+- **Weekly run options:** `scan_model`, `judge_model`, `new_first` (this run's finds
+  before older deferred works) and `first` (named candidate ids go first). Example:
+  `gh workflow run weekly.yml -f cap=6 -f scan_model=claude-opus-5-5 -f judge_model=claude-fable-5-2 -f new_first=true`
+- **Runs:** Dec 10 (Opus scan, Fable judge; 35 new works, 3 judged, then the 5-hour
+  limit) and Dec 11 (Opus judge, the 3 left over). Registry: 164 works, 64 judged,
+  77 seen but not judged (the queue for coming runs). Budget weeks: from Dec 4,
+  $81.19 spent; from Dec 11, $7.39.
+
+**Models run on the benchmark** (protocol-v1, 48 scored weeks; ratio of error to the
+temperature-only regression, forecast weather, 90% interval):
+
+| Row | DOM | JC | Weights | Licence |
+|---|---|---|---|---|
+| Chronos-3 base + temperature | 0.640 (0.59-0.69) | 0.652 (0.56-0.75) | 2026-11-30 | Apache-2.0 |
+| TimeH2O + temperature | 0.650 (0.61-0.70) | 0.676 (0.58-0.78) | 2026-10-22 | non-commercial |
+| Timestral + temperature (earlier) | 0.656 (0.61-0.71) | 0.698 (0.60-0.80) | 2026-10-15 | cleared earlier |
+| Chronos-3 small + temperature | 0.664 | 0.670 | 2026-11-30 | Apache-2.0 |
+| Chronos-2 + temperature (primary) | 0.730 (0.67-0.81) | 0.817 (0.69-0.96) | 2025-10-30 | Apache-2.0 |
+
+Granite PatchTST-FM-r2 and Tabby (no weather) lose to the regression, as every
+univariate row does. Every new row is a flagged secondary row (`DEVIATIONS.md`,
+2026-12-11): the weights are newer than all or most scored weeks, so each receipt says
+`untestable` overall. Chronos-3 runs in its own environment `models_c3/` (transformers
+5); the others run through `models_ff/run_ff.py`. TimeH2O's licence allows evaluation
+and publishing results, not production use. Chronos-3's text steering was not tested
+(it needs a Bedrock translator).
+
+Receipts written: chronos-3, timeh2o-v1, granite-patchtst-fm-r2, tabby, and studies of
+models already on the board (khepri-prereg-carbon-intensity, tsfm-belgian-day-ahead-load,
+and the youcom scorecards of winder-timestral-gb-demand and
+polish-demand-fm-forecast-weather).
+
+**Open, in order.**
+
+1. **Framework choice.** Chronos-3 base, TimeH2O and Timestral overlap within their
+   intervals; all beat Chronos-2. For something deployable: Chronos-3 base (leads, fast
+   on CPU, 0.6 s a series) or Timestral. TimeH2O needs a commercial licence first.
+2. **A clean test:** run the leaders forward on weeks after Nov 30, which no weights
+   have seen. `notes/prospective_panel_plan.md` is the plan; nothing is built.
+3. Small items: a receipt for `germany-load-lightgbm-chronos2` (models already on the
+   board); a TiRex row for `zero-shot-accuracy-reliability` (wrapper exists in
+   FoundationForecast); the possible duplicates and new versions listed in pull request
+   #10; Yuri's review columns in `reviews/*.csv`.
+4. Turn the timer back on when wanted: `gh variable set RUN_NIGHT --body thu`.
+
+**Gotchas met this week.** A scored run checks for a clean tree only after its slow
+imports: do not edit tracked files while one is starting. A new leaderboard model needs
+its label in `dashboard/build_data.py` (`LABELS`) and its place in `FAM` in
+`dashboard/index.html`, then `build_data.py` and a push to `dashboard/` (Pages deploys
+only on that path). In zsh, `$x` holding two words is not split (`${=x}`).
+
 ## Weekly run, Thu Nov 26, 2026
 
 The weekly run is live: `rebaseline` is merged, the setup is done and the timer runs on
@@ -8,7 +76,7 @@ Friday at about 1:17 am Eastern. Current state and commands are at the top of
 at `cap` = 60 finished (it hit the 5-hour limit on Nov 19); runs are 3 or 4 works each.
 Each week Yuri merges the run's pull request, or the next scheduled run does not start.
 
-## RESUME HERE: the rebaseline, paused Sun Nov 15, 2026 (evening)
+## The rebaseline, paused Sun Nov 15, 2026 (evening; done since)
 
 Yuri switched to another project for a day or more. The first weekly run is no longer
 tied to Monday Nov 16: it happens on the first day Yuri is back, and the weekly timer

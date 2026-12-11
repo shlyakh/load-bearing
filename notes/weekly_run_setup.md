@@ -4,6 +4,21 @@ What Yuri does once before the first scheduled run (decisions 43, 46, 48, 50), t
 to start it. The design is in `notes/rebaseline_plan.md`; the workflow is
 `.github/workflows/weekly.yml`.
 
+## Update, Fri Dec 11, 2026
+
+- **The timer is off** (`RUN_NIGHT` = `off` since Dec 3); runs are started by hand.
+  `gh variable set RUN_NIGHT --body thu` turns it back on.
+- **Fifth secret:** `SCOUT_DEPLOY_KEY`, a read-only deploy key on `shlyakh/linkedin-scout`
+  (created Dec 10). The workflow checks out scout's export with it; without it the
+  `linkedin_scout` feed reports FAILED and the run goes on (decision 54).
+- **New inputs:** `scan_model`, `judge_model` (empty means `model`), `new_first`, `first`.
+  Opus scan with Fable judge, new finds first:
+  `gh workflow run weekly.yml -f cap=6 -f scan_model=claude-opus-5-5 -f judge_model=claude-fable-5-2 -f new_first=true`.
+  Judge named works only, no scan: `-f skip_scan=true -f cap=3 -f first="<id> <id> <id>"`.
+- **The `pull-request` job shows as failed** when the run's report is not clean (for
+  example a judge stopped at the usage limit). The pull request is still opened.
+- Latest state and results: the top of `HANDOFF.md`.
+
 ## State on Thu Nov 26, 2026
 
 The setup below is done and the timer is on. The two sections after this one are kept as
