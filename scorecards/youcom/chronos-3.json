@@ -1,226 +1,272 @@
 {
-  "candidate_id": "chronos-3",
-  "title": "Chronos-3: steering forecasts with natural language",
-  "spec_version": "spec-v1",
-  "discovered_via": {
-    "url": "https://huggingface.co/amazon/chronos-3-base",
-    "provider": "youcom",
-    "retrieved_at": "2026-12-10T23:29:17Z"
+ "candidate_id": "chronos-3",
+ "title": "Chronos-3: steering forecasts with natural language",
+ "spec_version": "spec-v1",
+ "discovered_via": {
+  "url": "https://huggingface.co/amazon/chronos-3-base",
+  "provider": "youcom",
+  "retrieved_at": "2026-12-10T23:29:17Z"
+ },
+ "candidate_type": "model_release",
+ "primary_sources": [
+  {
+   "url": "https://huggingface.co/amazon/chronos-3-base",
+   "kind": "hf_card",
+   "paraphrase": "Model card of the base size (473M), Apache-2.0. Five sizes from 25M to 1.5B; zero-shot univariate, multivariate and covariate-informed forecasting with optional future covariates, up to 32,768 steps of context, 103 quantiles, optional text steering. Vendor benchmark table against Chronos-2. States a training cutoff of 2025-01-15. Says base and large require a GPU.",
+   "evidence_id": "bef52be2143a"
   },
-  "candidate_type": "model_release",
-  "primary_sources": [
-    {
-      "url": "https://huggingface.co/amazon/chronos-3-base",
-      "kind": "hf_card",
-      "paraphrase": "Model card of the base size (473M), Apache-2.0. Five sizes from 25M to 1.5B; zero-shot univariate, multivariate and covariate-informed forecasting with optional future covariates, up to 32,768 steps of context, 103 quantiles, optional text steering. Vendor benchmark table against Chronos-2. States a training cutoff of 2025-01-15. Says base and large require a GPU.",
-      "evidence_id": "bef52be2143a"
-    },
-    {
-      "url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
-      "kind": "blog",
-      "paraphrase": "Publisher's announcement, 4 Dec 2026. Large is said to rank first on fev-bench, GIFT-Eval and TIME; base beats Chronos-2 on 90% of tasks. Text context cuts error about 30% on the team's own fev-text benchmark. One illustrated case: a holiday note cut the error on Austrian hourly load before Easter Monday 2019 by 53%, with metric, horizon and model size not stated.",
-      "evidence_id": "47bd56e33ca8"
-    },
-    {
-      "url": "https://github.com/amazon-science/chronos-forecasting/releases/tag/v3.0.0",
-      "kind": "github",
-      "paraphrase": "Release notes of chronos-forecasting v3.0.0, 4 Dec 2026, commit e92ce1f: introduces Chronos-3 in five sizes with the same size table and CPU/GPU guidance as the card, and links a quick-start notebook and the blog. No paper or technical report is linked.",
-      "evidence_id": "b89518abfc22"
-    },
-    {
-      "url": "https://huggingface.co/api/models/amazon/chronos-3-base/commits/main",
-      "kind": "hf_card",
-      "paraphrase": "Commit list of the base weights repository: the commit titled as adding the checkpoint is 11734c2 on 2026-11-30; a config.json change and the training-data file follow the same day; model card commits on 3 and 4 Dec (head 82143e8). No per-file dates.",
-      "evidence_id": "5fcaac349a02"
-    },
-    {
-      "url": "https://huggingface.co/amazon/chronos-3-base/raw/main/TRAINING_DATA.md",
-      "kind": "hf_card",
-      "paraphrase": "List of real-world training sources with licences, repeating the 2025-01-15 cutoff. Energy sources include the US EIA (no series named), several European grid operators, building and smart-meter sets, and NOAA weather. PJM and ENTSO-E are not named.",
-      "evidence_id": "75ac9050d7c4"
-    },
-    {
-      "url": "https://pypi.org/project/chronos-forecasting/3.0.0/",
-      "kind": "docs",
-      "paraphrase": "Package page for chronos-forecasting 3.0.0, released 4 Dec 2026, Apache licence, Python 3.10 or later. The README shows Chronos3Pipeline.predict_df taking known-future covariates through future_df. Its paper links are to the Chronos and Chronos-2 papers only.",
-      "evidence_id": "83f6a606c629"
-    },
-    {
-      "url": "https://huggingface.co/amazon/chronos-3-tiny",
-      "kind": "hf_card",
-      "paraphrase": "Model card of the tiny size: 24.7M parameters, Apache-2.0, same text and benchmark table as base, described as the fastest size on CPU.",
-      "evidence_id": "c6664bcf067d"
-    },
-    {
-      "url": "https://huggingface.co/api/models/amazon/chronos-3-tiny/commits/main",
-      "kind": "hf_card",
-      "paraphrase": "Commit list of the tiny weights repository: repository created 2026-11-27, the commit titled as adding the checkpoint is df1c497 on 2026-11-30, model card commits on 3 and 4 Dec (head 2e83f14). No per-file dates.",
-      "evidence_id": "1c99a13e7a92"
-    },
-    {
-      "url": "https://github.com/amazon-science/chronos-forecasting/blob/main/notebooks/chronos-3-text.ipynb",
-      "kind": "github",
-      "paraphrase": "Text-steering notebook: a simulated cloud failover series forecast with and without a note, using base. Translation needs one LLM call per forecast window; with text the horizon is capped at 1,024 steps and items share no information. The Austrian load case is not in it.",
-      "evidence_id": "b8db80d268a2"
-    }
-  ],
-  "claims": [
-    {
-      "text": "A note naming Easter Monday and how far load fell on the last two Easter Mondays cut Chronos-3's forecast error on Austrian hourly load by 53% against the same model without text. One illustrated case; metric, horizon, model size and number of windows are not stated.",
-      "metric": "forecast error reduction (%), metric not stated",
-      "value": 53,
-      "dataset": "Austria hourly load (ENTSO-E), days before Easter Monday 22 Apr 2019",
-      "horizon": null,
-      "baseline": "the same model without the text note",
-      "baseline_same_inputs": "partly",
-      "test_window_days": null,
-      "citation_idx": 1,
-      "ci90": null
-    },
-    {
-      "text": "On fev-text, a benchmark built by the same team, text context cuts Chronos-3's forecast error by about 30% on average.",
-      "metric": "forecast error reduction (%)",
-      "value": 30,
-      "dataset": "fev-text (515 forecasts sampled from 44 tasks, real and simulated)",
-      "horizon": null,
-      "baseline": "the same model without text",
-      "baseline_same_inputs": "partly",
-      "test_window_days": null,
-      "citation_idx": 1,
-      "ci90": null
-    },
-    {
-      "text": "fev-bench, probabilistic skill against seasonal naive: chronos-3-base 53.1 against 47.3 for Chronos-2.",
-      "metric": "skill score (quantile loss, %)",
-      "value": 53.1,
-      "dataset": "fev-bench",
-      "horizon": null,
-      "baseline": "Chronos-2, 47.3 (seasonal naive = 0)",
-      "baseline_same_inputs": "unknown",
-      "test_window_days": null,
-      "citation_idx": 0,
-      "ci90": null
-    },
-    {
-      "text": "GIFT-Eval, probabilistic skill against seasonal naive: chronos-3-base 56.4 against 51.5 for Chronos-2. The training data includes the train portions of a few GIFT-Eval datasets, so this is a pretrained, not a zero-shot, result.",
-      "metric": "skill score (weighted quantile loss, %)",
-      "value": 56.4,
-      "dataset": "GIFT-Eval",
-      "horizon": null,
-      "baseline": "Chronos-2, 51.5 (seasonal naive = 0)",
-      "baseline_same_inputs": "unknown",
-      "test_window_days": null,
-      "citation_idx": 0,
-      "ci90": null
-    },
-    {
-      "text": "TIME, probabilistic skill against seasonal naive: chronos-3-base 48.4 against 44.4 for Chronos-2.",
-      "metric": "skill score (weighted quantile loss, %)",
-      "value": 48.4,
-      "dataset": "TIME",
-      "horizon": null,
-      "baseline": "Chronos-2, 44.4 (seasonal naive = 0)",
-      "baseline_same_inputs": "unknown",
-      "test_window_days": null,
-      "citation_idx": 0,
-      "ci90": null
-    },
-    {
-      "text": "fev-bench, point forecast skill (MASE) against seasonal naive: chronos-3-base 42.6 against 35.5 for Chronos-2.",
-      "metric": "skill score (MASE, %)",
-      "value": 42.6,
-      "dataset": "fev-bench",
-      "horizon": null,
-      "baseline": "Chronos-2, 35.5 (seasonal naive = 0)",
-      "baseline_same_inputs": "unknown",
-      "test_window_days": null,
-      "citation_idx": 0,
-      "ci90": null
-    },
-    {
-      "text": "fev-bench, probabilistic skill: chronos-3-small (156M, the size the card recommends for many-core CPUs) 52.6 against 47.3 for Chronos-2.",
-      "metric": "skill score (quantile loss, %)",
-      "value": 52.6,
-      "dataset": "fev-bench",
-      "horizon": null,
-      "baseline": "Chronos-2, 47.3 (seasonal naive = 0)",
-      "baseline_same_inputs": "unknown",
-      "test_window_days": null,
-      "citation_idx": 0,
-      "ci90": null
-    },
-    {
-      "text": "fev-bench, probabilistic skill: chronos-3-tiny (25M, the smallest size) 49.9 against 47.3 for Chronos-2.",
-      "metric": "skill score (quantile loss, %)",
-      "value": 49.9,
-      "dataset": "fev-bench",
-      "horizon": null,
-      "baseline": "Chronos-2, 47.3 (seasonal naive = 0)",
-      "baseline_same_inputs": "unknown",
-      "test_window_days": null,
-      "citation_idx": 0,
-      "ci90": null
-    },
-    {
-      "text": "Across fev-bench, GIFT-Eval and TIME, chronos-3-base is more accurate than Chronos-2 on 90% of tasks.",
-      "metric": "share of benchmark tasks won (%)",
-      "value": 90,
-      "dataset": "fev-bench, GIFT-Eval and TIME tasks",
-      "horizon": null,
-      "baseline": "Chronos-2",
-      "baseline_same_inputs": "unknown",
-      "test_window_days": null,
-      "citation_idx": 1,
-      "ci90": null
-    },
-    {
-      "text": "The aggregation head, which forecasts the total, maximum or minimum over the horizon directly, cuts error on fev-bench by up to 30% against combining the per-step forecasts.",
-      "metric": "error reduction (%), upper bound",
-      "value": 30,
-      "dataset": "fev-bench",
-      "horizon": null,
-      "baseline": "the same model's per-step forecasts combined",
-      "baseline_same_inputs": "yes",
-      "test_window_days": null,
-      "citation_idx": 1,
-      "ci90": null
-    },
-    {
-      "text": "Outside test, not a primary source: on French and Belgian day-ahead prices over 366 daily origins in 2016, with known-future load and generation forecasts as covariates and no text, Chronos-3 large and base are each about 10% better in MAE than Chronos-2.",
-      "metric": "MAE reduction vs Chronos-2 (%)",
-      "value": 10,
-      "dataset": "French and Belgian day-ahead electricity prices, 2016",
-      "horizon": "24 hours",
-      "baseline": "Chronos-2 with the same covariates",
-      "baseline_same_inputs": "partly",
-      "test_window_days": 366,
-      "citation_idx": null,
-      "ci90": null
-    }
-  ],
-  "relevance": {
-    "target_match": 2,
-    "horizon_match": 1,
-    "covariates_match": 2,
-    "rationale": "A general-purpose model release whose evidence is mixed-domain benchmarks. Its one hourly grid-load result (Austria, Easter Monday 2019) is a single illustrated case about text steering, not a load backtest, so target is 2 rather than 3. No week-ahead result is reported: the load case does not state its horizon and the benchmarks mix horizons, so horizon is 1; the model itself forecasts well beyond 168 steps in one pass. Known-future covariates are supported through the package's future_df argument, which is what our temperature input needs, but no source shows weather as an input: the card's example uses electricity-price covariates and the outside test uses load and generation forecasts, so covariates is 2. It is the successor of the model in our primary comparison."
+  {
+   "url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
+   "kind": "blog",
+   "paraphrase": "Publisher's announcement, 4 Dec 2026. Large is said to rank first on fev-bench, GIFT-Eval and TIME; base beats Chronos-2 on 90% of tasks. Text context cuts error about 30% on the team's own fev-text benchmark. One illustrated case: a holiday note cut the error on Austrian hourly load before Easter Monday 2019 by 53%, with metric, horizon and model size not stated.",
+   "evidence_id": "47bd56e33ca8"
   },
-  "checks": {
-    "pre_registered": "no",
-    "training_overlap_risk": "high",
-    "independent_replication": "no",
-    "notes": "Central model: the release is a family; the candidate's primary URL is the base size (473M), and licence and dates below were read for base and tiny. pre_registered: no; none of the sources describes a plan fixed before the results. training_overlap_risk follows the date rule and is about our run: the commit titled as adding the base checkpoint is dated 2026-11-30 (11734c2), tiny likewise 2026-11-30 (df1c497), both after the last scored week (2026-11-02), so 0 of 52 scored weeks start after the weights and the value is high. The commit lists have no per-file dates; the date is read from the commit title, and a config.json change followed the same day. The small, mini and large commit lists were not read. Against the date rule, the card and the training-data file state a training cutoff of 2025-01-15, which is before our first scored week (2025-11-10); that is the publisher's statement and cannot be checked from outside. The training-data list names the US EIA as a source without naming series; EIA publishes our target series, so earlier history of the PJM zones may have been in training (not verified either way). independent_replication: no. A news site that recomputed rival scores from the official GIFT-Eval files says the Chronos-3 scores are Amazon's own and the model is not yet on the public leaderboards (ledger 926b1ce57401); the research task and one search found no rerun of the vendor benchmarks or of the Austrian case. One outside author did run large and base on French and Belgian day-ahead prices for 2016 and found both about 10% better than Chronos-2 and tied for first with Timestral (ledger eea8abc79aca); that is an independent test on other data, with known-future covariates but no load target, no weather and no text, not a replication of any published number. It is listed as a claim with citation_idx null because it is not a primary source. evidence_strength: moderate. Weights, code and notebooks are public and the benchmarks are public, but every number is vendor-reported, there is no paper or technical report, nothing is pre-registered, and GIFT-Eval is not zero-shot for this model. The 53% load figure on its own would be weak: one holiday window, with the metric, horizon, model size, context length and inputs not stated, and no code found for it; the text notebook covers a different example. baseline_same_inputs is 'partly' where the comparison withholds the text from an otherwise identical run, and for the outside test because each model chose its own history length; 'unknown' for the benchmark rows because the sources do not say whether Chronos-2 was rerun under the same settings. No source gives an interval, so ci90 is empty throughout. The author's announcement post that scout exported was read from the export (ledger 802f1cfc0fb5); it adds no number beyond the blog and is not used as support. Not verified: the leaderboard ranks (leaderboard pages not opened); the 90% win rate and the fev-text figures (blog only); the Chronos-3 large card (named by the research task, not fetched); CPU runtime of any size on our laptop against the 60-minute limit (the card says base requires a GPU, while the outside author reports running base and large on CPU); that cross-learning is on by default, which only the outside article reports; whether chronos-forecasting 3.0 still runs our Chronos-2 adapter unchanged (models/ has 2.3.2 locked); whether the pinned FoundationForecast commit has a Chronos-3 wrapper (not checked; the spec lists none). The package README dates the release 6 Dec while PyPI, the release notes and the blog say 4 Dec."
+  {
+   "url": "https://github.com/amazon-science/chronos-forecasting/releases/tag/v3.0.0",
+   "kind": "github",
+   "paraphrase": "Release notes of chronos-forecasting v3.0.0, 4 Dec 2026, commit e92ce1f: introduces Chronos-3 in five sizes with the same size table and CPU/GPU guidance as the card, and links a quick-start notebook and the blog. No paper or technical report is linked.",
+   "evidence_id": "b89518abfc22"
   },
-  "evidence_strength": "moderate",
-  "license": "Apache-2.0",
-  "license_ok_for_commercial": true,
-  "runnable_class": "direct_adapter",
-  "label": "ACCEPT_RUN",
-  "label_reason": "An Apache-2.0 model release with public weights, code and model cards that takes known-future covariates, and the successor of the model in our primary comparison, so it can be measured on our benchmark with a direct adapter like the Chronos-2 one. All of its numbers are vendor-reported with no paper, its one load result is a single text-steering case, and its weights were uploaded after our last scored week, so the run must carry the label that 0 of 52 scored weeks follow the weights.",
-  "implementation_hint": "Direct adapter modelled on models/chronos2.py, using Chronos3Pipeline.predict_df with future_df for temperature; it needs chronos-forecasting 3.0 or later, while models/ has 2.3.2 locked, so check that the Chronos-2 adapter still gives the same output after the upgrade or give Chronos-3 its own environment. Weights: amazon/chronos-3-small (156M, the size the card recommends for many-core CPUs) or amazon/chronos-3-base (473M; the card says it requires a GPU, an outside author ran it on CPU); time one gate origin on CPU first and fall back to amazon/chronos-3-tiny if the 60-minute limit is at risk. Name the size in the leaderboard row. Pin the revision in models/pins.json with the weights file's own commit date (base: checkpoint commit 11734c2 on 2026-11-30, head 82143e8); n_windows_after_weights = 0. Pass cross_learning=False explicitly, as the Chronos-2 adapter does: an outside article reports it is on by default in Chronos-3. Same 2,048 hours of context as the other rows. No text steering: it needs an LLM call per window and has no counterpart in the other models' inputs (hard rule 3). The result is a secondary row and does not change the primary comparison, which stays Chronos-2 with temperature. Gate origins first.",
-  "receipt": null,
-  "provenance": {
-    "run_id": "20261210T232556_judge_youcom_chronos-3_33d1",
-    "session_id": "e23a4463-76de-4441-804b-142382fb38de",
-    "cli_version": "2.1.323 (Claude Code)"
+  {
+   "url": "https://huggingface.co/api/models/amazon/chronos-3-base/commits/main",
+   "kind": "hf_card",
+   "paraphrase": "Commit list of the base weights repository: the commit titled as adding the checkpoint is 11734c2 on 2026-11-30; a config.json change and the training-data file follow the same day; model card commits on 3 and 4 Dec (head 82143e8). No per-file dates.",
+   "evidence_id": "5fcaac349a02"
+  },
+  {
+   "url": "https://huggingface.co/amazon/chronos-3-base/raw/main/TRAINING_DATA.md",
+   "kind": "hf_card",
+   "paraphrase": "List of real-world training sources with licences, repeating the 2025-01-15 cutoff. Energy sources include the US EIA (no series named), several European grid operators, building and smart-meter sets, and NOAA weather. PJM and ENTSO-E are not named.",
+   "evidence_id": "75ac9050d7c4"
+  },
+  {
+   "url": "https://pypi.org/project/chronos-forecasting/3.0.0/",
+   "kind": "docs",
+   "paraphrase": "Package page for chronos-forecasting 3.0.0, released 4 Dec 2026, Apache licence, Python 3.10 or later. The README shows Chronos3Pipeline.predict_df taking known-future covariates through future_df. Its paper links are to the Chronos and Chronos-2 papers only.",
+   "evidence_id": "83f6a606c629"
+  },
+  {
+   "url": "https://huggingface.co/amazon/chronos-3-tiny",
+   "kind": "hf_card",
+   "paraphrase": "Model card of the tiny size: 24.7M parameters, Apache-2.0, same text and benchmark table as base, described as the fastest size on CPU.",
+   "evidence_id": "c6664bcf067d"
+  },
+  {
+   "url": "https://huggingface.co/api/models/amazon/chronos-3-tiny/commits/main",
+   "kind": "hf_card",
+   "paraphrase": "Commit list of the tiny weights repository: repository created 2026-11-27, the commit titled as adding the checkpoint is df1c497 on 2026-11-30, model card commits on 3 and 4 Dec (head 2e83f14). No per-file dates.",
+   "evidence_id": "1c99a13e7a92"
+  },
+  {
+   "url": "https://github.com/amazon-science/chronos-forecasting/blob/main/notebooks/chronos-3-text.ipynb",
+   "kind": "github",
+   "paraphrase": "Text-steering notebook: a simulated cloud failover series forecast with and without a note, using base. Translation needs one LLM call per forecast window; with text the horizon is capped at 1,024 steps and items share no information. The Austrian load case is not in it.",
+   "evidence_id": "b8db80d268a2"
   }
+ ],
+ "claims": [
+  {
+   "text": "A note naming Easter Monday and how far load fell on the last two Easter Mondays cut Chronos-3's forecast error on Austrian hourly load by 53% against the same model without text. One illustrated case; metric, horizon, model size and number of windows are not stated.",
+   "metric": "forecast error reduction (%), metric not stated",
+   "value": 53,
+   "dataset": "Austria hourly load (ENTSO-E), days before Easter Monday 22 Apr 2019",
+   "horizon": null,
+   "baseline": "the same model without the text note",
+   "baseline_same_inputs": "partly",
+   "test_window_days": null,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "On fev-text, a benchmark built by the same team, text context cuts Chronos-3's forecast error by about 30% on average.",
+   "metric": "forecast error reduction (%)",
+   "value": 30,
+   "dataset": "fev-text (515 forecasts sampled from 44 tasks, real and simulated)",
+   "horizon": null,
+   "baseline": "the same model without text",
+   "baseline_same_inputs": "partly",
+   "test_window_days": null,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "fev-bench, probabilistic skill against seasonal naive: chronos-3-base 53.1 against 47.3 for Chronos-2.",
+   "metric": "skill score (quantile loss, %)",
+   "value": 53.1,
+   "dataset": "fev-bench",
+   "horizon": null,
+   "baseline": "Chronos-2, 47.3 (seasonal naive = 0)",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "GIFT-Eval, probabilistic skill against seasonal naive: chronos-3-base 56.4 against 51.5 for Chronos-2. The training data includes the train portions of a few GIFT-Eval datasets, so this is a pretrained, not a zero-shot, result.",
+   "metric": "skill score (weighted quantile loss, %)",
+   "value": 56.4,
+   "dataset": "GIFT-Eval",
+   "horizon": null,
+   "baseline": "Chronos-2, 51.5 (seasonal naive = 0)",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "TIME, probabilistic skill against seasonal naive: chronos-3-base 48.4 against 44.4 for Chronos-2.",
+   "metric": "skill score (weighted quantile loss, %)",
+   "value": 48.4,
+   "dataset": "TIME",
+   "horizon": null,
+   "baseline": "Chronos-2, 44.4 (seasonal naive = 0)",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "fev-bench, point forecast skill (MASE) against seasonal naive: chronos-3-base 42.6 against 35.5 for Chronos-2.",
+   "metric": "skill score (MASE, %)",
+   "value": 42.6,
+   "dataset": "fev-bench",
+   "horizon": null,
+   "baseline": "Chronos-2, 35.5 (seasonal naive = 0)",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "fev-bench, probabilistic skill: chronos-3-small (156M, the size the card recommends for many-core CPUs) 52.6 against 47.3 for Chronos-2.",
+   "metric": "skill score (quantile loss, %)",
+   "value": 52.6,
+   "dataset": "fev-bench",
+   "horizon": null,
+   "baseline": "Chronos-2, 47.3 (seasonal naive = 0)",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "fev-bench, probabilistic skill: chronos-3-tiny (25M, the smallest size) 49.9 against 47.3 for Chronos-2.",
+   "metric": "skill score (quantile loss, %)",
+   "value": 49.9,
+   "dataset": "fev-bench",
+   "horizon": null,
+   "baseline": "Chronos-2, 47.3 (seasonal naive = 0)",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 0,
+   "ci90": null
+  },
+  {
+   "text": "Across fev-bench, GIFT-Eval and TIME, chronos-3-base is more accurate than Chronos-2 on 90% of tasks.",
+   "metric": "share of benchmark tasks won (%)",
+   "value": 90,
+   "dataset": "fev-bench, GIFT-Eval and TIME tasks",
+   "horizon": null,
+   "baseline": "Chronos-2",
+   "baseline_same_inputs": "unknown",
+   "test_window_days": null,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "The aggregation head, which forecasts the total, maximum or minimum over the horizon directly, cuts error on fev-bench by up to 30% against combining the per-step forecasts.",
+   "metric": "error reduction (%), upper bound",
+   "value": 30,
+   "dataset": "fev-bench",
+   "horizon": null,
+   "baseline": "the same model's per-step forecasts combined",
+   "baseline_same_inputs": "yes",
+   "test_window_days": null,
+   "citation_idx": 1,
+   "ci90": null
+  },
+  {
+   "text": "Outside test, not a primary source: on French and Belgian day-ahead prices over 366 daily origins in 2016, with known-future load and generation forecasts as covariates and no text, Chronos-3 large and base are each about 10% better in MAE than Chronos-2.",
+   "metric": "MAE reduction vs Chronos-2 (%)",
+   "value": 10,
+   "dataset": "French and Belgian day-ahead electricity prices, 2016",
+   "horizon": "24 hours",
+   "baseline": "Chronos-2 with the same covariates",
+   "baseline_same_inputs": "partly",
+   "test_window_days": 366,
+   "citation_idx": null,
+   "ci90": null
+  }
+ ],
+ "relevance": {
+  "target_match": 2,
+  "horizon_match": 1,
+  "covariates_match": 2,
+  "rationale": "A general-purpose model release whose evidence is mixed-domain benchmarks. Its one hourly grid-load result (Austria, Easter Monday 2019) is a single illustrated case about text steering, not a load backtest, so target is 2 rather than 3. No week-ahead result is reported: the load case does not state its horizon and the benchmarks mix horizons, so horizon is 1; the model itself forecasts well beyond 168 steps in one pass. Known-future covariates are supported through the package's future_df argument, which is what our temperature input needs, but no source shows weather as an input: the card's example uses electricity-price covariates and the outside test uses load and generation forecasts, so covariates is 2. It is the successor of the model in our primary comparison."
+ },
+ "checks": {
+  "pre_registered": "no",
+  "training_overlap_risk": "high",
+  "independent_replication": "no",
+  "notes": "Central model: the release is a family; the candidate's primary URL is the base size (473M), and licence and dates below were read for base and tiny. pre_registered: no; none of the sources describes a plan fixed before the results. training_overlap_risk follows the date rule and is about our run: the commit titled as adding the base checkpoint is dated 2026-11-30 (11734c2), tiny likewise 2026-11-30 (df1c497), both after the last scored week (2026-11-02), so 0 of 52 scored weeks start after the weights and the value is high. The commit lists have no per-file dates; the date is read from the commit title, and a config.json change followed the same day. The small, mini and large commit lists were not read. Against the date rule, the card and the training-data file state a training cutoff of 2025-01-15, which is before our first scored week (2025-11-10); that is the publisher's statement and cannot be checked from outside. The training-data list names the US EIA as a source without naming series; EIA publishes our target series, so earlier history of the PJM zones may have been in training (not verified either way). independent_replication: no. A news site that recomputed rival scores from the official GIFT-Eval files says the Chronos-3 scores are Amazon's own and the model is not yet on the public leaderboards (ledger 926b1ce57401); the research task and one search found no rerun of the vendor benchmarks or of the Austrian case. One outside author did run large and base on French and Belgian day-ahead prices for 2016 and found both about 10% better than Chronos-2 and tied for first with Timestral (ledger eea8abc79aca); that is an independent test on other data, with known-future covariates but no load target, no weather and no text, not a replication of any published number. It is listed as a claim with citation_idx null because it is not a primary source. evidence_strength: moderate. Weights, code and notebooks are public and the benchmarks are public, but every number is vendor-reported, there is no paper or technical report, nothing is pre-registered, and GIFT-Eval is not zero-shot for this model. The 53% load figure on its own would be weak: one holiday window, with the metric, horizon, model size, context length and inputs not stated, and no code found for it; the text notebook covers a different example. baseline_same_inputs is 'partly' where the comparison withholds the text from an otherwise identical run, and for the outside test because each model chose its own history length; 'unknown' for the benchmark rows because the sources do not say whether Chronos-2 was rerun under the same settings. No source gives an interval, so ci90 is empty throughout. The author's announcement post that scout exported was read from the export (ledger 802f1cfc0fb5); it adds no number beyond the blog and is not used as support. Not verified: the leaderboard ranks (leaderboard pages not opened); the 90% win rate and the fev-text figures (blog only); the Chronos-3 large card (named by the research task, not fetched); CPU runtime of any size on our laptop against the 60-minute limit (the card says base requires a GPU, while the outside author reports running base and large on CPU); that cross-learning is on by default, which only the outside article reports; whether chronos-forecasting 3.0 still runs our Chronos-2 adapter unchanged (models/ has 2.3.2 locked); whether the pinned FoundationForecast commit has a Chronos-3 wrapper (not checked; the spec lists none). The package README dates the release 6 Dec while PyPI, the release notes and the blog say 4 Dec."
+ },
+ "evidence_strength": "moderate",
+ "license": "Apache-2.0",
+ "license_ok_for_commercial": true,
+ "runnable_class": "direct_adapter",
+ "label": "ACCEPT_RUN",
+ "label_reason": "An Apache-2.0 model release with public weights, code and model cards that takes known-future covariates, and the successor of the model in our primary comparison, so it can be measured on our benchmark with a direct adapter like the Chronos-2 one. All of its numbers are vendor-reported with no paper, its one load result is a single text-steering case, and its weights were uploaded after our last scored week, so the run must carry the label that 0 of 52 scored weeks follow the weights.",
+ "implementation_hint": "Direct adapter modelled on models/chronos2.py, using Chronos3Pipeline.predict_df with future_df for temperature; it needs chronos-forecasting 3.0 or later, while models/ has 2.3.2 locked, so check that the Chronos-2 adapter still gives the same output after the upgrade or give Chronos-3 its own environment. Weights: amazon/chronos-3-small (156M, the size the card recommends for many-core CPUs) or amazon/chronos-3-base (473M; the card says it requires a GPU, an outside author ran it on CPU); time one gate origin on CPU first and fall back to amazon/chronos-3-tiny if the 60-minute limit is at risk. Name the size in the leaderboard row. Pin the revision in models/pins.json with the weights file's own commit date (base: checkpoint commit 11734c2 on 2026-11-30, head 82143e8); n_windows_after_weights = 0. Pass cross_learning=False explicitly, as the Chronos-2 adapter does: an outside article reports it is on by default in Chronos-3. Same 2,048 hours of context as the other rows. No text steering: it needs an LLM call per window and has no counterpart in the other models' inputs (hard rule 3). The result is a secondary row and does not change the primary comparison, which stays Chronos-2 with temperature. Gate origins first.",
+ "receipt": {
+  "claimed": "Chronos-3 base is more accurate than Chronos-2 on most public benchmark tasks (fev-bench, GIFT-Eval, TIME); text steering adds more",
+  "measured": [
+   {
+    "zone": "DOM",
+    "regime": "forecast",
+    "error_ratio": 0.64,
+    "ci90": [
+     0.593,
+     0.692
+    ]
+   },
+   {
+    "zone": "JC",
+    "regime": "forecast",
+    "error_ratio": 0.652,
+    "ci90": [
+     0.559,
+     0.746
+    ]
+   },
+   {
+    "zone": "DOM",
+    "regime": "oracle",
+    "error_ratio": 0.437,
+    "ci90": [
+     0.399,
+     0.478
+    ]
+   },
+   {
+    "zone": "JC",
+    "regime": "oracle",
+    "error_ratio": 0.489,
+    "ci90": [
+     0.426,
+     0.559
+    ]
+   }
+  ],
+  "horizon_mismatch": "Public benchmarks across many domains, mostly without covariates; ours is PJM DOM and JC hourly load, 168 h ahead, with temperature as a known-future covariate, 2,048 h context, CPU, no text input. Weights dated 2026-11-30, after every scored week: possible training overlap",
+  "n_windows": 48,
+  "n_windows_after_weights": 0,
+  "verdict": "untestable",
+  "model": "chronos3_base_temperature",
+  "protocol_version": "protocol-v1"
+ },
+ "provenance": {
+  "run_id": "20261210T232556_judge_youcom_chronos-3_33d1",
+  "session_id": "e23a4463-76de-4441-804b-142382fb38de",
+  "cli_version": "2.1.323 (Claude Code)"
+ }
 }
